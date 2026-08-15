@@ -31,10 +31,34 @@ def home():
     response_model=ApiResponseSchema
 )
 def search(request: SearchRequest):
+    try:
+        result = spot.process(request.query)
 
-    result = spot.process(request.query)
+        # Ensure we always get a TravelResponse object
+        if isinstance(result, TravelResponse):
+            return build_api_response(request.query, result)
 
-    if isinstance(result, TravelResponse):
-        return build_api_response(request.query, result)
+        # If it's a dict (error response), return it as an error
+        if isinstance(result, dict):
+            return ApiResponseSchema(
+                success=False,
+                type="error",
+                query=request.query,
+                message=result.get("message", "An error occurred")
+            )
 
-    return result
+        # Fallback: wrap result in TravelResponse
+        return build_api_response(request.query, TravelResponse(
+            title="Response",
+            summary=str(result),
+            places=[],
+            answer=str(result)
+        ))
+    except Exception as e:
+        # Handle any unexpected errors gracefully
+        return ApiResponseSchema(
+            success=False,
+            type="error",
+            query=request.query,
+            message=f"Server error: {str(e)}"
+        )

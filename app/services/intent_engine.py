@@ -1,7 +1,34 @@
-from app.ai.gemini_service import ask_spot
 import json
+import re
+from datetime import datetime
+
+from app.ai.gemini_service import ask_spot
+from app.services.conversation_context import ConversationContext
+from app.services.place_info_service import is_place_query, extract_place_name
 
 def detect_intent(user_query):
+    """Detect intent from user query with conversation context"""
+    
+    # First check if it's a place info query
+    if is_place_query(user_query):
+        place_name = extract_place_name(user_query)
+        if place_name:
+            return {
+                "intent": "place_info",
+                "location": place_name,
+                "category": "",
+                "date": "",
+                "budget": "",
+                "travel_style": "",
+                "preference": ""
+            }
+    
+    context = ConversationContext()
+    last_location = context.get_last_location()
+    
+    context_hint = ""
+    if last_location:
+        context_hint = f"\nNote: The last mentioned location was {last_location}. If user is asking a follow-up without specifying location, assume they mean {last_location}."
 
     prompt = f"""
     You are an Intent Detection AI.
@@ -11,7 +38,6 @@ def detect_intent(user_query):
     Return ONLY valid JSON.
 
     Supported intents:
-
     - search_places
     - plan_trip
     - budget_estimation
@@ -20,7 +46,6 @@ def detect_intent(user_query):
     - general_chat
 
     JSON Format:
-
     {{
         "intent":"",
         "location":"",
@@ -29,13 +54,141 @@ def detect_intent(user_query):
         "budget":"",
         "travel_style": "",
         "preference": ""
-}}
+    }}
 
-User Query:
+    {context_hint}
 
-{user_query}
+    User Query:
+    {user_query}
 """
 
-    response = ask_spot(prompt)
+    try:
+        response = ask_spot(prompt)
+        intent = json.loads(response)
+    except Exception:
+        # Fallback to general_chat if parsing fails
+        intent = {
+            "intent": "general_chat",
+            "location": "",
+            "category": "",
+            "date": "",
+            "budget": "",
+            "travel_style": "",
+            "preference": ""
+        }
+    
+    if not intent.get("date"):
+        intent["date"] = extract_date_range(user_query)
 
-    return json.loads(response)
+    if not intent.get("budget"):
+        intent["budget"] = extract_budget(user_query)
+
+    # If location is empty but we have a last location, use it for follow-up questions
+    if not intent.get("location") and last_location:
+        if intent["intent"] in ["search_places", "weather_check", "safety_advice", "plan_trip", "budget_estimation"]:
+            intent["location"] = last_location
+    
+    return intent
+
+
+def extract_date_range(query: str) -> str:
+    """Extract a trip date range from the user query."""
+    if not query:
+        return ""
+
+    month_names = {
+        'jan': 1, 'january': 1,
+        'feb': 2, 'february': 2,
+        'mar': 3, 'march': 3,
+        'apr': 4, 'april': 4,
+        'may': 5,
+        'jun': 6, 'june': 6,
+        'jul': 7, 'july': 7,
+        'aug': 8, 'august': 8,
+        'sep': 9, 'september': 9,
+        'oct': 10, 'october': 10,
+        'nov': 11, 'november': 11,
+        'dec': 12, 'december': 12,
+    }
+
+    patterns = [
+        r"\b([A-Za-z]+)\s+(\d{1,2})(?:st|nd|rd|th)?\s*(?:to|until|through|-)\s*(\d{1,2})(?:st|nd|rd|th)?\b",
+        r"\b(\d{1,2})(?:st|nd|rd|th)?\s*(?:to|until|through|-)\s*(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]+)\b",
+        r"\b(from|between)\s+([A-Za-z]+)\s+(\d{1,2})(?:st|nd|rd|th)?\s*(?:to|and|until|through)\s+([A-Za-z]+)?\s*(\d{1,2})(?:st|nd|rd|th)?\b",
+        r"\b([A-Za-z]+)\s+(\d{1,2})(?:st|nd|rd|th)?\b"
+    ]
+
+    for pattern in patterns:
+        match = re.search(pattern, query, re.IGNORECASE)
+        if not match:
+            continue
+
+        groups = [g for g in match.groups() if g]
+        if len(groups) == 3 and groups[0].isalpha():
+            month_text, start_day, end_day = groups
+            month = month_names.get(month_text.lower())
+            if month:
+                year = datetime.now().year
+                try:
+                    start = datetime(year, month, int(start_day))
+                    end = datetime(year, month, int(end_day))
+                except ValueError:
+                    continue
+                if end < start:
+                    end = datetime(year, month, int(end_day))
+                return f"{start.date().isoformat()} to {end.date().isoformat()}"
+
+        if len(groups) == 3 and groups[2].isalpha():
+            start_day, end_day, month_text = groups
+            month = month_names.get(month_text.lower())
+            if month:
+                year = datetime.now().year
+                try:
+                    start = datetime(year, month, int(start_day))
+                    end = datetime(year, month, int(end_day))
+                except ValueError:
+                    continue
+                return f"{start.date().isoformat()} to {end.date().isoformat()}"
+
+        if len(groups) == 5:
+            _, start_month_text, start_day, end_month_text, end_day = groups
+            start_month = month_names.get(start_month_text.lower())
+            end_month = month_names.get(end_month_text.lower()) if end_month_text else start_month
+            if start_month and end_month:
+                year = datetime.now().year
+                try:
+                    start = datetime(year, start_month, int(start_day))
+                    end = datetime(year, end_month, int(end_day))
+                except ValueError:
+                    continue
+                return f"{start.date().isoformat()} to {end.date().isoformat()}"
+
+        if len(groups) == 2 and groups[0].isalpha():
+            month_text, day = groups
+            month = month_names.get(month_text.lower())
+            if month:
+                year = datetime.now().year
+                try:
+                    single = datetime(year, month, int(day))
+                except ValueError:
+                    continue
+                return single.date().isoformat()
+
+    return ""
+
+
+def extract_budget(query: str) -> str:
+    """Extract a budget number from the user query."""
+    if not query:
+        return ""
+
+    money_match = re.search(r"(\d{1,3}(?:[\,\d]{3})*(?:\.\d+)?)\s*(?:rs|₹|rupees|inr)\b", query, re.IGNORECASE)
+    if not money_match:
+        money_match = re.search(r"budget\s*(?:of|is|=)?\s*(\d{1,3}(?:[\,\d]{3})*(?:\.\d+)?)\b", query, re.IGNORECASE)
+
+    if money_match:
+        amount = money_match.group(1).replace(",", "")
+        return f"{amount} INR"
+
+    return ""
+

@@ -1,12 +1,20 @@
 from app.services.intent_engine import detect_intent
 from app.workflows.search_workflow import SearchWorkflow
 from app.services.conversation_engine import ConversationEngine
+from app.models.travel_response import TravelResponse
+from app.services.response_generator import ResponseGenerator, clean_response_text
+from app.services.conversation_context import ConversationContext
+from app.connectors.geocoding_client import GeocodingClient
+
 
 class SpotCore:
 
     def __init__(self):
         self.search = SearchWorkflow()
         self.chat = ConversationEngine()
+        self.response_gen = ResponseGenerator()
+        self.geocoder = GeocodingClient()
+        self.context = ConversationContext()
 
     def process(self, user_query: str):
 
@@ -14,63 +22,231 @@ class SpotCore:
         conversation = self.chat.detect(user_query)
 
         if conversation == "greeting":
-
-            return """
-👋 Hello!
-
-I'm SPOT AI.
-
-Your intelligent travel companion.
-
-I can help you with:
-
-🏨 Hotels
-🍴 Restaurants
-🌍 Tourist Attractions
-🌦 Weather
-💰 Budget
-🛡 Safety Tips
-📅 Trip Planning
-
-Where would you like to travel today?
-"""
+            answer = clean_response_text(
+                self.response_gen.generate_conversational_response(user_query)
+            )
+            self.context.add_to_history(user_query, answer)
+            return TravelResponse(
+                title="",
+                summary="",
+                places=[],
+                answer=answer
+            )
 
         elif conversation == "thanks":
-
-            return "😊 You're welcome! Happy to help."
+            answer = clean_response_text(
+                self.response_gen.generate_conversational_response(user_query)
+            )
+            self.context.add_to_history(user_query, answer)
+            return TravelResponse(
+                title="",
+                summary="",
+                places=[],
+                answer=answer
+            )
 
         elif conversation == "bye":
-
-            return "👋 Goodbye! Have a safe journey."
+            answer = clean_response_text(
+                self.response_gen.generate_conversational_response(user_query)
+            )
+            self.context.add_to_history(user_query, answer)
+            return TravelResponse(
+                title="",
+                summary="",
+                places=[],
+                answer=answer
+            )
 
         elif conversation == "help":
+            answer = clean_response_text(
+                self.response_gen.generate_conversational_response(user_query)
+            )
+            self.context.add_to_history(user_query, answer)
+            return TravelResponse(
+                title="",
+                summary="",
+                places=[],
+                answer=answer
+            )
 
-            return """
-Available commands
-
-• Hotels near Mysore
-
-• Restaurants near Ooty
-
-• Waterfalls near Coorg
-
-• Weather in Bangalore
-
-• Plan a trip to Goa
-"""
-
-        # Fallback to intent detection
+        # Fallback to intent detection for travel-related queries
         intent = detect_intent(user_query)
 
         if intent["intent"] == "search_places":
+            # Validate that we have location and category
+            if not intent.get("location") or not intent.get("category"):
+                answer = clean_response_text(
+                    self.response_gen.generate_conversational_response(user_query)
+                )
+                self.context.add_to_history(user_query, answer)
+                return TravelResponse(
+                    title="",
+                    summary="",
+                    places=[],
+                    answer=answer
+                )
 
-            return self.search.execute(
+            # Update context with location and category
+            self.context.update_location(intent["location"])
+            self.context.update_category(intent["category"])
+
+            result = self.search.execute(
                 location=intent["location"],
                 category=intent["category"],
                 user_query=user_query
             )
+            
+            self.context.add_to_history(
+                user_query, 
+                result.answer or result.summary,
+                location=intent["location"],
+                category=intent["category"]
+            )
+            
+            return result
 
-        return {
-            "success": False,
-            "message": "Intent not supported yet."
-        }
+        # Weather check - fetch and describe weather for location (ULTRA-CONCISE)
+        elif intent["intent"] == "weather_check":
+            location = intent.get("location", "")
+            if location:
+                self.context.update_location(location)
+                try:
+                    coords = self.geocoder.get_coordinates(location)
+                    if coords:
+                        answer = clean_response_text(
+                            self.response_gen.generate_weather_focused_response(
+                                location,
+                                coords["latitude"],
+                                coords["longitude"]
+                            )
+                        )
+                        self.context.add_to_history(user_query, answer, location=location)
+                        return TravelResponse(
+                            title=f"Weather in {location}",
+                            summary="",
+                            places=[],
+                            answer=answer
+                        )
+                except Exception:
+                    pass
+            
+            answer = clean_response_text(
+                self.response_gen.generate_conversational_response(user_query)
+            )
+            self.context.add_to_history(user_query, answer)
+            return TravelResponse(
+                title="",
+                summary="",
+                places=[],
+                answer=answer
+            )
+
+        # Safety advice
+        elif intent["intent"] == "safety_advice":
+            location = intent.get("location", "")
+            if location:
+                self.context.update_location(location)
+                answer = clean_response_text(
+                    self.response_gen.generate_safety_response(location)
+                )
+                self.context.add_to_history(user_query, answer, location=location)
+                return TravelResponse(
+                    title=f"Safety Tips for {location}",
+                    summary="",
+                    places=[],
+                    answer=answer
+                )
+
+        # For trip planning, budget estimation
+        elif intent["intent"] in ["plan_trip", "budget_estimation"]:
+            location = intent.get("location", "")
+            if location:
+                self.context.update_location(location)
+
+            answer = clean_response_text(
+                self.response_gen.generate_conversational_response(user_query)
+            )
+            self.context.add_to_history(user_query, answer, location=location)
+
+            calendar_data = None
+            if intent.get("date"):
+                date_value = intent["date"]
+                if " to " in date_value:
+                    start_date, end_date = date_value.split(" to ", 1)
+                else:
+                    start_date = end_date = date_value
+                calendar_data = {
+                    "start_date": start_date,
+                    "end_date": end_date,
+                    "editable": True,
+                    "highlighted_dates": [start_date, end_date]
+                }
+
+            budget_data = None
+            if intent.get("budget"):
+                budget_data = {
+                    "amount": intent["budget"],
+                    "currency": "INR",
+                    "editable": True,
+                    "animation": "incremental"
+                }
+
+            return TravelResponse(
+                title=intent["intent"].replace("_", " ").title(),
+                summary=answer,
+                places=[],
+                answer=answer,
+                calendar=calendar_data,
+                budget=budget_data
+            )
+
+        # Place information queries (Wikipedia + highlights)
+        elif intent["intent"] == "place_info":
+            place_name = intent.get("location", "")
+            if place_name:
+                self.context.update_location(place_name)
+                
+                from app.services.place_info_service import PlaceInfoService
+                place_service = PlaceInfoService()
+                
+                # Get comprehensive place info
+                place_info = place_service.get_place_info(place_name)
+                
+                # Format response
+                response_text = place_service.format_place_info_response(place_info)
+                
+                self.context.add_to_history(user_query, response_text, location=place_name)
+                
+                image_carousel = place_info.get("images", [])
+                if not image_carousel and place_info.get("image"):
+                    image_carousel.append(place_info.get("image"))
+
+                return TravelResponse(
+                    title=place_info.get("name", place_name),
+                    summary=response_text,
+                    places=[],
+                    answer=response_text,
+                    image=image_carousel[0] if image_carousel else None,
+                    highlights=place_info.get("highlights", []),
+                    best_time=place_info.get("best_time", ""),
+                    image_carousel=image_carousel,
+                    map_data={
+                        "latitude": place_info.get("latitude"),
+                        "longitude": place_info.get("longitude"),
+                        "label": place_info.get("name", place_name),
+                        "redirect_url": f"https://www.google.com/maps/search/{place_name.replace(' ', '+')}"
+                    }
+                )
+
+        # Catch-all: use AI to respond to unsupported intents
+        else:
+            answer = clean_response_text(
+                self.response_gen.generate_conversational_response(user_query)
+            )
+            self.context.add_to_history(user_query, answer)
+            return TravelResponse(
+                title="",
+                summary="",
+                places=[],
+                answer=answer
+            )

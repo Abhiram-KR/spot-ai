@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from typing import Optional
 
 
 @dataclass
@@ -10,4 +11,4 @@ class WikiSummary:
 
     summary: str
 
-    image: str | None = None
+    image: Optional[str] = None

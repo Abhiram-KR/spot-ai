@@ -1,5 +1,5 @@
-from dataclasses import dataclass
-from typing import List
+from dataclasses import dataclass, field
+from typing import List, Optional
 
 
 @dataclass
@@ -9,12 +9,22 @@ class TravelResponse:
 
     summary: str
 
-    places: List
+    places: List = field(default_factory=list)
 
-    weather: object = None
+    weather: Optional[object] = None
 
-    wiki: object = None
+    wiki: Optional[object] = None
 
-    budget: object = None
+    budget: Optional[object] = None
 
     recommendation: str = ""
+    
+    answer: Optional[str] = None
+    
+    safety_tips: Optional[str] = None
+    
+    image: Optional[str] = None  # For Wikipedia place images
+    
+    highlights: Optional[List[str]] = None  # For place highlights
+    
+    best_time: Optional[str] = None  # For best time to visit

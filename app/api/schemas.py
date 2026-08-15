@@ -16,11 +16,22 @@ class PlaceSchema(BaseModel):
 class TravelResponseSchema(BaseModel):
     title: str
     summary: str
-    places: List[PlaceSchema]
+    places: List[PlaceSchema] = []
+    answer: Optional[str] = None
+    safety_tips: Optional[str] = None
+    weather: Optional[object] = None
+    image: Optional[str] = None  # For place info images
+    highlights: Optional[List[str]] = None  # For place highlights
+    best_time: Optional[str] = None  # For place info
+    calendar: Optional[dict] = None
+    budget: Optional[dict] = None
+    image_carousel: Optional[List[str]] = None
+    map_data: Optional[dict] = None
 
 
 class ApiResponseSchema(BaseModel):
     success: bool
-    type: str
+    type: str  # 'travel_search', 'conversation', 'place_info', 'weather', 'error'
     query: str
-    response: TravelResponseSchema
+    response: Optional[TravelResponseSchema] = None
+    message: Optional[str] = None

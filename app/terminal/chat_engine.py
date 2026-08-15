@@ -20,6 +20,19 @@ def start_chat():
 
         thinking()
 
-        response = spot.process(query)
-
-        build_response(str(response))
+        try:
+            response = spot.process(query)
+            
+            # Handle TravelResponse objects
+            if hasattr(response, 'answer') and response.answer:
+                build_response(response.answer)
+            elif hasattr(response, 'summary') and response.summary:
+                build_response(response.summary)
+            elif hasattr(response, '__dict__'):
+                # Fallback for dataclass objects
+                build_response(str(response))
+            else:
+                # Fallback for dict or string responses
+                build_response(str(response) if response else "No response available")
+        except Exception as e:
+            build_response(f"Error processing request: {str(e)}\n\nPlease try again.")
