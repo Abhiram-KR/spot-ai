@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from typing import Optional
+from typing import List, Optional
 
 
 @dataclass
@@ -12,3 +12,11 @@ class WikiSummary:
     summary: str
 
     image: Optional[str] = None
+    images: List[str] = None
+    latitude: Optional[float] = None
+    longitude: Optional[float] = None
+
+    def __post_init__(self):
+        # Do not share a mutable list between Wikipedia results.
+        if self.images is None:
+            self.images = []

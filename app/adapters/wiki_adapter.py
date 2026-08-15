@@ -2,15 +2,17 @@ from app.models.wiki import WikiSummary
 
 
 def wikipedia_to_summary(data):
-
-    image = None
-
-    if "thumbnail" in data:
-        image = data["thumbnail"]["source"]
+    thumbnail = data.get("thumbnail") or {}
+    original = data.get("originalimage") or {}
+    image = original.get("source") or thumbnail.get("source")
+    coordinates = data.get("coordinates") or {}
 
     return WikiSummary(
         title=data.get("title", ""),
         description=data.get("description", ""),
         summary=data.get("extract", ""),
-        image=image
+        image=image,
+        images=[image] if image else [],
+        latitude=coordinates.get("lat"),
+        longitude=coordinates.get("lon")
     )
