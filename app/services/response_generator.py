@@ -11,11 +11,21 @@ class ResponseGenerator:
         self.weather_client = WeatherClient()
         self.context = ConversationContext()
     
-    def generate_travel_response(self, location: str, category: str, places: list) -> str:
+    def generate_travel_response(
+        self, location: str, category: str, places: list, user_query: str = ""
+    ) -> str:
         """Generate a natural response for travel searches"""
         
         places_text = self._format_places(places)
         
+        is_hotel_search = any(
+            word in category.lower()
+            for word in ("hotel", "stay", "accommodation", "resort", "lodge")
+        )
+        hotel_instructions = """
+This is a hotel/stay request. Start with a short, enthusiastic line, then give mini details for only the best 2-3 stays: name, rating (if supplied), area/address, and one useful highlight. End on a separate final line: "To tailor the best stay, share your budget per night and check-in/check-out dates." Do not invent prices, amenities, ratings, or availability.
+""" if is_hotel_search else ""
+
         prompt = f"""
 You are SPOT AI, a friendly travel assistant. User is asking about {category} in {location}.
 
@@ -28,6 +38,7 @@ Generate a focused response that:
 3. Keep it SHORT and concise
 4. No markdown symbols
 5. Format: Emoji + Place name + 1-line description
+{hotel_instructions}
 
 Example format:
 🏨 Hotel Name - Great location with amazing views
@@ -93,6 +104,9 @@ Keep it SHORT and practical. No markdown symbols.
     
     def generate_conversational_response(self, query: str) -> str:
         """Generate context-aware conversational response"""
+
+        if self._is_greeting(query):
+            return "Hi! 🌍 Ready to explore? Try: hotels, places to visit, or a trip plan."
         
         context = self.context.get_context_summary()
         
@@ -109,12 +123,23 @@ Respond naturally and warmly:
 3. Keep it 1-2 sentences
 4. No markdown symbols
 5. Be helpful and friendly
+6. For any hotel, stay, resort, lodge, or accommodation request: first give mini details for 2-3 suitable stays when available, then ask for the budget per night and check-in/check-out dates. Do not invent prices or availability.
 
 If user asks "Which is best spot to visit right now?" and last location is Munnar, assume they mean Munnar.
 If user asks "Budget friendly hotels?" and last location is Munnar, assume they're looking in Munnar.
 """
         
         return ask_spot(prompt)
+
+    @staticmethod
+    def _is_greeting(query: str) -> bool:
+        """Return true for a standalone greeting, not a travel request."""
+        normalized = " ".join(query.lower().strip().split()).strip("!.,? ")
+        greetings = {
+            "hi", "hello", "hey", "hai", "good morning", "good afternoon",
+            "good evening", "hi spot", "hello spot", "hey spot", "hai spot",
+        }
+        return normalized in greetings
     
     def generate_weather_focused_response(self, location: str, latitude: float, longitude: float) -> str:
         """Generate ULTRA-CONCISE weather-only response"""

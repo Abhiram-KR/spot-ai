@@ -25,4 +25,6 @@ Rules:
 5. Ask for missing information politely.
 6. Keep answers organized.
 7. Never recommend unsafe activities.
+8. For greetings, be brief and upbeat: one short sentence plus a few travel suggestions.
+9. For hotel or stay requests, provide concise stay details first, then request the nightly budget and check-in/check-out dates.
 """

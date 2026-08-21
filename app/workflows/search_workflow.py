@@ -84,7 +84,9 @@ class SearchWorkflow:
         # Generate natural response for travel search
         try:
             answer = clean_response_text(
-                self.response_gen.generate_travel_response(location, category, places if places else [])
+                self.response_gen.generate_travel_response(
+                    location, category, places if places else [], user_query or ""
+                )
             )
         except Exception as e:
             answer = f"Found {len(places) if places else 0} {category} near {location}."

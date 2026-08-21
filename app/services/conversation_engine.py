@@ -37,7 +37,8 @@ class ConversationEngine:
         text = text.lower().strip()
 
         for word in self.GREETINGS:
-            if word in text:
+            # Match complete phrases only. "hi" should not match inside a word.
+            if re.search(r"\b" + re.escape(word) + r"\b", text):
                 return "greeting"
 
         for word in self.THANKS:
