@@ -22,8 +22,11 @@ class SpotCore:
         conversation = self.chat.detect(user_query)
 
         if conversation == "greeting":
-            answer = clean_response_text(
-                self.response_gen.generate_conversational_response(user_query)
+            # Keep greetings fast and predictable; a language-model response
+            # here can otherwise become an unnecessarily long paragraph.
+            answer = (
+                "Hey! I’m SPOT, your travel companion. Tell me where you’d "
+                "like to go, and I’ll help plan the perfect itinerary. 🌍"
             )
             self.context.add_to_history(user_query, answer)
             return TravelResponse(
