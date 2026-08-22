@@ -1,3 +1,5 @@
+import re
+
 from app.ai.gemini_service import ask_spot
 from app.connectors.weather_client import WeatherClient
 from app.models.weather import Weather
@@ -305,6 +307,8 @@ def clean_response_text(text: str) -> str:
     result = text
     for old, new in replacements:
         result = result.replace(old, new)
-    
-    return result
+
+    # Generated answers should begin with the useful content, not a generic
+    # salutation such as "Hello!".
+    return re.sub(r"^\s*hello[!,.]?\s*", "", result, flags=re.IGNORECASE)
 

@@ -108,7 +108,7 @@ def extract_weather_location(query: str) -> str | None:
         return None
 
     match = re.search(
-        r"\b(?:weather|temperature|forecast)\b\s*(?:in|at|for)?\s*(.*)",
+        r"\b(?:weather|wheather|wether|temperature|forecast)\b\s*(?:in|at|for)?\s*(.*)",
         query,
         re.IGNORECASE,
     )

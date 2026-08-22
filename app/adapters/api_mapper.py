@@ -9,7 +9,8 @@ from app.services.response_generator import clean_response_text
 def build_api_response(query, travel_response):
     """Build API response with flexible parsing - checks for answer field first"""
     
-    answer = clean_response_text(travel_response.answer) if travel_response.answer else None
+    # Keep Markdown in the primary answer so urgent weather warnings can be bold.
+    answer = travel_response.answer if travel_response.answer else None
     summary = clean_response_text(travel_response.summary) if travel_response.summary else ""
     image = getattr(travel_response, 'image', None)
     weather_text = clean_response_text(travel_response.weather) if travel_response.weather else None
@@ -34,7 +35,9 @@ def build_api_response(query, travel_response):
             )
 
     response_type = "conversation"
-    if travel_response.places:
+    if travel_response.title.lower().startswith("weather in "):
+        response_type = "weather"
+    elif travel_response.places:
         response_type = "travel_search"
     elif image:
         response_type = "place_info"
