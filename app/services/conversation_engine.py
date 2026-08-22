@@ -15,8 +15,7 @@ class ConversationEngine:
 
     THANKS = [
         "thanks",
-        "thank you",
-        "thx"
+        "thank you"
     ]
 
     BYE = [
@@ -37,8 +36,7 @@ class ConversationEngine:
         text = text.lower().strip()
 
         for word in self.GREETINGS:
-            # Match complete phrases only. "hi" should not match inside a word.
-            if re.search(r"\b" + re.escape(word) + r"\b", text):
+            if word in text:
                 return "greeting"
 
         for word in self.THANKS:
