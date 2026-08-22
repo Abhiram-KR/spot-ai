@@ -23,6 +23,18 @@ def detect_intent(user_query):
             "preference": ""
         }
 
+    place_search = extract_place_search(user_query)
+    if place_search:
+        return {
+            "intent": "search_places",
+            "location": place_search,
+            "category": "attractions",
+            "date": "",
+            "budget": "",
+            "travel_style": "",
+            "preference": ""
+        }
+
     # First check if it's a place info query
     if is_place_query(user_query):
         place_name = extract_place_name(user_query)
@@ -119,6 +131,21 @@ def extract_weather_location(query: str) -> str | None:
     if location.lower() in {"", "now", "today", "there", "here"}:
         return ""
     return location
+
+
+def extract_place_search(query: str) -> str | None:
+    """Recognize common 'best places to visit' searches without AI parsing."""
+    if not query:
+        return None
+
+    match = re.search(
+        r"\b(?:best\s+)?(?:place|places|spot|spots|attraction|attractions|"
+        r"tourist\s+place|tourist\s+places)\s*(?:to\s+visit)?\s*"
+        r"(?:in|at|near)\s+(.+)",
+        query,
+        re.IGNORECASE,
+    )
+    return match.group(1).strip(" ?!.,") if match else None
 
 
 def extract_date_range(query: str) -> str:

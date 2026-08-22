@@ -50,14 +50,15 @@ Generate a focused response that:
 1. Mentions 2-3 top places with brief descriptions
 2. Include relevant emoji (🏨 for hotels, 🍴 for restaurants, 🏛️ for attractions)
 3. Keep it SHORT and concise
-4. No markdown symbols
-5. Format: Emoji + Place name + 1-line description
+4. Do not start with a greeting or introduce SPOT.
+5. Format: 1. Emoji **Place name** — one-line description
+6. Use Markdown bold only for the place name.
 {hotel_instructions}
 
 Example format:
-🏨 Hotel Name - Great location with amazing views
-🍴 Restaurant Name - Best local cuisine in town
-🏛️ Attraction Name - Historical landmark worth visiting
+1. 🏨 **Hotel Name** — Great location with amazing views
+2. 🍴 **Restaurant Name** — Best local cuisine in town
+3. 🏛️ **Attraction Name** — Historical landmark worth visiting
 """
         
         return ask_spot(prompt)
@@ -293,7 +294,6 @@ def clean_response_text(text: str) -> str:
     
     # Remove markdown symbols but keep emojis
     replacements = [
-        ('**', ''),
         ('##', ''),
         ('###', ''),
         ('####', ''),
@@ -308,7 +308,15 @@ def clean_response_text(text: str) -> str:
     for old, new in replacements:
         result = result.replace(old, new)
 
-    # Generated answers should begin with the useful content, not a generic
-    # salutation such as "Hello!".
-    return re.sub(r"^\s*hello[!,.]?\s*", "", result, flags=re.IGNORECASE)
+    # Generated answers should begin with useful content, not a generic
+    # salutation or SPOT self-introduction.
+    result = re.sub(r"^\s*hello[!,.]?\s*", "", result, flags=re.IGNORECASE)
+    return re.sub(
+        r"^\s*(?:i\s*(?:am|'m|’m)\s+spot(?:\s+ai)?"
+        r"(?:,?\s*(?:your|the)\s+(?:yatra\s+)?travel\s+assistant)?"
+        r"[,!.]?\s*)",
+        "",
+        result,
+        flags=re.IGNORECASE,
+    )
 

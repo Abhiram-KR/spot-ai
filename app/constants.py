@@ -17,6 +17,15 @@ CATEGORY_MAPPING = {
     # Museums
     "museum": "entertainment.museum",
 
+    # Tourist attractions
+    "attraction": "tourism.sights",
+    "attractions": "tourism.sights",
+    "place to visit": "tourism.sights",
+    "places to visit": "tourism.sights",
+    "tourist place": "tourism.sights",
+    "tourist places": "tourism.sights",
+    "sightseeing": "tourism.sights",
+
     # Hospital
     "hospital": "healthcare.hospital",
 
