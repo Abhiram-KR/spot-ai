@@ -22,8 +22,20 @@ class ResponseGenerator:
             word in category.lower()
             for word in ("hotel", "stay", "accommodation", "resort", "lodge")
         )
-        hotel_instructions = """
-This is a hotel/stay request. Start with a short, enthusiastic line, then give mini details for only the best 2-3 stays: name, rating (if supplied), area/address, and one useful highlight. End on a separate final line: "To tailor the best stay, share your budget per night and check-in/check-out dates." Do not invent prices, amenities, ratings, or availability.
+        hotel_instructions = f"""
+This is a hotel/stay request. Do NOT start with "Hello", "Hi", an introduction, or an offer to help.
+
+Use this response structure:
+Here are a few stays in {location}:
+🏨 Hotel name — rating (only if supplied), area/address, and a concise facility or description only when it is supplied in the results.
+
+List only 2-3 stays. Never invent prices, cheap/expensive labels, facilities, ratings, or availability. Say that availability needs date confirmation only if the user asks about availability.
+
+User's current request: "{user_query}"
+Recent context:
+{self.context.get_context_summary()}
+
+Finish with one short, natural question for ONLY the information still missing from the current request or recent context: check-in/check-out dates, number of guests, and nightly budget. For example: "Share your dates, number of guests, and budget per night, and I’ll narrow these down for your trip." Do not ask again for information the user has already provided.
 """ if is_hotel_search else ""
 
         prompt = f"""
@@ -123,7 +135,8 @@ Respond naturally and warmly:
 3. Keep it 1-2 sentences
 4. No markdown symbols
 5. Be helpful and friendly
-6. For any hotel, stay, resort, lodge, or accommodation request: first give mini details for 2-3 suitable stays when available, then ask for the budget per night and check-in/check-out dates. Do not invent prices or availability.
+6. Do not begin with a greeting or an introduction; answer the user's request directly.
+7. For any hotel, stay, resort, lodge, or accommodation request: first give mini details for 2-3 suitable stays when available, then ask only for missing dates, guest count, and nightly budget. Do not invent prices, facilities, or availability.
 
 If user asks "Which is best spot to visit right now?" and last location is Munnar, assume they mean Munnar.
 If user asks "Budget friendly hotels?" and last location is Munnar, assume they're looking in Munnar.
@@ -153,16 +166,29 @@ If user asks "Budget friendly hotels?" and last location is Munnar, assume they'
         emoji = self._get_weather_emoji(weather.weather)
         feeling = self._interpret_weather(weather)
         
-        # Ultra-short format: emoji + temp + feeling
-        response = f"{emoji} {weather.temperature}°C - {feeling}"
-        
-        if weather.humidity > 75:
-            response += " 💦 High humidity"
-        
+        trip_assessment, safety_tip, urgent = self._assess_trip_weather(weather)
+        safety_text = f"**{safety_tip}**" if urgent else safety_tip
+        return (
+            f"{emoji} {weather.temperature:.1f}°C — {feeling}\n"
+            f"{trip_assessment} {safety_text}"
+        )
+
+    def _assess_trip_weather(self, weather: Weather) -> tuple[str, str, bool]:
+        """Return a brief suitability assessment based on live weather data."""
+        condition = weather.weather.lower()
+
+        if "thunder" in condition or "storm" in condition:
+            return "Not ideal for outdoor travel.", "Avoid open areas and water.", True
+        if "rain" in condition or "drizzle" in condition:
+            return "Okay with a rain plan.", "Carry an umbrella; avoid waterlogged roads.", True
+        if weather.temperature >= 38:
+            return "Not ideal during midday.", "Hydrate and avoid direct midday sun.", True
+        if weather.temperature <= 10:
+            return "Fine with warm layers.", "Wear a warm jacket.", False
         if weather.wind_speed > 15:
-            response += " 💨 Windy"
-        
-        return response
+            return "Fine, but windy outdoors.", "Secure hats and loose belongings.", False
+
+        return "Good for outdoor plans.", "Use sunscreen and carry water.", False
     
     def _get_weather_emoji(self, weather: str) -> str:
         """Map weather condition to emoji"""
@@ -190,7 +216,7 @@ If user asks "Budget friendly hotels?" and last location is Munnar, assume they'
         return '🌤️'  # Default
     
     def _interpret_weather(self, weather: Weather) -> str:
-        """Generate short weather interpretation"""
+        """Generate a two-word-style temperature and condition description."""
         
         temp = weather.temperature
         condition = weather.weather.lower()
@@ -205,16 +231,25 @@ If user asks "Budget friendly hotels?" and last location is Munnar, assume they'
         else:
             feeling = "Cold"
         
-        if 'rain' in condition or 'drizzle' in condition:
-            return f"{feeling}, Rainy"
-        elif 'cloud' in condition:
-            return f"{feeling}, Cloudy"
+        if 'thunder' in condition or 'storm' in condition:
+            condition_label = "Stormy"
+        elif 'rain' in condition or 'drizzle' in condition:
+            condition_label = "Showers"
+        elif 'cloud' in condition or 'overcast' in condition:
+            condition_label = "Cloudy"
         elif 'clear' in condition or 'sunny' in condition:
-            return f"{feeling}, Sunny"
+            condition_label = "Clear"
         elif 'fog' in condition or 'mist' in condition:
-            return f"{feeling}, Misty"
-        
-        return feeling
+            condition_label = "Misty"
+        else:
+            condition_label = weather.weather.title()
+
+        details = [feeling, condition_label]
+        if humidity > 75:
+            details.append("Humid")
+        if weather.wind_speed > 15:
+            details.append("Windy")
+        return ", ".join(details)
     
     def _format_places(self, places: list) -> str:
         """Format places list into readable text"""
@@ -226,11 +261,13 @@ If user asks "Budget friendly hotels?" and last location is Munnar, assume they'
             name = getattr(place, 'name', 'Unknown')
             rating = getattr(place, 'rating', None)
             address = getattr(place, 'address', 'Address not available')
+            description = getattr(place, 'description', None)
+            details = f" - {description}" if description else ""
             
             if rating:
-                formatted.append(f"{i}. {name} (Rating: {rating}/5) - {address}")
+                formatted.append(f"{i}. {name} (Rating: {rating}/5) - {address}{details}")
             else:
-                formatted.append(f"{i}. {name} - {address}")
+                formatted.append(f"{i}. {name} - {address}{details}")
         
         return "\n".join(formatted)
     

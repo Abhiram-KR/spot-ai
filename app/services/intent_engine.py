@@ -8,7 +8,21 @@ from app.services.place_info_service import is_place_query, extract_place_name
 
 def detect_intent(user_query):
     """Detect intent from user query with conversation context"""
-    
+
+    context = ConversationContext()
+    last_location = context.get_last_location()
+    weather_location = extract_weather_location(user_query)
+    if weather_location is not None:
+        return {
+            "intent": "weather_check",
+            "location": weather_location or last_location or "",
+            "category": "",
+            "date": "",
+            "budget": "",
+            "travel_style": "",
+            "preference": ""
+        }
+
     # First check if it's a place info query
     if is_place_query(user_query):
         place_name = extract_place_name(user_query)
@@ -22,9 +36,6 @@ def detect_intent(user_query):
                 "travel_style": "",
                 "preference": ""
             }
-    
-    context = ConversationContext()
-    last_location = context.get_last_location()
     
     context_hint = ""
     if last_location:
@@ -89,6 +100,25 @@ def detect_intent(user_query):
             intent["location"] = last_location
     
     return intent
+
+
+def extract_weather_location(query: str) -> str | None:
+    """Recognize direct weather questions before they reach general chat."""
+    if not query:
+        return None
+
+    match = re.search(
+        r"\b(?:weather|temperature|forecast)\b\s*(?:in|at|for)?\s*(.*)",
+        query,
+        re.IGNORECASE,
+    )
+    if not match:
+        return None
+
+    location = match.group(1).strip(" ?!.,")
+    if location.lower() in {"", "now", "today", "there", "here"}:
+        return ""
+    return location
 
 
 def extract_date_range(query: str) -> str:
@@ -191,4 +221,3 @@ def extract_budget(query: str) -> str:
         return f"{amount} INR"
 
     return ""
-

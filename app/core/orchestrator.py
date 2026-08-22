@@ -116,12 +116,11 @@ class SpotCore:
                 try:
                     coords = self.geocoder.get_coordinates(location)
                     if coords:
-                        answer = clean_response_text(
-                            self.response_gen.generate_weather_focused_response(
-                                location,
-                                coords["latitude"],
-                                coords["longitude"]
-                            )
+                        # Preserve Markdown bolding for important weather warnings.
+                        answer = self.response_gen.generate_weather_focused_response(
+                            location,
+                            coords["latitude"],
+                            coords["longitude"]
                         )
                         self.context.add_to_history(user_query, answer, location=location)
                         return TravelResponse(
@@ -133,8 +132,10 @@ class SpotCore:
                 except Exception:
                     pass
             
-            answer = clean_response_text(
-                self.response_gen.generate_conversational_response(user_query)
+            answer = (
+                f"🌐 Live weather is unavailable for {location}. Try again shortly."
+                if location
+                else "Which destination would you like the weather for?"
             )
             self.context.add_to_history(user_query, answer)
             return TravelResponse(

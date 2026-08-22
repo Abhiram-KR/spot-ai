@@ -64,39 +64,32 @@ class PlaceInfoService:
             return self._get_fallback_place_info(place_name)
     
     def format_place_info_response(self, place_info: dict) -> str:
-        """Format place info into a readable response with all details"""
+        """Format a concise, fact-based place overview for the chat response."""
         
         if not place_info or "name" not in place_info:
             return "Sorry, I couldn't find information about that place."
         
         name = place_info.get("name", "")
-        images = place_info.get("images", [])
+        description = place_info.get("description", "")
         summary = place_info.get("summary", "")
         highlights = place_info.get("highlights", [])
         best_time = place_info.get("best_time", "")
         activities = place_info.get("what_to_do", [])
         
-        response = f"""
-📍 {name}
-
-{summary}
-
-Highlights:"""
+        response = f"📍 {name}"
+        if description:
+            response += f"\nKnown for: {description}"
+        if summary:
+            response += f"\nAbout: {summary}"
         
-        for highlight in highlights[:3]:  # Top 3 highlights
-            response += f"\n✓ {highlight}"
+        for highlight in highlights[:3]:
+            response += f"\n• {highlight}"
         
         if best_time:
-            response += f"\n\nBest time to visit: {best_time}"
+            response += f"\nBest time: {best_time}"
         
         if activities:
-            response += "\n\nThings to do:"
-            for activity in activities[:3]:  # Top 3 activities
-                response += f"\n• {activity}"
-        
-        if images:
-            for image in images:
-                response += f"\n\n[Image: {image}]"
+            response += f"\nTry: {', '.join(activities[:3])}"
         
         return response
     
@@ -105,14 +98,14 @@ Highlights:"""
         
         try:
             prompt = f"""
-Extract 3-4 key highlight points from this text about {place_name}:
+Extract 3 concise traveler-focused facts from this Wikipedia text about {place_name}:
 
 Text: {summary[:500]}
 
 Return as a simple list (one per line, no bullets):
-- Each highlight should be 1-2 sentences max
-- Focus on unique features, history, or attractions
-- Make it interesting for travelers
+- Each line must be 12 words or fewer.
+- Cover why it is popular, its special feature or history, and a visitor highlight.
+- Use only facts supported by the text. Do not invent festivals, events, prices, facilities, or current information.
 """
             
             response = ask_spot(prompt)
@@ -185,7 +178,7 @@ Return as simple list (one activity per line, no bullets):
         except Exception:
             return ["Sightseeing", "Photography", "Local exploration"]
     
-    def _truncate_summary(self, summary: str, max_length: int = 300) -> str:
+    def _truncate_summary(self, summary: str, max_length: int = 180) -> str:
         """Truncate summary to reasonable length"""
         
         if len(summary) <= max_length:
