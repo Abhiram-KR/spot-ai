@@ -28,3 +28,9 @@ class TravelResponse:
     highlights: Optional[List[str]] = None  # For place highlights
     
     best_time: Optional[str] = None  # For best time to visit
+
+    calendar: Optional[dict] = None
+
+    image_carousel: Optional[List[str]] = None  # Wikipedia article images
+
+    map_data: Optional[dict] = None
