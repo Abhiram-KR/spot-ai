@@ -4,4 +4,5 @@ google-genai
 requests
 wikipedia
 python-dotenv
+firebase-admin
 hai

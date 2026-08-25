@@ -1,0 +1,2708 @@
+{
+  "tirupati": {
+    "placeId": "tirupati",
+    "name": "Tirupati",
+    "country": "India",
+    "state": "Andhra Pradesh",
+    "description": "Tirupati is a major pilgrimage destination known for Tirumala Temple and the surrounding hills.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 13.6288,
+      "longitude": 79.4192
+    },
+    "geoPoint": {
+      "latitude": 13.6288,
+      "longitude": 79.4192
+    },
+    "categories": [
+      "Culture",
+      "Sightseeing",
+      "Family"
+    ],
+    "keywords": [
+      "pilgrimage",
+      "temple",
+      "spiritual",
+      "hills"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "visakhapatnam": {
+    "placeId": "visakhapatnam",
+    "name": "Visakhapatnam",
+    "country": "India",
+    "state": "Andhra Pradesh",
+    "description": "A coastal city known for beaches, viewpoints, museums and scenic hills.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 17.6868,
+      "longitude": 83.2185
+    },
+    "geoPoint": {
+      "latitude": 17.6868,
+      "longitude": 83.2185
+    },
+    "categories": [
+      "Sightseeing",
+      "Relax",
+      "Family",
+      "Food"
+    ],
+    "keywords": [
+      "beach",
+      "coast",
+      "hills",
+      "city",
+      "photography"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "araku_valley": {
+    "placeId": "araku_valley",
+    "name": "Araku Valley",
+    "country": "India",
+    "state": "Andhra Pradesh",
+    "description": "A scenic hill valley known for coffee plantations, forests and tribal culture.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 18.3273,
+      "longitude": 82.8774
+    },
+    "geoPoint": {
+      "latitude": 18.3273,
+      "longitude": 82.8774
+    },
+    "categories": [
+      "Adventure",
+      "Relax",
+      "Culture",
+      "Family"
+    ],
+    "keywords": [
+      "hills",
+      "coffee",
+      "trekking",
+      "forest",
+      "nature"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "tawang": {
+    "placeId": "tawang",
+    "name": "Tawang",
+    "country": "India",
+    "state": "Arunachal Pradesh",
+    "description": "A high-altitude destination known for monasteries, mountain scenery and adventure roads.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 27.5869,
+      "longitude": 91.8594
+    },
+    "geoPoint": {
+      "latitude": 27.5869,
+      "longitude": 91.8594
+    },
+    "categories": [
+      "Culture",
+      "Adventure",
+      "Sightseeing"
+    ],
+    "keywords": [
+      "mountains",
+      "monastery",
+      "trekking",
+      "snow",
+      "photography"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "ziro_valley": {
+    "placeId": "ziro_valley",
+    "name": "Ziro Valley",
+    "country": "India",
+    "state": "Arunachal Pradesh",
+    "description": "A peaceful valley surrounded by green hills, known for landscapes and local culture.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 27.546,
+      "longitude": 93.8278
+    },
+    "geoPoint": {
+      "latitude": 27.546,
+      "longitude": 93.8278
+    },
+    "categories": [
+      "Relax",
+      "Culture",
+      "Adventure"
+    ],
+    "keywords": [
+      "valley",
+      "hills",
+      "nature",
+      "culture",
+      "photography"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "bomdila": {
+    "placeId": "bomdila",
+    "name": "Bomdila",
+    "country": "India",
+    "state": "Arunachal Pradesh",
+    "description": "A mountain town offering Himalayan views, monasteries and forested landscapes.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 27.2646,
+      "longitude": 92.4241
+    },
+    "geoPoint": {
+      "latitude": 27.2646,
+      "longitude": 92.4241
+    },
+    "categories": [
+      "Adventure",
+      "Culture",
+      "Sightseeing"
+    ],
+    "keywords": [
+      "mountains",
+      "monastery",
+      "hiking",
+      "forest",
+      "viewpoint"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "guwahati": {
+    "placeId": "guwahati",
+    "name": "Guwahati",
+    "country": "India",
+    "state": "Assam",
+    "description": "A gateway city known for temples, the Brahmaputra River and nearby attractions.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 26.1445,
+      "longitude": 91.7362
+    },
+    "geoPoint": {
+      "latitude": 26.1445,
+      "longitude": 91.7362
+    },
+    "categories": [
+      "Culture",
+      "Sightseeing",
+      "Family",
+      "Food"
+    ],
+    "keywords": [
+      "temple",
+      "river",
+      "city",
+      "culture"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "kaziranga": {
+    "placeId": "kaziranga",
+    "name": "Kaziranga National Park",
+    "country": "India",
+    "state": "Assam",
+    "description": "A famous wildlife destination known for one-horned rhinoceroses, wetlands and grasslands.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 26.5775,
+      "longitude": 93.1711
+    },
+    "geoPoint": {
+      "latitude": 26.5775,
+      "longitude": 93.1711
+    },
+    "categories": [
+      "Adventure",
+      "Family",
+      "Learning"
+    ],
+    "keywords": [
+      "wildlife",
+      "safari",
+      "nature",
+      "photography",
+      "education"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "majuli": {
+    "placeId": "majuli",
+    "name": "Majuli",
+    "country": "India",
+    "state": "Assam",
+    "description": "A river island known for Assamese culture, satras, crafts and peaceful landscapes.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 27.0016,
+      "longitude": 94.2253
+    },
+    "geoPoint": {
+      "latitude": 27.0016,
+      "longitude": 94.2253
+    },
+    "categories": [
+      "Culture",
+      "Relax",
+      "Learning"
+    ],
+    "keywords": [
+      "island",
+      "culture",
+      "heritage",
+      "crafts",
+      "river"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "bodh_gaya": {
+    "placeId": "bodh_gaya",
+    "name": "Bodh Gaya",
+    "country": "India",
+    "state": "Bihar",
+    "description": "A globally important Buddhist pilgrimage destination associated with the enlightenment of Buddha.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 24.6961,
+      "longitude": 84.991
+    },
+    "geoPoint": {
+      "latitude": 24.6961,
+      "longitude": 84.991
+    },
+    "categories": [
+      "Culture",
+      "Learning",
+      "Sightseeing"
+    ],
+    "keywords": [
+      "buddhism",
+      "temple",
+      "history",
+      "spiritual",
+      "heritage"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "nalanda": {
+    "placeId": "nalanda",
+    "name": "Nalanda",
+    "country": "India",
+    "state": "Bihar",
+    "description": "An ancient learning centre famous for archaeological ruins and Buddhist heritage.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 25.1357,
+      "longitude": 85.4438
+    },
+    "geoPoint": {
+      "latitude": 25.1357,
+      "longitude": 85.4438
+    },
+    "categories": [
+      "Culture",
+      "Learning",
+      "Sightseeing"
+    ],
+    "keywords": [
+      "history",
+      "education",
+      "archaeology",
+      "buddhism",
+      "heritage"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "rajgir": {
+    "placeId": "rajgir",
+    "name": "Rajgir",
+    "country": "India",
+    "state": "Bihar",
+    "description": "A historic destination surrounded by hills, temples and ancient Buddhist and Jain sites.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 25.0278,
+      "longitude": 85.4203
+    },
+    "geoPoint": {
+      "latitude": 25.0278,
+      "longitude": 85.4203
+    },
+    "categories": [
+      "Culture",
+      "Learning",
+      "Family",
+      "Relax"
+    ],
+    "keywords": [
+      "history",
+      "hills",
+      "temple",
+      "heritage",
+      "spiritual"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "chitrakote_falls": {
+    "placeId": "chitrakote_falls",
+    "name": "Chitrakote Falls",
+    "country": "India",
+    "state": "Chhattisgarh",
+    "description": "A broad waterfall on the Indravati River surrounded by forested landscapes.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 19.21,
+      "longitude": 81.699
+    },
+    "geoPoint": {
+      "latitude": 19.21,
+      "longitude": 81.699
+    },
+    "categories": [
+      "Adventure",
+      "Sightseeing",
+      "Relax",
+      "Family"
+    ],
+    "keywords": [
+      "waterfall",
+      "river",
+      "forest",
+      "nature",
+      "photography"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "barnawapara": {
+    "placeId": "barnawapara",
+    "name": "Barnawapara Wildlife Sanctuary",
+    "country": "India",
+    "state": "Chhattisgarh",
+    "description": "A forested wildlife destination known for diverse flora, fauna and peaceful natural scenery.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 21.3767,
+      "longitude": 82.5232
+    },
+    "geoPoint": {
+      "latitude": 21.3767,
+      "longitude": 82.5232
+    },
+    "categories": [
+      "Adventure",
+      "Learning",
+      "Family"
+    ],
+    "keywords": [
+      "wildlife",
+      "forest",
+      "safari",
+      "nature",
+      "photography"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "sirpur": {
+    "placeId": "sirpur",
+    "name": "Sirpur",
+    "country": "India",
+    "state": "Chhattisgarh",
+    "description": "An ancient heritage site known for temples, Buddhist remains and archaeological discoveries.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 21.3394,
+      "longitude": 82.1872
+    },
+    "geoPoint": {
+      "latitude": 21.3394,
+      "longitude": 82.1872
+    },
+    "categories": [
+      "Culture",
+      "Learning",
+      "Sightseeing"
+    ],
+    "keywords": [
+      "history",
+      "temple",
+      "archaeology",
+      "heritage",
+      "buddhism"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "baga_beach": {
+    "placeId": "baga_beach",
+    "name": "Baga Beach",
+    "country": "India",
+    "state": "Goa",
+    "description": "A popular beach destination known for water activities, nightlife and coastal relaxation.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 15.5557,
+      "longitude": 73.7517
+    },
+    "geoPoint": {
+      "latitude": 15.5557,
+      "longitude": 73.7517
+    },
+    "categories": [
+      "Relax",
+      "Entertainment",
+      "Food",
+      "Family"
+    ],
+    "keywords": [
+      "beach",
+      "water-sports",
+      "nightlife",
+      "seafood",
+      "sunset"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "dudhsagar_falls": {
+    "placeId": "dudhsagar_falls",
+    "name": "Dudhsagar Falls",
+    "country": "India",
+    "state": "Goa",
+    "description": "A spectacular waterfall surrounded by forest and rugged terrain, popular for nature trips.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 15.3144,
+      "longitude": 74.3148
+    },
+    "geoPoint": {
+      "latitude": 15.3144,
+      "longitude": 74.3148
+    },
+    "categories": [
+      "Adventure",
+      "Sightseeing",
+      "Family"
+    ],
+    "keywords": [
+      "waterfall",
+      "trekking",
+      "forest",
+      "nature",
+      "photography"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "basilica_of_bom_jesus": {
+    "placeId": "basilica_of_bom_jesus",
+    "name": "Basilica of Bom Jesus",
+    "country": "India",
+    "state": "Goa",
+    "description": "A historic church and UNESCO World Heritage site known for its architecture and heritage.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 15.5009,
+      "longitude": 73.9117
+    },
+    "geoPoint": {
+      "latitude": 15.5009,
+      "longitude": 73.9117
+    },
+    "categories": [
+      "Culture",
+      "Learning",
+      "Sightseeing"
+    ],
+    "keywords": [
+      "church",
+      "heritage",
+      "history",
+      "architecture",
+      "culture"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "statue_of_unity": {
+    "placeId": "statue_of_unity",
+    "name": "Statue of Unity",
+    "country": "India",
+    "state": "Gujarat",
+    "description": "A major landmark complex centered on the Statue of Unity with gardens, museums and viewpoints.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 21.838,
+      "longitude": 73.7191
+    },
+    "geoPoint": {
+      "latitude": 21.838,
+      "longitude": 73.7191
+    },
+    "categories": [
+      "Sightseeing",
+      "Learning",
+      "Family"
+    ],
+    "keywords": [
+      "landmark",
+      "history",
+      "museum",
+      "architecture",
+      "family"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "rann_of_kutch": {
+    "placeId": "rann_of_kutch",
+    "name": "Rann of Kutch",
+    "country": "India",
+    "state": "Gujarat",
+    "description": "A vast salt desert famous for seasonal landscapes, festivals, crafts and sunsets.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 23.7337,
+      "longitude": 69.8597
+    },
+    "geoPoint": {
+      "latitude": 23.7337,
+      "longitude": 69.8597
+    },
+    "categories": [
+      "Adventure",
+      "Culture",
+      "Sightseeing",
+      "Relax"
+    ],
+    "keywords": [
+      "desert",
+      "salt",
+      "festival",
+      "culture",
+      "photography"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "somnath": {
+    "placeId": "somnath",
+    "name": "Somnath",
+    "country": "India",
+    "state": "Gujarat",
+    "description": "A coastal pilgrimage destination known for the Somnath Temple and Arabian Sea views.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 20.888,
+      "longitude": 70.401
+    },
+    "geoPoint": {
+      "latitude": 20.888,
+      "longitude": 70.401
+    },
+    "categories": [
+      "Culture",
+      "Sightseeing",
+      "Relax"
+    ],
+    "keywords": [
+      "temple",
+      "pilgrimage",
+      "sea",
+      "spiritual",
+      "heritage"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "kurukshetra": {
+    "placeId": "kurukshetra",
+    "name": "Kurukshetra",
+    "country": "India",
+    "state": "Haryana",
+    "description": "A historic and religious destination associated with the Mahabharata and important pilgrimage sites.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 29.9695,
+      "longitude": 76.8783
+    },
+    "geoPoint": {
+      "latitude": 29.9695,
+      "longitude": 76.8783
+    },
+    "categories": [
+      "Culture",
+      "Learning",
+      "Sightseeing"
+    ],
+    "keywords": [
+      "history",
+      "pilgrimage",
+      "heritage",
+      "culture"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "sultanpur_national_park": {
+    "placeId": "sultanpur_national_park",
+    "name": "Sultanpur National Park",
+    "country": "India",
+    "state": "Haryana",
+    "description": "A birdwatching destination with wetlands, trails and seasonal migratory birds.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 28.4597,
+      "longitude": 76.8879
+    },
+    "geoPoint": {
+      "latitude": 28.4597,
+      "longitude": 76.8879
+    },
+    "categories": [
+      "Learning",
+      "Family",
+      "Adventure"
+    ],
+    "keywords": [
+      "birdwatching",
+      "wetland",
+      "wildlife",
+      "nature",
+      "photography"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "morni_hills": {
+    "placeId": "morni_hills",
+    "name": "Morni Hills",
+    "country": "India",
+    "state": "Haryana",
+    "description": "A hill retreat known for forested slopes, lakes and outdoor activities.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 30.6844,
+      "longitude": 77.0361
+    },
+    "geoPoint": {
+      "latitude": 30.6844,
+      "longitude": 77.0361
+    },
+    "categories": [
+      "Adventure",
+      "Relax",
+      "Family"
+    ],
+    "keywords": [
+      "hills",
+      "lake",
+      "trekking",
+      "forest",
+      "nature"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "manali": {
+    "placeId": "manali",
+    "name": "Manali",
+    "country": "India",
+    "state": "Himachal Pradesh",
+    "description": "A popular mountain destination known for valleys, rivers, adventure activities and snow landscapes.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 32.2396,
+      "longitude": 77.1887
+    },
+    "geoPoint": {
+      "latitude": 32.2396,
+      "longitude": 77.1887
+    },
+    "categories": [
+      "Adventure",
+      "Relax",
+      "Family",
+      "Sightseeing"
+    ],
+    "keywords": [
+      "mountains",
+      "trekking",
+      "snow",
+      "river",
+      "adventure"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "shimla": {
+    "placeId": "shimla",
+    "name": "Shimla",
+    "country": "India",
+    "state": "Himachal Pradesh",
+    "description": "A historic hill station known for colonial architecture, viewpoints and mountain scenery.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 31.1048,
+      "longitude": 77.1734
+    },
+    "geoPoint": {
+      "latitude": 31.1048,
+      "longitude": 77.1734
+    },
+    "categories": [
+      "Sightseeing",
+      "Relax",
+      "Family",
+      "Culture"
+    ],
+    "keywords": [
+      "hill-station",
+      "heritage",
+      "mountains",
+      "shopping",
+      "photography"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "dharamshala": {
+    "placeId": "dharamshala",
+    "name": "Dharamshala",
+    "country": "India",
+    "state": "Himachal Pradesh",
+    "description": "A Himalayan destination known for monasteries, mountain views and trekking around McLeod Ganj.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 32.219,
+      "longitude": 76.3234
+    },
+    "geoPoint": {
+      "latitude": 32.219,
+      "longitude": 76.3234
+    },
+    "categories": [
+      "Adventure",
+      "Culture",
+      "Relax"
+    ],
+    "keywords": [
+      "mountains",
+      "monastery",
+      "trekking",
+      "culture",
+      "hiking"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "deoghar": {
+    "placeId": "deoghar",
+    "name": "Deoghar",
+    "country": "India",
+    "state": "Jharkhand",
+    "description": "A major pilgrimage destination known for the Baidyanath Temple and surrounding religious sites.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 24.492,
+      "longitude": 86.698
+    },
+    "geoPoint": {
+      "latitude": 24.492,
+      "longitude": 86.698
+    },
+    "categories": [
+      "Culture",
+      "Sightseeing",
+      "Family"
+    ],
+    "keywords": [
+      "temple",
+      "pilgrimage",
+      "spiritual",
+      "heritage"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "netarhat": {
+    "placeId": "netarhat",
+    "name": "Netarhat",
+    "country": "India",
+    "state": "Jharkhand",
+    "description": "A quiet hill retreat known for forests, viewpoints and scenic sunrise and sunset spots.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 23.4745,
+      "longitude": 84.2679
+    },
+    "geoPoint": {
+      "latitude": 23.4745,
+      "longitude": 84.2679
+    },
+    "categories": [
+      "Relax",
+      "Sightseeing",
+      "Family"
+    ],
+    "keywords": [
+      "hills",
+      "forest",
+      "sunrise",
+      "sunset",
+      "nature"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "hundru_falls": {
+    "placeId": "hundru_falls",
+    "name": "Hundru Falls",
+    "country": "India",
+    "state": "Jharkhand",
+    "description": "A dramatic waterfall on the Subarnarekha River surrounded by rocky and forested scenery.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 23.4457,
+      "longitude": 85.5913
+    },
+    "geoPoint": {
+      "latitude": 23.4457,
+      "longitude": 85.5913
+    },
+    "categories": [
+      "Adventure",
+      "Sightseeing",
+      "Family"
+    ],
+    "keywords": [
+      "waterfall",
+      "river",
+      "trekking",
+      "nature",
+      "photography"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "mysore": {
+    "placeId": "mysore",
+    "name": "Mysore",
+    "country": "India",
+    "state": "Karnataka",
+    "description": "A heritage city famous for Mysore Palace, culture, cuisine and surrounding attractions.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 12.2958,
+      "longitude": 76.6394
+    },
+    "geoPoint": {
+      "latitude": 12.2958,
+      "longitude": 76.6394
+    },
+    "categories": [
+      "Culture",
+      "Sightseeing",
+      "Food",
+      "Family"
+    ],
+    "keywords": [
+      "palace",
+      "heritage",
+      "history",
+      "food",
+      "culture"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "coorg": {
+    "placeId": "coorg",
+    "name": "Coorg",
+    "country": "India",
+    "state": "Karnataka",
+    "description": "A lush hill region known for coffee plantations, forests, waterfalls and scenic viewpoints.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 12.3375,
+      "longitude": 75.8069
+    },
+    "geoPoint": {
+      "latitude": 12.3375,
+      "longitude": 75.8069
+    },
+    "categories": [
+      "Adventure",
+      "Relax",
+      "Family",
+      "Food"
+    ],
+    "keywords": [
+      "coffee",
+      "hills",
+      "trekking",
+      "waterfall",
+      "nature"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "hampi": {
+    "placeId": "hampi",
+    "name": "Hampi",
+    "country": "India",
+    "state": "Karnataka",
+    "description": "A celebrated heritage landscape filled with ancient temple ruins, monuments and boulder hills.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 15.335,
+      "longitude": 76.46
+    },
+    "geoPoint": {
+      "latitude": 15.335,
+      "longitude": 76.46
+    },
+    "categories": [
+      "Culture",
+      "Learning",
+      "Sightseeing",
+      "Adventure"
+    ],
+    "keywords": [
+      "history",
+      "temple",
+      "ruins",
+      "heritage",
+      "photography"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "munnar": {
+    "placeId": "munnar",
+    "name": "Munnar",
+    "country": "India",
+    "state": "Kerala",
+    "description": "A famous hill destination known for tea plantations, misty mountains and nature trails.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 10.0889,
+      "longitude": 77.0595
+    },
+    "geoPoint": {
+      "latitude": 10.0889,
+      "longitude": 77.0595
+    },
+    "categories": [
+      "Relax",
+      "Adventure",
+      "Family",
+      "Sightseeing"
+    ],
+    "keywords": [
+      "tea",
+      "hills",
+      "trekking",
+      "nature",
+      "photography"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "alleppey": {
+    "placeId": "alleppey",
+    "name": "Alleppey",
+    "country": "India",
+    "state": "Kerala",
+    "description": "A backwater destination known for houseboats, canals, lagoons and peaceful village landscapes.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 9.4981,
+      "longitude": 76.3388
+    },
+    "geoPoint": {
+      "latitude": 9.4981,
+      "longitude": 76.3388
+    },
+    "categories": [
+      "Relax",
+      "Family",
+      "Sightseeing"
+    ],
+    "keywords": [
+      "backwaters",
+      "houseboat",
+      "canal",
+      "sunset",
+      "nature"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "wayanad": {
+    "placeId": "wayanad",
+    "name": "Wayanad",
+    "country": "India",
+    "state": "Kerala",
+    "description": "A green highland region known for forests, wildlife, waterfalls and trekking routes.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 11.6854,
+      "longitude": 76.132
+    },
+    "geoPoint": {
+      "latitude": 11.6854,
+      "longitude": 76.132
+    },
+    "categories": [
+      "Adventure",
+      "Relax",
+      "Family",
+      "Learning"
+    ],
+    "keywords": [
+      "trekking",
+      "wildlife",
+      "forest",
+      "waterfall",
+      "caves"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "khajuraho": {
+    "placeId": "khajuraho",
+    "name": "Khajuraho",
+    "country": "India",
+    "state": "Madhya Pradesh",
+    "description": "A major heritage destination known for intricately carved temple complexes.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 24.8318,
+      "longitude": 79.9199
+    },
+    "geoPoint": {
+      "latitude": 24.8318,
+      "longitude": 79.9199
+    },
+    "categories": [
+      "Culture",
+      "Learning",
+      "Sightseeing"
+    ],
+    "keywords": [
+      "temple",
+      "heritage",
+      "history",
+      "architecture",
+      "art"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "ujjain": {
+    "placeId": "ujjain",
+    "name": "Ujjain",
+    "country": "India",
+    "state": "Madhya Pradesh",
+    "description": "An ancient city and pilgrimage centre on the Shipra River known for Mahakaleshwar Temple.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 23.1765,
+      "longitude": 75.7885
+    },
+    "geoPoint": {
+      "latitude": 23.1765,
+      "longitude": 75.7885
+    },
+    "categories": [
+      "Culture",
+      "Sightseeing",
+      "Learning"
+    ],
+    "keywords": [
+      "temple",
+      "pilgrimage",
+      "history",
+      "spiritual"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "pachmarhi": {
+    "placeId": "pachmarhi",
+    "name": "Pachmarhi",
+    "country": "India",
+    "state": "Madhya Pradesh",
+    "description": "A forested hill station known for waterfalls, caves, viewpoints and outdoor activities.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 22.4675,
+      "longitude": 78.4331
+    },
+    "geoPoint": {
+      "latitude": 22.4675,
+      "longitude": 78.4331
+    },
+    "categories": [
+      "Adventure",
+      "Relax",
+      "Family"
+    ],
+    "keywords": [
+      "hills",
+      "waterfall",
+      "forest",
+      "trekking",
+      "caves"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "mumbai": {
+    "placeId": "mumbai",
+    "name": "Mumbai",
+    "country": "India",
+    "state": "Maharashtra",
+    "description": "A major coastal city known for landmarks, food, beaches, arts and entertainment.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 19.076,
+      "longitude": 72.8777
+    },
+    "geoPoint": {
+      "latitude": 19.076,
+      "longitude": 72.8777
+    },
+    "categories": [
+      "Sightseeing",
+      "Food",
+      "Entertainment",
+      "Family"
+    ],
+    "keywords": [
+      "city",
+      "beach",
+      "food",
+      "heritage",
+      "shopping"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "mahabaleshwar": {
+    "placeId": "mahabaleshwar",
+    "name": "Mahabaleshwar",
+    "country": "India",
+    "state": "Maharashtra",
+    "description": "A popular hill station known for viewpoints, forests, valleys and strawberry farms.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 17.9307,
+      "longitude": 73.6477
+    },
+    "geoPoint": {
+      "latitude": 17.9307,
+      "longitude": 73.6477
+    },
+    "categories": [
+      "Relax",
+      "Adventure",
+      "Family"
+    ],
+    "keywords": [
+      "hills",
+      "viewpoint",
+      "forest",
+      "strawberry",
+      "nature"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "ajanta_ellora": {
+    "placeId": "ajanta_ellora",
+    "name": "Ajanta and Ellora Caves",
+    "country": "India",
+    "state": "Maharashtra",
+    "description": "Ancient rock-cut cave complexes renowned for Buddhist, Hindu and Jain art and architecture.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 20.5519,
+      "longitude": 75.7033
+    },
+    "geoPoint": {
+      "latitude": 20.5519,
+      "longitude": 75.7033
+    },
+    "categories": [
+      "Culture",
+      "Learning",
+      "Sightseeing"
+    ],
+    "keywords": [
+      "caves",
+      "heritage",
+      "history",
+      "architecture",
+      "art"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "imphal": {
+    "placeId": "imphal",
+    "name": "Imphal",
+    "country": "India",
+    "state": "Manipur",
+    "description": "The state capital known for markets, museums, historical sites and surrounding green hills.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 24.817,
+      "longitude": 93.9368
+    },
+    "geoPoint": {
+      "latitude": 24.817,
+      "longitude": 93.9368
+    },
+    "categories": [
+      "Culture",
+      "Sightseeing",
+      "Learning"
+    ],
+    "keywords": [
+      "city",
+      "culture",
+      "history",
+      "market"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "loktak_lake": {
+    "placeId": "loktak_lake",
+    "name": "Loktak Lake",
+    "country": "India",
+    "state": "Manipur",
+    "description": "A large freshwater lake famous for floating phumdis and scenic island landscapes.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 24.5417,
+      "longitude": 93.8257
+    },
+    "geoPoint": {
+      "latitude": 24.5417,
+      "longitude": 93.8257
+    },
+    "categories": [
+      "Relax",
+      "Sightseeing",
+      "Learning"
+    ],
+    "keywords": [
+      "lake",
+      "island",
+      "wetland",
+      "nature",
+      "photography"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "keibul_lamjao": {
+    "placeId": "keibul_lamjao",
+    "name": "Keibul Lamjao National Park",
+    "country": "India",
+    "state": "Manipur",
+    "description": "A unique floating national park known as the habitat of the Sangai deer.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 24.473,
+      "longitude": 93.7937
+    },
+    "geoPoint": {
+      "latitude": 24.473,
+      "longitude": 93.7937
+    },
+    "categories": [
+      "Learning",
+      "Adventure",
+      "Family"
+    ],
+    "keywords": [
+      "wildlife",
+      "wetland",
+      "nature",
+      "photography"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "shillong": {
+    "placeId": "shillong",
+    "name": "Shillong",
+    "country": "India",
+    "state": "Meghalaya",
+    "description": "A scenic hill city known for waterfalls, viewpoints, music and surrounding mountain landscapes.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 25.5788,
+      "longitude": 91.8933
+    },
+    "geoPoint": {
+      "latitude": 25.5788,
+      "longitude": 91.8933
+    },
+    "categories": [
+      "Relax",
+      "Sightseeing",
+      "Family",
+      "Entertainment"
+    ],
+    "keywords": [
+      "hills",
+      "waterfall",
+      "music",
+      "viewpoint",
+      "nature"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "cherrapunji": {
+    "placeId": "cherrapunji",
+    "name": "Cherrapunji",
+    "country": "India",
+    "state": "Meghalaya",
+    "description": "A renowned rain-soaked region known for waterfalls, caves, cliffs and living root bridges.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 25.2702,
+      "longitude": 91.7323
+    },
+    "geoPoint": {
+      "latitude": 25.2702,
+      "longitude": 91.7323
+    },
+    "categories": [
+      "Adventure",
+      "Sightseeing",
+      "Learning"
+    ],
+    "keywords": [
+      "waterfall",
+      "caves",
+      "trekking",
+      "living-root-bridge",
+      "rain"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "dawki": {
+    "placeId": "dawki",
+    "name": "Dawki",
+    "country": "India",
+    "state": "Meghalaya",
+    "description": "A border town famous for the clear waters of the Umngot River and surrounding hills.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 25.1856,
+      "longitude": 92.0246
+    },
+    "geoPoint": {
+      "latitude": 25.1856,
+      "longitude": 92.0246
+    },
+    "categories": [
+      "Adventure",
+      "Relax",
+      "Sightseeing"
+    ],
+    "keywords": [
+      "river",
+      "boating",
+      "hills",
+      "photography",
+      "nature"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "aizawl": {
+    "placeId": "aizawl",
+    "name": "Aizawl",
+    "country": "India",
+    "state": "Mizoram",
+    "description": "A hill capital known for panoramic views, markets, churches and local culture.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 23.7271,
+      "longitude": 92.7176
+    },
+    "geoPoint": {
+      "latitude": 23.7271,
+      "longitude": 92.7176
+    },
+    "categories": [
+      "Culture",
+      "Sightseeing",
+      "Family"
+    ],
+    "keywords": [
+      "hills",
+      "city",
+      "culture",
+      "market"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "reiek": {
+    "placeId": "reiek",
+    "name": "Reiek",
+    "country": "India",
+    "state": "Mizoram",
+    "description": "A mountain and viewpoint destination offering panoramic views over the surrounding countryside.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 23.6833,
+      "longitude": 92.5833
+    },
+    "geoPoint": {
+      "latitude": 23.6833,
+      "longitude": 92.5833
+    },
+    "categories": [
+      "Adventure",
+      "Relax",
+      "Sightseeing"
+    ],
+    "keywords": [
+      "mountain",
+      "viewpoint",
+      "trekking",
+      "nature",
+      "photography"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "champhai": {
+    "placeId": "champhai",
+    "name": "Champhai",
+    "country": "India",
+    "state": "Mizoram",
+    "description": "A scenic eastern town known for valleys, vineyards, hills and views toward Myanmar.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 23.4658,
+      "longitude": 93.3289
+    },
+    "geoPoint": {
+      "latitude": 23.4658,
+      "longitude": 93.3289
+    },
+    "categories": [
+      "Relax",
+      "Sightseeing",
+      "Culture"
+    ],
+    "keywords": [
+      "valley",
+      "hills",
+      "vineyard",
+      "nature",
+      "photography"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "kohima": {
+    "placeId": "kohima",
+    "name": "Kohima",
+    "country": "India",
+    "state": "Nagaland",
+    "description": "A hill city known for Naga culture, war history, markets and surrounding landscapes.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 25.6751,
+      "longitude": 94.1086
+    },
+    "geoPoint": {
+      "latitude": 25.6751,
+      "longitude": 94.1086
+    },
+    "categories": [
+      "Culture",
+      "Learning",
+      "Sightseeing"
+    ],
+    "keywords": [
+      "culture",
+      "history",
+      "heritage",
+      "hills"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "dzukou_valley": {
+    "placeId": "dzukou_valley",
+    "name": "Dzukou Valley",
+    "country": "India",
+    "state": "Nagaland",
+    "description": "A famous highland valley known for rolling green landscapes and trekking trails.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 25.536,
+      "longitude": 94.02
+    },
+    "geoPoint": {
+      "latitude": 25.536,
+      "longitude": 94.02
+    },
+    "categories": [
+      "Adventure",
+      "Relax",
+      "Sightseeing"
+    ],
+    "keywords": [
+      "trekking",
+      "valley",
+      "hiking",
+      "mountains",
+      "nature"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "mokokchung": {
+    "placeId": "mokokchung",
+    "name": "Mokokchung",
+    "country": "India",
+    "state": "Nagaland",
+    "description": "A cultural hill destination known for Ao Naga traditions, villages and scenic viewpoints.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 26.3229,
+      "longitude": 94.5181
+    },
+    "geoPoint": {
+      "latitude": 26.3229,
+      "longitude": 94.5181
+    },
+    "categories": [
+      "Culture",
+      "Learning",
+      "Sightseeing"
+    ],
+    "keywords": [
+      "culture",
+      "tribal",
+      "hills",
+      "village",
+      "heritage"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "puri": {
+    "placeId": "puri",
+    "name": "Puri",
+    "country": "India",
+    "state": "Odisha",
+    "description": "A famous coastal pilgrimage city known for Jagannath Temple, beaches and local cuisine.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 19.8135,
+      "longitude": 85.8312
+    },
+    "geoPoint": {
+      "latitude": 19.8135,
+      "longitude": 85.8312
+    },
+    "categories": [
+      "Culture",
+      "Relax",
+      "Food",
+      "Family"
+    ],
+    "keywords": [
+      "temple",
+      "beach",
+      "pilgrimage",
+      "food",
+      "culture"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "konark": {
+    "placeId": "konark",
+    "name": "Konark",
+    "country": "India",
+    "state": "Odisha",
+    "description": "A heritage destination centered on the Sun Temple and its remarkable stone architecture.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 19.8876,
+      "longitude": 86.0945
+    },
+    "geoPoint": {
+      "latitude": 19.8876,
+      "longitude": 86.0945
+    },
+    "categories": [
+      "Culture",
+      "Learning",
+      "Sightseeing"
+    ],
+    "keywords": [
+      "temple",
+      "heritage",
+      "architecture",
+      "history",
+      "art"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "bhubaneswar": {
+    "placeId": "bhubaneswar",
+    "name": "Bhubaneswar",
+    "country": "India",
+    "state": "Odisha",
+    "description": "A historic city known for ancient temples, museums and regional food culture.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 20.2961,
+      "longitude": 85.8245
+    },
+    "geoPoint": {
+      "latitude": 20.2961,
+      "longitude": 85.8245
+    },
+    "categories": [
+      "Culture",
+      "Learning",
+      "Food",
+      "Sightseeing"
+    ],
+    "keywords": [
+      "temple",
+      "heritage",
+      "history",
+      "food",
+      "architecture"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "amritsar": {
+    "placeId": "amritsar",
+    "name": "Amritsar",
+    "country": "India",
+    "state": "Punjab",
+    "description": "A major cultural and pilgrimage city known for the Golden Temple, food and heritage sites.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 31.634,
+      "longitude": 74.8723
+    },
+    "geoPoint": {
+      "latitude": 31.634,
+      "longitude": 74.8723
+    },
+    "categories": [
+      "Culture",
+      "Food",
+      "Sightseeing",
+      "Learning"
+    ],
+    "keywords": [
+      "temple",
+      "heritage",
+      "food",
+      "history",
+      "spiritual"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "anandpur_sahib": {
+    "placeId": "anandpur_sahib",
+    "name": "Anandpur Sahib",
+    "country": "India",
+    "state": "Punjab",
+    "description": "A historic Sikh pilgrimage town surrounded by the Shivalik hills and heritage sites.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 31.2381,
+      "longitude": 76.501
+    },
+    "geoPoint": {
+      "latitude": 31.2381,
+      "longitude": 76.501
+    },
+    "categories": [
+      "Culture",
+      "Learning",
+      "Sightseeing"
+    ],
+    "keywords": [
+      "pilgrimage",
+      "heritage",
+      "history",
+      "hills"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "patiala": {
+    "placeId": "patiala",
+    "name": "Patiala",
+    "country": "India",
+    "state": "Punjab",
+    "description": "A heritage city known for palaces, forts, gardens, traditional culture and food.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 30.3398,
+      "longitude": 76.3869
+    },
+    "geoPoint": {
+      "latitude": 30.3398,
+      "longitude": 76.3869
+    },
+    "categories": [
+      "Culture",
+      "Food",
+      "Sightseeing"
+    ],
+    "keywords": [
+      "palace",
+      "heritage",
+      "history",
+      "culture",
+      "food"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "jaipur": {
+    "placeId": "jaipur",
+    "name": "Jaipur",
+    "country": "India",
+    "state": "Rajasthan",
+    "description": "The Pink City is known for forts, palaces, bazaars and rich architectural heritage.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 26.9124,
+      "longitude": 75.7873
+    },
+    "geoPoint": {
+      "latitude": 26.9124,
+      "longitude": 75.7873
+    },
+    "categories": [
+      "Culture",
+      "Sightseeing",
+      "Food",
+      "Shopping"
+    ],
+    "keywords": [
+      "fort",
+      "palace",
+      "heritage",
+      "architecture",
+      "shopping"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "udaipur": {
+    "placeId": "udaipur",
+    "name": "Udaipur",
+    "country": "India",
+    "state": "Rajasthan",
+    "description": "A romantic city known for lakes, palaces, gardens and historic old-city streets.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 24.5854,
+      "longitude": 73.7125
+    },
+    "geoPoint": {
+      "latitude": 24.5854,
+      "longitude": 73.7125
+    },
+    "categories": [
+      "Relax",
+      "Culture",
+      "Sightseeing",
+      "Family"
+    ],
+    "keywords": [
+      "lake",
+      "palace",
+      "heritage",
+      "sunset",
+      "photography"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "jaisalmer": {
+    "placeId": "jaisalmer",
+    "name": "Jaisalmer",
+    "country": "India",
+    "state": "Rajasthan",
+    "description": "A desert city known for its golden fort, havelis and camel safaris.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 26.9157,
+      "longitude": 70.9083
+    },
+    "geoPoint": {
+      "latitude": 26.9157,
+      "longitude": 70.9083
+    },
+    "categories": [
+      "Adventure",
+      "Culture",
+      "Sightseeing"
+    ],
+    "keywords": [
+      "desert",
+      "fort",
+      "camel-safari",
+      "heritage",
+      "sunset"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "gangtok": {
+    "placeId": "gangtok",
+    "name": "Gangtok",
+    "country": "India",
+    "state": "Sikkim",
+    "description": "A mountain capital known for monasteries, viewpoints, markets and Himalayan scenery.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 27.3389,
+      "longitude": 88.6065
+    },
+    "geoPoint": {
+      "latitude": 27.3389,
+      "longitude": 88.6065
+    },
+    "categories": [
+      "Adventure",
+      "Culture",
+      "Sightseeing",
+      "Relax"
+    ],
+    "keywords": [
+      "mountains",
+      "monastery",
+      "hills",
+      "shopping",
+      "photography"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "pelling": {
+    "placeId": "pelling",
+    "name": "Pelling",
+    "country": "India",
+    "state": "Sikkim",
+    "description": "A peaceful hill destination offering Himalayan views, monasteries and heritage attractions.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 27.2255,
+      "longitude": 88.2089
+    },
+    "geoPoint": {
+      "latitude": 27.2255,
+      "longitude": 88.2089
+    },
+    "categories": [
+      "Relax",
+      "Adventure",
+      "Culture"
+    ],
+    "keywords": [
+      "mountains",
+      "monastery",
+      "viewpoint",
+      "hiking",
+      "nature"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "lachung": {
+    "placeId": "lachung",
+    "name": "Lachung",
+    "country": "India",
+    "state": "Sikkim",
+    "description": "A high mountain village serving as a base for scenic valleys, waterfalls and alpine landscapes.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 27.6867,
+      "longitude": 88.738
+    },
+    "geoPoint": {
+      "latitude": 27.6867,
+      "longitude": 88.738
+    },
+    "categories": [
+      "Adventure",
+      "Relax",
+      "Sightseeing"
+    ],
+    "keywords": [
+      "mountains",
+      "snow",
+      "waterfall",
+      "valley",
+      "trekking"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "ooty": {
+    "placeId": "ooty",
+    "name": "Ooty",
+    "country": "India",
+    "state": "Tamil Nadu",
+    "description": "A classic hill station known for tea estates, gardens, lakes and cool mountain weather.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 11.4064,
+      "longitude": 76.6932
+    },
+    "geoPoint": {
+      "latitude": 11.4064,
+      "longitude": 76.6932
+    },
+    "categories": [
+      "Relax",
+      "Family",
+      "Sightseeing",
+      "Adventure"
+    ],
+    "keywords": [
+      "hill-station",
+      "tea",
+      "lake",
+      "nature",
+      "photography"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "kodaikanal": {
+    "placeId": "kodaikanal",
+    "name": "Kodaikanal",
+    "country": "India",
+    "state": "Tamil Nadu",
+    "description": "A scenic hill retreat known for lakes, forests, viewpoints and walking trails.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 10.2381,
+      "longitude": 77.4892
+    },
+    "geoPoint": {
+      "latitude": 10.2381,
+      "longitude": 77.4892
+    },
+    "categories": [
+      "Relax",
+      "Adventure",
+      "Family"
+    ],
+    "keywords": [
+      "hills",
+      "lake",
+      "trekking",
+      "forest",
+      "nature"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "rameswaram": {
+    "placeId": "rameswaram",
+    "name": "Rameswaram",
+    "country": "India",
+    "state": "Tamil Nadu",
+    "description": "A coastal pilgrimage destination known for the Ramanathaswamy Temple and island landscapes.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 9.2876,
+      "longitude": 79.3129
+    },
+    "geoPoint": {
+      "latitude": 9.2876,
+      "longitude": 79.3129
+    },
+    "categories": [
+      "Culture",
+      "Sightseeing",
+      "Relax"
+    ],
+    "keywords": [
+      "temple",
+      "pilgrimage",
+      "island",
+      "sea",
+      "heritage"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "hyderabad": {
+    "placeId": "hyderabad",
+    "name": "Hyderabad",
+    "country": "India",
+    "state": "Telangana",
+    "description": "A historic city known for forts, palaces, markets, biryani and modern attractions.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 17.385,
+      "longitude": 78.4867
+    },
+    "geoPoint": {
+      "latitude": 17.385,
+      "longitude": 78.4867
+    },
+    "categories": [
+      "Culture",
+      "Food",
+      "Sightseeing",
+      "Entertainment"
+    ],
+    "keywords": [
+      "city",
+      "heritage",
+      "food",
+      "fort",
+      "shopping"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "warangal": {
+    "placeId": "warangal",
+    "name": "Warangal",
+    "country": "India",
+    "state": "Telangana",
+    "description": "A heritage destination known for forts, temples, lakes and Kakatiya architecture.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 17.9689,
+      "longitude": 79.5941
+    },
+    "geoPoint": {
+      "latitude": 17.9689,
+      "longitude": 79.5941
+    },
+    "categories": [
+      "Culture",
+      "Learning",
+      "Sightseeing"
+    ],
+    "keywords": [
+      "fort",
+      "temple",
+      "history",
+      "heritage",
+      "architecture"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "nagarjuna_sagar": {
+    "placeId": "nagarjuna_sagar",
+    "name": "Nagarjuna Sagar",
+    "country": "India",
+    "state": "Telangana",
+    "description": "A large reservoir and heritage region known for scenic surroundings and nearby Buddhist sites.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 16.542,
+      "longitude": 79.3124
+    },
+    "geoPoint": {
+      "latitude": 16.542,
+      "longitude": 79.3124
+    },
+    "categories": [
+      "Relax",
+      "Sightseeing",
+      "Learning",
+      "Family"
+    ],
+    "keywords": [
+      "lake",
+      "dam",
+      "buddhism",
+      "nature",
+      "photography"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "agartala": {
+    "placeId": "agartala",
+    "name": "Agartala",
+    "country": "India",
+    "state": "Tripura",
+    "description": "The state capital known for palaces, temples, museums and local culture.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 23.8315,
+      "longitude": 91.2868
+    },
+    "geoPoint": {
+      "latitude": 23.8315,
+      "longitude": 91.2868
+    },
+    "categories": [
+      "Culture",
+      "Sightseeing",
+      "Learning"
+    ],
+    "keywords": [
+      "palace",
+      "museum",
+      "temple",
+      "culture"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "unakoti": {
+    "placeId": "unakoti",
+    "name": "Unakoti",
+    "country": "India",
+    "state": "Tripura",
+    "description": "A historic rock relief site famous for enormous carved images and forested surroundings.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 24.3275,
+      "longitude": 92.0126
+    },
+    "geoPoint": {
+      "latitude": 24.3275,
+      "longitude": 92.0126
+    },
+    "categories": [
+      "Culture",
+      "Learning",
+      "Sightseeing"
+    ],
+    "keywords": [
+      "rock-carvings",
+      "history",
+      "heritage",
+      "forest",
+      "art"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "neermahal": {
+    "placeId": "neermahal",
+    "name": "Neermahal",
+    "country": "India",
+    "state": "Tripura",
+    "description": "A palace built in the middle of a lake, surrounded by water and scenic rural landscapes.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 23.4996,
+      "longitude": 91.3028
+    },
+    "geoPoint": {
+      "latitude": 23.4996,
+      "longitude": 91.3028
+    },
+    "categories": [
+      "Culture",
+      "Sightseeing",
+      "Relax"
+    ],
+    "keywords": [
+      "palace",
+      "lake",
+      "heritage",
+      "architecture",
+      "photography"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "agra": {
+    "placeId": "agra",
+    "name": "Agra",
+    "country": "India",
+    "state": "Uttar Pradesh",
+    "description": "A world-famous heritage city known for the Taj Mahal, Agra Fort and Mughal architecture.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 27.1767,
+      "longitude": 78.0081
+    },
+    "geoPoint": {
+      "latitude": 27.1767,
+      "longitude": 78.0081
+    },
+    "categories": [
+      "Culture",
+      "Learning",
+      "Sightseeing",
+      "Family"
+    ],
+    "keywords": [
+      "taj-mahal",
+      "heritage",
+      "history",
+      "architecture"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "varanasi": {
+    "placeId": "varanasi",
+    "name": "Varanasi",
+    "country": "India",
+    "state": "Uttar Pradesh",
+    "description": "An ancient city on the Ganges known for ghats, temples, spiritual traditions and cuisine.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 25.3176,
+      "longitude": 82.9739
+    },
+    "geoPoint": {
+      "latitude": 25.3176,
+      "longitude": 82.9739
+    },
+    "categories": [
+      "Culture",
+      "Food",
+      "Learning",
+      "Sightseeing"
+    ],
+    "keywords": [
+      "ganges",
+      "temple",
+      "heritage",
+      "spiritual",
+      "food"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "ayodhya": {
+    "placeId": "ayodhya",
+    "name": "Ayodhya",
+    "country": "India",
+    "state": "Uttar Pradesh",
+    "description": "A major religious destination known for temples, riverfront areas and cultural heritage.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 26.7922,
+      "longitude": 82.1998
+    },
+    "geoPoint": {
+      "latitude": 26.7922,
+      "longitude": 82.1998
+    },
+    "categories": [
+      "Culture",
+      "Sightseeing",
+      "Family"
+    ],
+    "keywords": [
+      "temple",
+      "pilgrimage",
+      "heritage",
+      "spiritual"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "rishikesh": {
+    "placeId": "rishikesh",
+    "name": "Rishikesh",
+    "country": "India",
+    "state": "Uttarakhand",
+    "description": "A riverside destination known for yoga, rafting, suspension bridges and Himalayan foothills.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 30.0869,
+      "longitude": 78.2676
+    },
+    "geoPoint": {
+      "latitude": 30.0869,
+      "longitude": 78.2676
+    },
+    "categories": [
+      "Adventure",
+      "Relax",
+      "Learning",
+      "Family"
+    ],
+    "keywords": [
+      "rafting",
+      "yoga",
+      "river",
+      "trekking",
+      "spiritual"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "nainital": {
+    "placeId": "nainital",
+    "name": "Nainital",
+    "country": "India",
+    "state": "Uttarakhand",
+    "description": "A popular lake town surrounded by wooded hills and viewpoints.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 29.3919,
+      "longitude": 79.4542
+    },
+    "geoPoint": {
+      "latitude": 29.3919,
+      "longitude": 79.4542
+    },
+    "categories": [
+      "Relax",
+      "Family",
+      "Sightseeing"
+    ],
+    "keywords": [
+      "lake",
+      "hills",
+      "boating",
+      "viewpoint",
+      "nature"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "mussoorie": {
+    "placeId": "mussoorie",
+    "name": "Mussoorie",
+    "country": "India",
+    "state": "Uttarakhand",
+    "description": "A classic hill station known for scenic roads, viewpoints, waterfalls and colonial-era charm.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 30.4599,
+      "longitude": 78.0664
+    },
+    "geoPoint": {
+      "latitude": 30.4599,
+      "longitude": 78.0664
+    },
+    "categories": [
+      "Relax",
+      "Family",
+      "Sightseeing",
+      "Adventure"
+    ],
+    "keywords": [
+      "hill-station",
+      "waterfall",
+      "hills",
+      "shopping",
+      "nature"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "kolkata": {
+    "placeId": "kolkata",
+    "name": "Kolkata",
+    "country": "India",
+    "state": "West Bengal",
+    "description": "A cultural metropolis known for colonial architecture, museums, food and arts.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 22.5726,
+      "longitude": 88.3639
+    },
+    "geoPoint": {
+      "latitude": 22.5726,
+      "longitude": 88.3639
+    },
+    "categories": [
+      "Culture",
+      "Food",
+      "Sightseeing",
+      "Entertainment"
+    ],
+    "keywords": [
+      "city",
+      "heritage",
+      "food",
+      "museum",
+      "art"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "darjeeling": {
+    "placeId": "darjeeling",
+    "name": "Darjeeling",
+    "country": "India",
+    "state": "West Bengal",
+    "description": "A famous Himalayan hill station known for tea gardens, mountain views and heritage railways.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 27.041,
+      "longitude": 88.2663
+    },
+    "geoPoint": {
+      "latitude": 27.041,
+      "longitude": 88.2663
+    },
+    "categories": [
+      "Relax",
+      "Sightseeing",
+      "Adventure",
+      "Family"
+    ],
+    "keywords": [
+      "tea",
+      "mountains",
+      "hill-station",
+      "photography",
+      "heritage"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  },
+  "sundarbans": {
+    "placeId": "sundarbans",
+    "name": "Sundarbans",
+    "country": "India",
+    "state": "West Bengal",
+    "description": "A vast mangrove ecosystem known for wildlife, waterways and unique natural landscapes.",
+    "coverImage": null,
+    "images": [],
+    "location": {
+      "latitude": 21.9497,
+      "longitude": 89.1833
+    },
+    "geoPoint": {
+      "latitude": 21.9497,
+      "longitude": 89.1833
+    },
+    "categories": [
+      "Adventure",
+      "Learning",
+      "Family"
+    ],
+    "keywords": [
+      "mangrove",
+      "wildlife",
+      "boat",
+      "nature",
+      "photography"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null
+  }
+}
