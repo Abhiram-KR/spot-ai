@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 
 import firebase_admin
+from dotenv import load_dotenv
 from firebase_admin import credentials, firestore
 
 
@@ -16,6 +17,8 @@ def get_firestore_client():
     file. When it is absent, Firebase Admin uses Application Default
     Credentials, which is useful on Google Cloud.
     """
+
+    load_dotenv()
 
     if not firebase_admin._apps:
         service_account_path = os.getenv("FIREBASE_SERVICE_ACCOUNT_PATH")

@@ -215,6 +215,12 @@ class SpotCore:
                 
                 # Get comprehensive place info
                 place_info = place_service.get_place_info(place_name)
+                from app.services.location_enrichment_service import LocationEnrichmentService
+                live_info = LocationEnrichmentService().get_live_info(
+                    place_info.get("name", place_name),
+                    place_info.get("latitude"),
+                    place_info.get("longitude"),
+                )
                 
                 # Format response
                 response_text = place_service.format_place_info_response(place_info)
@@ -239,7 +245,9 @@ class SpotCore:
                         "longitude": place_info.get("longitude"),
                         "label": place_info.get("name", place_name),
                         "redirect_url": f"https://www.google.com/maps/search/{place_name.replace(' ', '+')}"
-                    }
+                    },
+                    live_info=live_info,
+                    predefined_info=place_info.get("predefined_info"),
                 )
 
         # Catch-all: use AI to respond to unsupported intents

@@ -5,6 +5,7 @@ Place Information Service - Fetches Wikipedia data, images, and highlights
 from app.connectors.wikipedia_client import WikipediaClient
 from app.ai.gemini_service import ask_spot
 from app.services.conversation_context import ConversationContext
+from app.database.place_repository import PlaceRepository
 
 
 class PlaceInfoService:
@@ -13,6 +14,7 @@ class PlaceInfoService:
     def __init__(self):
         self.wiki_client = WikipediaClient()
         self.context = ConversationContext()
+        self.place_repository = PlaceRepository()
     
     def get_place_info(self, place_name: str) -> dict:
         """
@@ -33,12 +35,13 @@ class PlaceInfoService:
         }
         """
         
+        curated_place = self.place_repository.find(place_name)
         try:
             # Fetch from Wikipedia
             wiki_data = self.wiki_client.get_summary(place_name)
             
             if not wiki_data:
-                return self._get_fallback_place_info(place_name)
+                return self._get_fallback_place_info(place_name, curated_place)
             
             # Extract highlights from summary
             highlights = self._extract_highlights(wiki_data.summary, place_name)
@@ -47,7 +50,7 @@ class PlaceInfoService:
             best_time = self._get_best_time_to_visit(place_name, wiki_data.summary)
             activities = self._get_activities(place_name, wiki_data.summary)
             
-            return {
+            place_info = {
                 "name": wiki_data.title or place_name,
                 "image": wiki_data.images[0] if wiki_data.images else None,
                 "images": wiki_data.images[:4] if wiki_data.images else [],
@@ -59,9 +62,10 @@ class PlaceInfoService:
                 "latitude": wiki_data.latitude,
                 "longitude": wiki_data.longitude
             }
+            return self._merge_curated_place(place_info, curated_place)
         
         except Exception as e:
-            return self._get_fallback_place_info(place_name)
+            return self._get_fallback_place_info(place_name, curated_place)
     
     def format_place_info_response(self, place_info: dict) -> str:
         """Format a concise, fact-based place overview for the chat response."""
@@ -192,10 +196,27 @@ Return as simple list (one activity per line, no bullets):
         
         return truncated + "..."
     
-    def _get_fallback_place_info(self, place_name: str) -> dict:
+    def _merge_curated_place(self, place_info: dict, curated_place: dict | None) -> dict:
+        """Firestore is authoritative for curated fields; Wikipedia fills omissions."""
+        if not curated_place:
+            return place_info
+        location = curated_place.get("location") or curated_place.get("geoPoint") or {}
+        for field in ("name", "description"):
+            if curated_place.get(field):
+                place_info[field] = curated_place[field]
+        if curated_place.get("coverImage"):
+            place_info["image"] = curated_place["coverImage"]
+        if curated_place.get("images"):
+            place_info["images"] = curated_place["images"][:4]
+        place_info["latitude"] = location.get("latitude", place_info.get("latitude"))
+        place_info["longitude"] = location.get("longitude", place_info.get("longitude"))
+        place_info["predefined_info"] = curated_place
+        return place_info
+
+    def _get_fallback_place_info(self, place_name: str, curated_place: dict | None = None) -> dict:
         """Return fallback info if Wikipedia fetch fails"""
         
-        return {
+        fallback = {
             "name": place_name,
             "image": None,
             "images": [],
@@ -207,6 +228,7 @@ Return as simple list (one activity per line, no bullets):
             "latitude": None,
             "longitude": None
         }
+        return self._merge_curated_place(fallback, curated_place)
 
 
 def extract_place_name(user_query: str) -> str:

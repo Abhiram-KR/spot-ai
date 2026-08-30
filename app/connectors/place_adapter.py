@@ -21,7 +21,9 @@ def geoapify_to_place(feature):
 
         phone=props.get("contact", {}).get("phone"),
 
-        website=props.get("website")
+        website=props.get("website"),
+
+        opening_hours=props.get("opening_hours")
         
 
     )

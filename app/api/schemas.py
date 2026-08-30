@@ -27,6 +27,8 @@ class TravelResponseSchema(BaseModel):
     budget: Optional[dict] = None
     image_carousel: Optional[List[str]] = None
     map_data: Optional[dict] = None
+    live_info: Optional[dict] = None
+    predefined_info: Optional[dict] = None
 
 
 class ApiResponseSchema(BaseModel):

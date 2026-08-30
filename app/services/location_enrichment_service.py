@@ -1,0 +1,88 @@
+"""Live, source-labelled enrichment for a curated destination."""
+
+from __future__ import annotations
+
+from math import asin, cos, radians, sin, sqrt
+from urllib.parse import quote_plus
+
+from app.connectors.places_client import PlacesClient
+from app.connectors.weather_client import WeatherClient
+from app.config import GEOAPIFY_API_KEY, OPENWEATHER_API_KEY
+
+
+class LocationEnrichmentService:
+    """Collect live information; failed providers simply leave their field unavailable."""
+
+    NEARBY_CATEGORIES = {
+        "places_to_visit": "tourism.sights",
+        "hotels": "accommodation.hotel",
+        "restaurants": "catering.restaurant",
+        "petrol_stations": "service.vehicle.fuel",
+    }
+
+    def __init__(self):
+        self.weather_client = WeatherClient()
+        self.places_client = PlacesClient()
+
+    def get_live_info(self, name: str, latitude: float | None, longitude: float | None) -> dict:
+        video_query = quote_plus(f"{name} travel guide")
+        info = {
+            "source": "SPOT AI live enrichment",
+            "current_rating": None,
+            "rating_note": "Live ratings require a ratings provider and are not configured.",
+            "distance_note": "Nearby distances are estimated from the destination centre.",
+            "budget_note": "Ask SPOT AI for a budget using your dates, travellers, and starting city.",
+            "weather": None,
+            "nearby": {key: [] for key in self.NEARBY_CATEGORIES},
+            "travel_guide_video_url": f"https://www.youtube.com/results?search_query={video_query}",
+        }
+        if latitude is None or longitude is None:
+            return info
+
+        if OPENWEATHER_API_KEY:
+            try:
+                weather = self.weather_client.get_weather(latitude, longitude)
+                info["weather"] = {
+                    "temperature_c": weather.temperature,
+                    "feels_like_c": weather.feels_like,
+                    "condition": weather.description,
+                    "humidity_percent": weather.humidity,
+                    "wind_speed_mps": weather.wind_speed,
+                }
+            except Exception:
+                pass
+
+        if GEOAPIFY_API_KEY:
+            for key, category in self.NEARBY_CATEGORIES.items():
+                try:
+                    places = self.places_client.search_places(category, latitude, longitude, radius=5000, limit=3)
+                    info["nearby"][key] = [
+                        self._place_summary(place, latitude, longitude) for place in places
+                    ]
+                except Exception:
+                    pass
+        return info
+
+    @staticmethod
+    def _place_summary(place, origin_lat: float, origin_lon: float) -> dict:
+        distance = LocationEnrichmentService._distance_km(
+            origin_lat, origin_lon, place.latitude, place.longitude
+        )
+        return {
+            "name": place.name,
+            "category": place.category,
+            "address": place.address,
+            "distance_km": round(distance, 1),
+            "open_now": None,
+            "visiting_hours": place.opening_hours,
+            "phone": place.phone,
+            "website": place.website,
+            "map_url": f"https://www.google.com/maps/search/?api=1&query={place.latitude},{place.longitude}",
+        }
+
+    @staticmethod
+    def _distance_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
+        radius_km = 6371.0
+        lat_delta, lon_delta = radians(lat2 - lat1), radians(lon2 - lon1)
+        value = sin(lat_delta / 2) ** 2 + cos(radians(lat1)) * cos(radians(lat2)) * sin(lon_delta / 2) ** 2
+        return 2 * radius_km * asin(sqrt(value))

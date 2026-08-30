@@ -1,7 +1,7 @@
 """Import places from JSON into a Firestore collection.
 
 Usage:
-    python -m app.database.import_places C:\path\to\places.json
+    python import_places.py .\data\places.json
 """
 
 from __future__ import annotations
@@ -15,7 +15,7 @@ from typing import Any
 
 from app.database.firebase import get_firestore_client
 
-DEFAULT_SOURCE = Path(__file__).resolve().parents[1] / "data" / "places.json"
+DEFAULT_SOURCE = Path(__file__).resolve().parent / "data" / "places.json"
 
 
 def _get_places(payload: Any) -> list[dict[str, Any]]:

@@ -39,7 +39,7 @@ def build_api_response(query, travel_response):
         response_type = "weather"
     elif travel_response.places:
         response_type = "travel_search"
-    elif image:
+    elif image or getattr(travel_response, 'live_info', None):
         response_type = "place_info"
 
     return ApiResponseSchema(
@@ -59,6 +59,8 @@ def build_api_response(query, travel_response):
             calendar=getattr(travel_response, 'calendar', None),
             budget=getattr(travel_response, 'budget', None),
             image_carousel=getattr(travel_response, 'image_carousel', None),
-            map_data=getattr(travel_response, 'map_data', None)
+            map_data=getattr(travel_response, 'map_data', None),
+            live_info=getattr(travel_response, 'live_info', None),
+            predefined_info=getattr(travel_response, 'predefined_info', None)
         )
     )

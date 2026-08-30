@@ -1,8 +1,12 @@
 from google import genai
 from app.ai.personality import SPOT_PERSONALITY
+from app.config import GEMINI_API_KEY
 
 try:
-    client = genai.Client()
+    if not GEMINI_API_KEY:
+        raise RuntimeError("GEMINI_API_KEY is not configured")
+
+    client = genai.Client(api_key=GEMINI_API_KEY)
 except Exception as e:
     print(f"Warning: Gemini API not available: {e}")
     client = None
@@ -10,7 +14,7 @@ except Exception as e:
 
 def ask_spot(user_prompt, fallback_response=None):
     """
-    Ask SPOT AI a question using Gemini API
+    Ask SPOT AI a question using Gemini API.
     """
 
     if not client:

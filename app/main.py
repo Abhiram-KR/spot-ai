@@ -1,17 +1,34 @@
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI, HTTPException, Query
 from pydantic import BaseModel
+from app.api.destination import router as destination_router
 from app.adapters.api_mapper import build_api_response
 from app.api.schemas import ApiResponseSchema
+from app.api.destination import router as destination_router
 from app.core.orchestrator import SpotCore
+from app.database.chat_repository import ChatRepository
+from app.database.place_repository import PlaceRepository
+from app.database.travel_history_repository import TravelHistoryRepository
+from app.models.firestore_models import (
+    SpotChatRequest,
+    SpotChatResponse,
+    TravelHistoryCreateRequest,
+    TravelHistoryUpdateRequest,
+)
 from app.models.travel_response import TravelResponse
+from app.services.auth_dependency import get_current_user
+from app.services.conversation_context import ConversationContext
 
 
 app = FastAPI(
     title="SPOT AI",
     version="1.0"
 )
+app.include_router(destination_router)
 
 spot = SpotCore()
+chat_repository = ChatRepository()
+travel_history_repository = TravelHistoryRepository()
+place_repository = PlaceRepository()
 
 
 class SearchRequest(BaseModel):
@@ -62,3 +79,66 @@ def search(request: SearchRequest):
             query=request.query,
             message=f"Server error: {str(e)}"
         )
+
+
+@app.post("/spot/chat", response_model=SpotChatResponse)
+def spot_chat(request: SpotChatRequest, current_user: dict = Depends(get_current_user)):
+    """Process a SPOT message and save the exchange to Firestore."""
+    user_id = current_user["uid"]
+    ConversationContext.set_user(user_id)
+    try:
+        result = spot.process(request.message)
+        if isinstance(result, TravelResponse):
+            answer = result.answer or result.summary or "I couldn't generate a response."
+        elif isinstance(result, dict):
+            answer = result.get("message", "I couldn't generate a response.")
+        else:
+            answer = str(result)
+
+        destination = request.destination or spot.context.get_last_location()
+        chat_id = chat_repository.save_message(user_id=user_id, destination=destination, user_message=request.message, spot_response=answer)
+        return SpotChatResponse(success=True, chatId=chat_id, userId=user_id, destination=destination, userMessage=request.message, spotResponse=answer)
+    finally:
+        ConversationContext.clear_user()
+
+
+@app.get("/spot/chat/history")
+def spot_chat_history(limit: int = Query(default=50, ge=1, le=100), current_user: dict = Depends(get_current_user)):
+    """Return only the authenticated user's saved SPOT conversations."""
+    return {"success": True, "chats": chat_repository.list_messages(user_id=current_user["uid"], limit=limit)}
+
+
+@app.get("/places/{place_name}")
+def get_place(place_name: str):
+    """Return the curated destination record stored in Firestore or local export."""
+    place = place_repository.find(place_name)
+    if place is None:
+        raise HTTPException(status_code=404, detail="Destination not found")
+    return {"success": True, "place": place}
+
+
+@app.post("/travel-history")
+def create_travel_history(request: TravelHistoryCreateRequest, current_user: dict = Depends(get_current_user)):
+    history_id = travel_history_repository.create(user_id=current_user["uid"], data=request.model_dump(exclude_none=True))
+    return {"success": True, "historyId": history_id}
+
+
+@app.get("/travel-history")
+def list_travel_history(limit: int = Query(default=50, ge=1, le=100), current_user: dict = Depends(get_current_user)):
+    return {"success": True, "history": travel_history_repository.list(user_id=current_user["uid"], limit=limit)}
+
+
+@app.get("/travel-history/{history_id}")
+def get_travel_history(history_id: str, current_user: dict = Depends(get_current_user)):
+    history = travel_history_repository.get(user_id=current_user["uid"], history_id=history_id)
+    if history is None:
+        raise HTTPException(status_code=404, detail="Travel history not found")
+    return {"success": True, "history": history}
+
+
+@app.put("/travel-history/{history_id}")
+def update_travel_history(history_id: str, request: TravelHistoryUpdateRequest, current_user: dict = Depends(get_current_user)):
+    updated = travel_history_repository.update(user_id=current_user["uid"], history_id=history_id, data=request.model_dump(exclude_none=True))
+    if not updated:
+        raise HTTPException(status_code=404, detail="Travel history not found")
+    return {"success": True, "historyId": history_id}

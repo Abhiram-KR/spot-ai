@@ -34,3 +34,7 @@ class TravelResponse:
     image_carousel: Optional[List[str]] = None  # Wikipedia article images
 
     map_data: Optional[dict] = None
+
+    live_info: Optional[dict] = None
+
+    predefined_info: Optional[dict] = None

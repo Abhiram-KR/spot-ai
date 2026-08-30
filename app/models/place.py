@@ -27,4 +27,6 @@ class Place:
 
     description: Optional[str] = None
 
+    opening_hours: Optional[str] = None
+
     favorite: bool = False
