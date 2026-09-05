@@ -1,6 +1,7 @@
 import re
+from datetime import datetime, timezone
 
-from app.ai.gemini_service import ask_spot
+from app.ai.gemini_service import ask_spot, ask_spot_with_web_search
 from app.connectors.weather_client import WeatherClient
 from app.models.weather import Weather
 from app.services.conversation_context import ConversationContext
@@ -147,6 +148,63 @@ If user asks "Budget friendly hotels?" and last location is Munnar, assume they'
         
         return ask_spot(prompt)
 
+    def generate_live_travel_update(self, query: str, location: str = "") -> str:
+        """Return a short, source-linked update for live travel situations."""
+        today = datetime.now(timezone.utc).date().isoformat()
+        location_note = f"The relevant location may be {location}." if location else ""
+        answer, sources = ask_spot_with_web_search(
+            f"""
+Today is {today}. The user asked: {query!r}
+{location_note}
+
+Use Google Search to verify the latest reliable information before answering.
+Give a short travel-focused update in 2-4 sentences:
+- State only facts that the sources support and make clear when information is still developing.
+- Explain the practical effect on travellers: access, road/rail/airport disruption,
+  weather risk, closures, or whether travel should be postponed.
+- For an active disaster, incident, or safety risk, advise checking the relevant
+  official local authority before travelling; do not speculate or give false reassurance.
+- Do not invent a source URL or say an event is current unless the source supports it.
+- Do not use a heading, greeting, or more than one short bullet list.
+""",
+            fallback_response=(
+                "I couldn't verify a live update right now. For safety-critical travel, "
+                "please check official local authorities before you leave."
+            ),
+        )
+        return self._append_read_more_link(answer, sources)
+
+    def generate_holiday_update(self, query: str, location: str = "") -> str:
+        """Verify a public-holiday question for a stated or remembered location."""
+        if not location:
+            return "Sure — public holidays vary by country and state. Which location should I check?"
+
+        today = datetime.now(timezone.utc).date().isoformat()
+        answer, sources = ask_spot_with_web_search(
+            f"""
+Today is {today}. The user asked: {query!r}
+Check whether today is an official public holiday for {location}.
+
+Use reliable official government or calendar sources where possible. Answer in at most
+two sentences, include the date and jurisdiction, and say clearly if the answer cannot
+be verified. Mention that local business hours may still vary. Do not invent a holiday.
+""",
+            fallback_response=(
+                f"I couldn't verify today's holiday status for {location}. "
+                "Please check the official local government calendar."
+            ),
+        )
+        return self._append_read_more_link(answer, sources)
+
+    @staticmethod
+    def _append_read_more_link(answer: str, sources: list[dict[str, str]]) -> str:
+        """Add one user-facing article link from grounded search metadata."""
+        if not sources:
+            return answer
+        source = sources[0]
+        title = re.sub(r"[\[\]]", "", source["title"]).strip() or "Read more"
+        return f"{answer.rstrip()}\n\n[Read more: {title} ↗]({source['url']})"
+
     @staticmethod
     def _is_greeting(query: str) -> bool:
         """Return true for a standalone greeting, not a travel request."""
@@ -287,7 +345,7 @@ Wind Speed: {weather.wind_speed} m/s
 
 
 def clean_response_text(text: str) -> str:
-    """Remove markdown symbols from response text"""
+    """Remove unwanted formatting and generated SPOT re-introductions."""
     
     if not text:
         return text
@@ -308,10 +366,17 @@ def clean_response_text(text: str) -> str:
     for old, new in replacements:
         result = result.replace(old, new)
 
-    # Generated answers should begin with useful content, not a generic
-    # salutation or SPOT self-introduction.
+    # Models occasionally re-introduce SPOT as a new paragraph even though
+    # the prompt forbids it. Remove only those standalone introduction blocks.
+    result = re.sub(
+        r"(?is)(^|\n)\s*(?:hello|hi|hey)[!,.]?\s+"
+        r"(?:i\s+(?:am|'m|’m)|this\s+is)\s+spot\b.*?"
+        r"(?:assistant|guide|companion)\b.*?[.!?](?=\s|$)",
+        r"\1",
+        result,
+    )
     result = re.sub(r"^\s*hello[!,.]?\s*", "", result, flags=re.IGNORECASE)
-    return re.sub(
+    result = re.sub(
         r"^\s*(?:i\s*(?:am|'m|’m)\s+spot(?:\s+ai)?"
         r"(?:,?\s*(?:your|the)\s+(?:yatra\s+)?travel\s+assistant)?"
         r"[,!.]?\s*)",
@@ -319,4 +384,5 @@ def clean_response_text(text: str) -> str:
         result,
         flags=re.IGNORECASE,
     )
+    return re.sub(r"\n{3,}", "\n\n", result).strip()
 

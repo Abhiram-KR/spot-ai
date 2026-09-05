@@ -36,10 +36,23 @@ class SpotCore:
                 answer=answer
             )
 
+        elif conversation == "identity":
+            answer = "I'm SPOT, your travel guide. I can help with places, routes, weather, safety updates, and trip plans."
+            self.context.add_to_history(user_query, answer)
+            return TravelResponse(title="", summary="", places=[], answer=answer)
+
+        elif conversation == "wellbeing":
+            answer = "I'm doing great — thanks for asking! Where would you like to explore next?"
+            self.context.add_to_history(user_query, answer)
+            return TravelResponse(title="", summary="", places=[], answer=answer)
+
+        elif conversation == "compliment":
+            answer = "That's very nice of you — thank you! I'm glad I could help."
+            self.context.add_to_history(user_query, answer)
+            return TravelResponse(title="", summary="", places=[], answer=answer)
+
         elif conversation == "thanks":
-            answer = clean_response_text(
-                self.response_gen.generate_conversational_response(user_query)
-            )
+            answer = "Sure, no problem — I'm happy to help!"
             self.context.add_to_history(user_query, answer)
             return TravelResponse(
                 title="",
@@ -143,6 +156,39 @@ class SpotCore:
                 summary="",
                 places=[],
                 answer=answer
+            )
+
+        # Live incidents, disaster impacts, closures, and other current travel updates.
+        elif intent["intent"] == "live_travel_update":
+            location = intent.get("location", "")
+            if location:
+                self.context.update_location(location)
+            answer = clean_response_text(
+                self.response_gen.generate_live_travel_update(user_query, location)
+            )
+            self.context.add_to_history(user_query, answer, location=location or None)
+            return TravelResponse(
+                title=f"Live update: {location}" if location else "Live travel update",
+                summary="",
+                places=[],
+                answer=answer,
+            )
+
+        # A holiday answer needs a jurisdiction; the response generator asks
+        # for one when it cannot use a location from the current conversation.
+        elif intent["intent"] == "holiday_check":
+            location = intent.get("location", "")
+            if location:
+                self.context.update_location(location)
+            answer = clean_response_text(
+                self.response_gen.generate_holiday_update(user_query, location)
+            )
+            self.context.add_to_history(user_query, answer, location=location or None)
+            return TravelResponse(
+                title=f"Holiday check: {location}" if location else "Holiday check",
+                summary="",
+                places=[],
+                answer=answer,
             )
 
         # Safety advice

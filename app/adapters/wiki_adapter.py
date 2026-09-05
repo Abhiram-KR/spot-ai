@@ -6,6 +6,8 @@ def wikipedia_to_summary(data):
     original = data.get("originalimage") or {}
     image = original.get("source") or thumbnail.get("source")
     coordinates = data.get("coordinates") or {}
+    content_urls = data.get("content_urls") or {}
+    desktop_url = (content_urls.get("desktop") or {}).get("page")
 
     return WikiSummary(
         title=data.get("title", ""),
@@ -14,5 +16,6 @@ def wikipedia_to_summary(data):
         image=image,
         images=[image] if image else [],
         latitude=coordinates.get("lat"),
-        longitude=coordinates.get("lon")
+        longitude=coordinates.get("lon"),
+        article_url=desktop_url,
     )

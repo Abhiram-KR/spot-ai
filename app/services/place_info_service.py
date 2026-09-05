@@ -8,6 +8,7 @@ from app.connectors.wikipedia_client import WikipediaClient
 from app.ai.gemini_service import ask_spot
 from app.services.conversation_context import ConversationContext
 from app.database.place_repository import PlaceRepository
+from app.services.response_generator import clean_response_text
 
 
 _AI_ERROR_RESPONSES = (
@@ -75,7 +76,8 @@ class PlaceInfoService:
                 "best_time": best_time,
                 "what_to_do": activities,
                 "latitude": wiki_data.latitude,
-                "longitude": wiki_data.longitude
+                "longitude": wiki_data.longitude,
+                "wikipedia_url": wiki_data.article_url,
             }
             return self._merge_curated_place(place_info, curated_place)
         
@@ -109,7 +111,11 @@ class PlaceInfoService:
         if best_time:
             lines.append(f"**Best time:** {best_time}")
 
-        return "\n".join(lines)
+        wikipedia_url = place_info.get("wikipedia_url")
+        if wikipedia_url:
+            lines.append(f"[Read more on Wikipedia ↗]({wikipedia_url})")
+
+        return clean_response_text("\n".join(lines))
 
     
     def _extract_highlights(self, summary: str, place_name: str) -> list:
@@ -132,7 +138,11 @@ Return as a simple list (one per line, no bullets):
                 return self._extract_fallback_highlights(summary)
             
             # Split by newline and clean
-            highlights = [h.strip() for h in response.split('\n') if h.strip() and len(h.strip()) > 5]
+            highlights = [
+                clean_response_text(h.strip())
+                for h in response.split('\n')
+                if h.strip() and len(h.strip()) > 5
+            ]
             return highlights[:4]  # Return top 4
         
         except Exception:
@@ -177,7 +187,7 @@ Answer in 1 sentence max. Include season/months.
 """
             
             response = ask_spot(prompt, fallback_response="")
-            return response if not _is_ai_error_response(response) else "Check local weather and seasons"
+            return clean_response_text(response) if not _is_ai_error_response(response) else "Check local weather and seasons"
         
         except Exception:
             return "Year-round destination"
@@ -196,7 +206,11 @@ Return as simple list (one activity per line, no bullets):
             response = ask_spot(prompt, fallback_response="")
             if _is_ai_error_response(response):
                 return ["Sightseeing", "Photography", "Local exploration"]
-            activities = [a.strip() for a in response.split('\n') if a.strip() and len(a.strip()) > 3]
+            activities = [
+                clean_response_text(a.strip())
+                for a in response.split('\n')
+                if a.strip() and len(a.strip()) > 3
+            ]
             return activities[:4]
         
         except Exception:

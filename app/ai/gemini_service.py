@@ -1,4 +1,8 @@
+from collections.abc import Mapping
+from collections.abc import Mapping
+
 from google import genai
+from google.genai import types
 from app.ai.personality import SPOT_PERSONALITY
 from app.config import GEMINI_API_KEY
 
@@ -43,6 +47,67 @@ User Request:
     except Exception as e:
         print(f"Gemini API error: {e}")
         return fallback_response or "I couldn't process that request. Please try again."
+
+
+def ask_spot_with_web_search(user_prompt: str, fallback_response: str | None = None) -> tuple[str, list[dict[str, str]]]:
+    """Answer a time-sensitive question with Gemini's Google Search grounding.
+
+    Sources are returned separately so the response layer can show one clear
+    article link instead of relying on model-generated URLs.
+    """
+    if not client:
+        return fallback_response or "I can't verify live updates right now.", []
+
+    try:
+        final_prompt = f"""
+{SPOT_PERSONALITY}
+
+{user_prompt}
+"""
+        response = client.models.generate_content(
+            model="gemini-3.1-flash-lite",
+            contents=final_prompt,
+            config=types.GenerateContentConfig(
+                tools=[types.Tool(google_search=types.GoogleSearch())]
+            ),
+        )
+        result = (response.text or "").strip()
+        if not result:
+            return fallback_response or "I couldn't verify a live update right now.", []
+        return result, _extract_grounded_sources(response)
+    except Exception as e:
+        print(f"Gemini web-search error: {e}")
+        return fallback_response or "I couldn't verify a live update right now.", []
+
+
+def _extract_grounded_sources(response) -> list[dict[str, str]]:
+    """Extract unique web sources from a Gemini grounded response safely."""
+    metadata = getattr(response, "grounding_metadata", None)
+    if metadata is None:
+        candidates = getattr(response, "candidates", None) or []
+        first_candidate = candidates[0] if candidates else None
+        metadata = getattr(first_candidate, "grounding_metadata", None)
+    chunks = getattr(metadata, "grounding_chunks", None) if metadata else None
+    sources: list[dict[str, str]] = []
+    seen_urls: set[str] = set()
+
+    for chunk in chunks or []:
+        web = getattr(chunk, "web", None)
+        if isinstance(chunk, Mapping):
+            web = chunk.get("web", web)
+        if not web:
+            continue
+        url = getattr(web, "uri", None)
+        title = getattr(web, "title", None)
+        if isinstance(web, Mapping):
+            url = web.get("uri", url)
+            title = web.get("title", title)
+        if not isinstance(url, str) or not url.startswith(("https://", "http://")) or url in seen_urls:
+            continue
+        seen_urls.add(url)
+        sources.append({"title": str(title or "Read the source"), "url": url})
+
+    return sources
 
 
 if __name__ == "__main__":

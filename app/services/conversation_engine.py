@@ -30,6 +30,29 @@ class ConversationEngine:
         "commands"
     ]
 
+    IDENTITY = [
+        "what is your name",
+        "what's your name",
+        "who are you",
+        "your name",
+    ]
+
+    WELLBEING = [
+        "how are you",
+        "how are u",
+        "are you okay",
+    ]
+
+    COMPLIMENTS = [
+        "good job",
+        "well done",
+        "that's excellent",
+        "thats excellent",
+        "that's nice",
+        "thats nice",
+        "you are helpful",
+    ]
+
 
     def detect(self, text):
         text = text.lower().strip()
@@ -45,6 +68,15 @@ class ConversationEngine:
         # it's definitely a travel query, not just a simple greeting.
         if len(text) > 40:
             return "travel"
+
+        if contains_exact_word(self.IDENTITY, text):
+            return "identity"
+
+        if contains_exact_word(self.WELLBEING, text):
+            return "wellbeing"
+
+        if contains_exact_word(self.COMPLIMENTS, text):
+            return "compliment"
 
         if contains_exact_word(self.GREETINGS, text):
             return "greeting"

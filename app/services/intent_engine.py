@@ -23,6 +23,29 @@ def detect_intent(user_query):
             "preference": ""
         }
 
+    holiday_location = extract_holiday_location(user_query) or last_location or ""
+    if is_holiday_query(user_query):
+        return {
+            "intent": "holiday_check",
+            "location": holiday_location,
+            "category": "",
+            "date": "",
+            "budget": "",
+            "travel_style": "",
+            "preference": ""
+        }
+
+    if is_live_update_query(user_query):
+        return {
+            "intent": "live_travel_update",
+            "location": extract_live_update_location(user_query) or last_location or "",
+            "category": "",
+            "date": "",
+            "budget": "",
+            "travel_style": "",
+            "preference": ""
+        }
+
     place_search = extract_place_search(user_query)
     if place_search:
         return {
@@ -131,6 +154,55 @@ def extract_weather_location(query: str) -> str | None:
     if location.lower() in {"", "now", "today", "there", "here"}:
         return ""
     return location
+
+
+def is_holiday_query(query: str) -> bool:
+    """Recognise public-holiday questions without depending on the language model."""
+    normalized = query.lower()
+    return any(term in normalized for term in ("public holiday", "bank holiday", "holiday today", "is today a holiday"))
+
+
+def extract_holiday_location(query: str) -> str | None:
+    """Extract the jurisdiction in a question such as 'holiday today in Kerala'."""
+    match = re.search(
+        r"\b(?:holiday|holidays)\b.*?\b(?:in|at|for)\s+([A-Za-z][A-Za-z .'-]{1,80}?)(?:\s+(?:today|now))?[?!.,]*$",
+        query,
+        re.IGNORECASE,
+    )
+    return match.group(1).strip(" ?!.,") if match else None
+
+
+def is_live_update_query(query: str) -> bool:
+    """Route time-sensitive safety and disruption questions to grounded search."""
+    normalized = query.lower()
+    live_terms = (
+        "current", "latest", "live update", "situation", "incident", "disaster",
+        "landslide", "landslide", "flood", "earthquake", "cyclone", "storm",
+        "protest", "unrest", "curfew", "road closure", "closed now",
+        "travel advisory", "emergency", "outbreak", "strike", "after the",
+    )
+    return any(term in normalized for term in live_terms)
+
+
+def extract_live_update_location(query: str) -> str | None:
+    """Best-effort location extraction for common current-affairs phrasing."""
+    patterns = (
+        r"\bhow\s+(?:is\s+)?the\s+situation\s+now\s+(?:in|at|for)\s+([A-Za-z][A-Za-z .'-]{1,80}?)(?:\s+(?:incident|disaster|landslide|flood|earthquake|cyclone|storm))?\b",
+        r"\bhow(?:'s|\s+is)?\s+(?:the\s+)?([A-Za-z][A-Za-z .'-]{1,80}?)\s+(?:now|after|situation)\b",
+        r"\b(?:in|at|for|about)\s+([A-Za-z][A-Za-z .'-]{1,80}?)(?:\s+(?:now|today|after|following|during)|[?!.,]|$)",
+    )
+    for pattern in patterns:
+        match = re.search(pattern, query, re.IGNORECASE)
+        if match:
+            location = match.group(1).strip(" ?!.,")
+            location = re.sub(
+                r"\s+(?:incident|disaster|landslide|flood|earthquake|cyclone|storm)$",
+                "",
+                location,
+                flags=re.IGNORECASE,
+            )
+            return location.strip(" ?!.,")
+    return None
 
 
 def extract_place_search(query: str) -> str | None:

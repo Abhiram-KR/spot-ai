@@ -15,6 +15,7 @@ class WikiSummary:
     images: List[str] = None
     latitude: Optional[float] = None
     longitude: Optional[float] = None
+    article_url: Optional[str] = None
 
     def __post_init__(self):
         # Do not share a mutable list between Wikipedia results.
