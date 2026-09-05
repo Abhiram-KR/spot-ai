@@ -250,6 +250,37 @@ class SpotCore:
                 budget=budget_data
             )
 
+        # Save trip plan automatically to Travel History
+        elif intent["intent"] == "save_trip":
+            user_id = self.context.get_user()
+            location = intent.get("location") or self.context.get_last_location() or "Unknown Destination"
+            
+            from app.ai.gemini_service import ask_spot
+            note_content = ask_spot(
+                f"Based on the following conversation, generate a short but detailed trip itinerary/notes for {location}. Keep it concise and format it nicely in Markdown.\n\nConversation:\n{self.context.get_context_summary()}"
+            )
+
+            from app.database.travel_history_repository import TravelHistoryRepository
+            history_repo = TravelHistoryRepository()
+            history_repo.create(
+                user_id=user_id,
+                data={
+                    "destination": location,
+                    "noteTitle": f"Trip Plan: {location}",
+                    "noteContent": note_content,
+                    "checklist": ["Tickets", "ID Cards", "Camera", "Chargers"]
+                }
+            )
+
+            answer = f"✅ I've saved a detailed trip plan for **{location}** directly to your **Travel History** based on our conversation! You can view the full details there anytime."
+            self.context.add_to_history(user_query, answer, location=location)
+            return TravelResponse(
+                title=f"Trip Saved: {location}",
+                summary="",
+                places=[],
+                answer=answer
+            )
+
         # Place information queries (Wikipedia + highlights)
         elif intent["intent"] == "place_info":
             place_name = intent.get("location", "")

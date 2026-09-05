@@ -26,6 +26,10 @@ class ConversationContext:
         _current_user.set(user_id or "anonymous")
 
     @classmethod
+    def get_user(cls) -> str:
+        return _current_user.get()
+
+    @classmethod
     def clear_user(cls) -> None:
         _current_user.set("anonymous")
 

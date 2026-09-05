@@ -90,6 +90,7 @@ def detect_intent(user_query):
     - weather_check
     - safety_advice
     - general_chat
+    - save_trip
 
     JSON Format:
     {{
