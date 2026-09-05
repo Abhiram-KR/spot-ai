@@ -148,6 +148,28 @@ def get_place(place_name: str):
     return {"success": True, "place": place}
 
 
+@app.get("/places/{place_name}/enrich")
+def enrich_place(place_name: str):
+    """Return live enrichment data (weather, distance, etc) for a place."""
+    place = place_repository.find(place_name)
+    if place is None:
+        raise HTTPException(status_code=404, detail="Destination not found")
+    
+    latitude = None
+    longitude = None
+    if "location" in place:
+        latitude = place["location"].get("latitude")
+        longitude = place["location"].get("longitude")
+    elif "geoPoint" in place:
+        latitude = place["geoPoint"].get("latitude")
+        longitude = place["geoPoint"].get("longitude")
+
+    from app.services.location_enrichment_service import LocationEnrichmentService
+    service = LocationEnrichmentService()
+    info = service.get_live_info(place.get("name", place_name), latitude, longitude)
+    return {"success": True, "enrichment": info}
+
+
 @app.post("/travel-history")
 def create_travel_history(request: TravelHistoryCreateRequest, current_user: dict = Depends(get_current_user)):
     history_id = travel_history_repository.create(user_id=current_user["uid"], data=request.model_dump(exclude_none=True))
