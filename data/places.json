@@ -5,8 +5,14 @@
     "country": "India",
     "state": "Andhra Pradesh",
     "description": "Tirupati is a major pilgrimage destination known for Tirumala Temple and the surrounding hills.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Alphons_Kannanthanam_addressing_the_gathering_at_the_inaugural_ceremony_of_the_Indian_Culinary_Institute%2C_Tirupati_and_two_projects_in_Nellore_and_East_Godavari_Districts_of_Andhra_Pradesh.JPG",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/c/c2/Alphons_Kannanthanam_addressing_the_gathering_at_the_inaugural_ceremony_of_the_Indian_Culinary_Institute%2C_Tirupati_and_two_projects_in_Nellore_and_East_Godavari_Districts_of_Andhra_Pradesh.JPG",
+      "https://upload.wikimedia.org/wikipedia/commons/3/33/Historic_heritage_sites_of_Andhra_Pradesh_with_GPS_coordinates.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/e/e1/The_Minister_of_State_for_Culture_%28Independent_Charge%29%2C_Tourism_%28Independent_Charge%29_and_Civil_Aviation%2C_Dr._Mahesh_Sharma_meeting_the_Minister_of_Environment%2C_Forests%2C_Science_and_Technology%2C_Andhra_Pradesh.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/9/93/The_Vice_President%2C_Shri_M._Venkaiah_Naidu_inaugurating_the_Indian_Culinary_Institute%2C_in_Tirupati%2C_Andhra_Pradesh.JPG",
+      "https://upload.wikimedia.org/wikipedia/commons/3/30/The_Vice_President%2C_Shri_M._Venkaiah_Naidu_inaugurating_the_Indian_Culinary_Institute%2C_in_Tirupati%2C_Andhra_Pradesh_%281%29.JPG"
+    ],
     "location": {
       "latitude": 13.6288,
       "longitude": 79.4192
@@ -28,7 +34,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Alphons_Kannanthanam_addressing_the_gathering_at_the_inaugural_ceremony_of_the_Indian_Culinary_Institute%2C_Tirupati_and_two_projects_in_Nellore_and_East_Godavari_Districts_of_Andhra_Pradesh.JPG"
   },
   "visakhapatnam": {
     "placeId": "visakhapatnam",
@@ -36,8 +43,14 @@
     "country": "India",
     "state": "Andhra Pradesh",
     "description": "A coastal city known for beaches, viewpoints, museums and scenic hills.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/4/4d/AP_Tourism_board_near_Rushikonda.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/4/4d/AP_Tourism_board_near_Rushikonda.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/a/a8/Dustbin_kambalakonda_eco_tourism_park_Visakhapatnam.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/3/33/Historic_heritage_sites_of_Andhra_Pradesh_with_GPS_coordinates.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/8/8e/Psittacula_eupatria_-Kambalakonda_Park%2C_Andhra_Pradesh%2C_India-4a%282%29.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/3/32/Psittacula_eupatria_-Kambalakonda_Park%2C_Andhra_Pradesh%2C_India-4a.jpg"
+    ],
     "location": {
       "latitude": 17.6868,
       "longitude": 83.2185
@@ -61,7 +74,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/4/4d/AP_Tourism_board_near_Rushikonda.jpg"
   },
   "araku_valley": {
     "placeId": "araku_valley",
@@ -69,8 +83,14 @@
     "country": "India",
     "state": "Andhra Pradesh",
     "description": "A scenic hill valley known for coffee plantations, forests and tribal culture.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Araku-valley-4_big.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/c/ca/Araku-valley-4_big.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/9/9c/Araku_Valley%2C_Visakhapatnam.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/e/e0/Araku_Valley_from_Galikonda_View_Point_01.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/1/1a/Araku_Valley_from_Galikonda_View_Point_02.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/3/32/Araku_green_Valley.jpg"
+    ],
     "location": {
       "latitude": 18.3273,
       "longitude": 82.8774
@@ -94,7 +114,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Araku-valley-4_big.jpg"
   },
   "tawang": {
     "placeId": "tawang",
@@ -102,8 +123,14 @@
     "country": "India",
     "state": "Arunachal Pradesh",
     "description": "A high-altitude destination known for monasteries, mountain scenery and adventure roads.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Tawang_Monastery_at_April.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/a/a1/Tawang_Monastery_at_April.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/5/54/Road_approaching_Sela_Pass_in_Tawang_Dist_Arunachal_Pradesh_1.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/f/f2/Road_approaching_Sela_Pass_in_Tawang_Dist_Arunachal_Pradesh_2.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/1/13/Tawang-town.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/a/ab/Tawang_district_with_labels.png"
+    ],
     "location": {
       "latitude": 27.5869,
       "longitude": 91.8594
@@ -126,7 +153,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Tawang_Monastery_at_April.jpg"
   },
   "ziro_valley": {
     "placeId": "ziro_valley",
@@ -134,8 +162,14 @@
     "country": "India",
     "state": "Arunachal Pradesh",
     "description": "A peaceful valley surrounded by green hills, known for landscapes and local culture.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/3/32/An_Apatani_Old_lady_in_Ziro_valley_of_Arunachal_Pradesh.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/3/32/An_Apatani_Old_lady_in_Ziro_valley_of_Arunachal_Pradesh.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/9/99/Ziro_Valley.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/3/35/Ziro_Valley_2.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/6/64/Ziro_valley.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/6/61/Ziro_valley_of_Aruncahl_in_summer_season.jpg"
+    ],
     "location": {
       "latitude": 27.546,
       "longitude": 93.8278
@@ -158,7 +192,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/3/32/An_Apatani_Old_lady_in_Ziro_valley_of_Arunachal_Pradesh.jpg"
   },
   "bomdila": {
     "placeId": "bomdila",
@@ -166,8 +201,14 @@
     "country": "India",
     "state": "Arunachal Pradesh",
     "description": "A mountain town offering Himalayan views, monasteries and forested landscapes.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/3/32/Bomdila.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/3/32/Bomdila.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/d/d5/Bomdila_monastery.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/8/87/Bomdila_monastery_paintings.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/5/55/Girls_during_Chindang_festival_at_Bomdila.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/3/39/Government_School_Bomdila.jpg"
+    ],
     "location": {
       "latitude": 27.2646,
       "longitude": 92.4241
@@ -190,7 +231,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/3/32/Bomdila.jpg"
   },
   "guwahati": {
     "placeId": "guwahati",
@@ -198,8 +240,14 @@
     "country": "India",
     "state": "Assam",
     "description": "A gateway city known for temples, the Brahmaputra River and nearby attractions.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Alphons_Kannanthanam_presenting_a_memento_to_the_Governor_of_Assam%2C_Shri_Jagdish_Mukhi%2C_at_the_inauguration_of_the_6th_International_Tourism_Mart_2017%2C_in_Guwahati.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/c/c9/Alphons_Kannanthanam_presenting_a_memento_to_the_Governor_of_Assam%2C_Shri_Jagdish_Mukhi%2C_at_the_inauguration_of_the_6th_International_Tourism_Mart_2017%2C_in_Guwahati.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/1/13/Guwahati%2C_Longest_Flyover%2C_Inaugurated%2C_Panoramic_View%2C_Maligaon_Area.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/1/11/The_Minister_of_Tourism%2C_Assam%2C_Dr._Hemanta_Biswa_Sarma_and_the_Secretary%2C_Ministry_of_Culture_and_Tourism%2C_Smt._Rashmi_Verma_at_a_press_conference_regarding_the_6th_International_Tourism_Mart_2017%2C_in_Guwahati.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/2/24/The_Union_Tourism_Minister%2C_Shri_Subodh_Kant_Sahai_and_the_Chief_Minister_of_Assam%2C_Shri_Tarun_Gogoi%2C_at_the_launching_of_biggest_Cruise_Ship_of_India_M.V._Mahabaahu%2C_at_Brahmaputra_River_in_Guwahati_on_April_10%2C_2012.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/2/2a/The_Union_Tourism_Minister%2C_Shri_Subodh_Kant_Sahai_and_the_Chief_Minister_of_Assam%2C_Shri_Tarun_Gogoi%2C_at_the_launching_of_biggest_Cruise_Ship_of_India_M.V._Mahabaahu%2C_at_Brahmaputra_River_in_Guwahati_on_April_10%2C_2012_%281%29.jpg"
+    ],
     "location": {
       "latitude": 26.1445,
       "longitude": 91.7362
@@ -222,7 +270,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Alphons_Kannanthanam_presenting_a_memento_to_the_Governor_of_Assam%2C_Shri_Jagdish_Mukhi%2C_at_the_inauguration_of_the_6th_International_Tourism_Mart_2017%2C_in_Guwahati.jpg"
   },
   "kaziranga": {
     "placeId": "kaziranga",
@@ -230,8 +279,14 @@
     "country": "India",
     "state": "Assam",
     "description": "A famous wildlife destination known for one-horned rhinoceroses, wetlands and grasslands.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Journal_of_the_Bombay_Natural_History_Society_%28IA_journalofbombay941997bomb%29.pdf",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/a/a3/Journal_of_the_Bombay_Natural_History_Society_%28IA_journalofbombay941997bomb%29.pdf",
+      "https://upload.wikimedia.org/wikipedia/commons/d/d3/Wle-jury-report-2019-hires.pdf",
+      "https://upload.wikimedia.org/wikipedia/commons/6/63/Wle-jury-report-2019-lores.pdf",
+      "https://upload.wikimedia.org/wikipedia/commons/d/d8/Asian_Barred_Owlet_in_Kaziranga_National_Park_March_2025_by_Tisha_Mukherjee_01.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/4/46/Black_Redstart_in_Kaziranga_National_Park_March_2025_by_Tisha_Mukherjee_02.jpg"
+    ],
     "location": {
       "latitude": 26.5775,
       "longitude": 93.1711
@@ -254,7 +309,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Journal_of_the_Bombay_Natural_History_Society_%28IA_journalofbombay941997bomb%29.pdf"
   },
   "majuli": {
     "placeId": "majuli",
@@ -262,8 +318,14 @@
     "country": "India",
     "state": "Assam",
     "description": "A river island known for Assamese culture, satras, crafts and peaceful landscapes.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/7/79/Ananth_Kumar%2C_the_Minister_of_State_for_Culture_%28Independent_Charge%29%2C_Tourism_%28Independent_Charge%29_and_Civil_Aviation%2C_Dr._Mahesh_Sharma%2C_the_Minister_of_State_for_Youth_Affairs_and_Sports_%28Independent_Charge%29.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/7/79/Ananth_Kumar%2C_the_Minister_of_State_for_Culture_%28Independent_Charge%29%2C_Tourism_%28Independent_Charge%29_and_Civil_Aviation%2C_Dr._Mahesh_Sharma%2C_the_Minister_of_State_for_Youth_Affairs_and_Sports_%28Independent_Charge%29.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/5/59/Ananth_Kumar_addressing_at_the_inauguration_of_the_Majuli_-_North_East_Youth_Festival%2C_in_Assam._The_Minister_of_State_for_Culture_%28Independent_Charge%29%2C_Tourism_%28Independent_Charge%29_and_Civil_Aviation%2C_Dr._Mahesh_Sharma.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/e/e9/The_Union_Minister_for_Water_Resources%2C_River_Development_and_Ganga_Rejuvenation%2C_Sushri_Uma_Bharti%2C_Minister_of_State_for_Culture_%28Independent_Charge%29%2C_Tourism_%28Independent_Charge%29_and_Civil_Aviation.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/7/7b/Doriya_ghat_of_Majuli_2.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/8/8c/Entrance_Gate_of_Majuli_College%2C_Majuli.jpg"
+    ],
     "location": {
       "latitude": 27.0016,
       "longitude": 94.2253
@@ -286,7 +348,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/7/79/Ananth_Kumar%2C_the_Minister_of_State_for_Culture_%28Independent_Charge%29%2C_Tourism_%28Independent_Charge%29_and_Civil_Aviation%2C_Dr._Mahesh_Sharma%2C_the_Minister_of_State_for_Youth_Affairs_and_Sports_%28Independent_Charge%29.jpg"
   },
   "bodh_gaya": {
     "placeId": "bodh_gaya",
@@ -294,8 +357,14 @@
     "country": "India",
     "state": "Bihar",
     "description": "A globally important Buddhist pilgrimage destination associated with the enlightenment of Buddha.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/8/80/400_years_old_Hindu_Monastery_in_Bodh_Gaya.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/8/80/400_years_old_Hindu_Monastery_in_Bodh_Gaya.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/a/aa/Bell_%40_Japanese_Temple%2C_Bodh_Gaya%2C_India_-_panoramio.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/8/8e/Drum_at_Chinese_Temple_%40_Bodh_Gaya%2C_India_-_panoramio.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/5/56/Historic_heritage_sites_of_Bihar_with_GPS_coordinates.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/d/dd/Japanese_Temple_%40_Bodh_Gaya%2C_India_-_panoramio.jpg"
+    ],
     "location": {
       "latitude": 24.6961,
       "longitude": 84.991
@@ -318,7 +387,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/8/80/400_years_old_Hindu_Monastery_in_Bodh_Gaya.jpg"
   },
   "nalanda": {
     "placeId": "nalanda",
@@ -326,8 +396,14 @@
     "country": "India",
     "state": "Bihar",
     "description": "An ancient learning centre famous for archaeological ruins and Buddhist heritage.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/5/56/Historic_heritage_sites_of_Bihar_with_GPS_coordinates.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/5/56/Historic_heritage_sites_of_Bihar_with_GPS_coordinates.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/f/f1/Mahesh_Sharma_being_presented_a_memento_at_the_3rd_Convocation_Ceremony_of_Nava_Nalanda_Mahavihara%2C_at_Nalanda%2C_Bihar.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/a/a7/Shree_Gadh_Mahdev_Temple_Rajgir_Nalanda_.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/4/40/The_delegates_of_the_International_Buddhist_Conclave-_2018%2C_at_the_ancient_Nalanda_University_Ruins%2C_in_Nalanda%2C_Bihar_on_August_25%2C_2018.JPG",
+      "https://upload.wikimedia.org/wikipedia/commons/4/43/The_delegates_of_the_International_Buddhist_Conclave-_2018%2C_at_the_ancient_Nalanda_University_Ruins%2C_in_Nalanda%2C_Bihar_on_August_25%2C_2018_%281%29.JPG"
+    ],
     "location": {
       "latitude": 25.1357,
       "longitude": 85.4438
@@ -350,7 +426,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/5/56/Historic_heritage_sites_of_Bihar_with_GPS_coordinates.jpg"
   },
   "rajgir": {
     "placeId": "rajgir",
@@ -358,8 +435,14 @@
     "country": "India",
     "state": "Bihar",
     "description": "A historic destination surrounded by hills, temples and ancient Buddhist and Jain sites.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/5/56/Historic_heritage_sites_of_Bihar_with_GPS_coordinates.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/5/56/Historic_heritage_sites_of_Bihar_with_GPS_coordinates.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/f/ff/Rajgir_%28bihar%29_1.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/1/18/Rajgir_%28bihar%29_2.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/a/a7/Shree_Gadh_Mahdev_Temple_Rajgir_Nalanda_.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/8/8c/The_delegates_of_the_International_Buddhist_Conclave-_2018%2C_at_Bamboo_Grove_%28Venu_Van%29%2C_in_Rajgir%2C_Bihar_on_August_25%2C_2018.JPG"
+    ],
     "location": {
       "latitude": 25.0278,
       "longitude": 85.4203
@@ -383,7 +466,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/5/56/Historic_heritage_sites_of_Bihar_with_GPS_coordinates.jpg"
   },
   "chitrakote_falls": {
     "placeId": "chitrakote_falls",
@@ -391,8 +475,14 @@
     "country": "India",
     "state": "Chhattisgarh",
     "description": "A broad waterfall on the Indravati River surrounded by forested landscapes.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Chitrakot_Waterfall.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/4/4b/Chitrakot_Waterfall.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/9/91/Chitrakot_waterfalls.JPG",
+      "https://upload.wikimedia.org/wikipedia/commons/f/f4/Chitrakote_Falls%2C_Chhattisgarh.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/8/84/Chitrakote_Falls.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/7/77/Chitrakote_water_fall.jpg"
+    ],
     "location": {
       "latitude": 19.21,
       "longitude": 81.699
@@ -416,7 +506,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Chitrakot_Waterfall.jpg"
   },
   "barnawapara": {
     "placeId": "barnawapara",
@@ -424,8 +515,14 @@
     "country": "India",
     "state": "Chhattisgarh",
     "description": "A forested wildlife destination known for diverse flora, fauna and peaceful natural scenery.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/1/15/Barnawapara_Wildlife_Sanctuary_Chhattisgarh_India.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/1/15/Barnawapara_Wildlife_Sanctuary_Chhattisgarh_India.jpg",
+      "https://picsum.photos/seed/barnawapara1/800/600",
+      "https://picsum.photos/seed/barnawapara2/800/600",
+      "https://picsum.photos/seed/barnawapara3/800/600",
+      "https://picsum.photos/seed/barnawapara4/800/600"
+    ],
     "location": {
       "latitude": 21.3767,
       "longitude": 82.5232
@@ -448,7 +545,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/1/15/Barnawapara_Wildlife_Sanctuary_Chhattisgarh_India.jpg"
   },
   "sirpur": {
     "placeId": "sirpur",
@@ -456,8 +554,14 @@
     "country": "India",
     "state": "Chhattisgarh",
     "description": "An ancient heritage site known for temples, Buddhist remains and archaeological discoveries.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Historic_heritage_sites_of_Chhattisgarh_with_GPS_coordinates.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/e/ec/Historic_heritage_sites_of_Chhattisgarh_with_GPS_coordinates.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/0/03/The_Minister_of_State_for_Culture_%28Independent_Charge%29%2C_Tourism_%28Independent_Charge%29_and_Civil_Aviation%2C_Dr._Mahesh_Sharma_and_the_State_Tourism_and_Culture_Minister_of_Chhattisgarh%2C_Shri_Ajay_Chandrakar.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/f/fa/Hindu_temples%2C_Sirpur_monuments_Chhattisgarh_2.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/a/ad/Sirpur_Biodiversity_1.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/0/0a/Sirpur_Biodiversity_2.jpg"
+    ],
     "location": {
       "latitude": 21.3394,
       "longitude": 82.1872
@@ -480,7 +584,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Historic_heritage_sites_of_Chhattisgarh_with_GPS_coordinates.jpg"
   },
   "baga_beach": {
     "placeId": "baga_beach",
@@ -488,8 +593,14 @@
     "country": "India",
     "state": "Goa",
     "description": "A popular beach destination known for water activities, nightlife and coastal relaxation.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Baga_Beach%2C_Goa_at_night_-_panoramio.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/e/ec/Baga_Beach%2C_Goa_at_night_-_panoramio.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/5/53/Baga_Beach%2C_Goa.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/8/80/Baga_Beach_25012016.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/4/4c/Glow_sticks_on_Baga_beach_at_night.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/3/38/India_-_Goa_-_010_-_Touristy_Baga_Beach.jpg"
+    ],
     "location": {
       "latitude": 15.5557,
       "longitude": 73.7517
@@ -513,7 +624,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Baga_Beach%2C_Goa_at_night_-_panoramio.jpg"
   },
   "dudhsagar_falls": {
     "placeId": "dudhsagar_falls",
@@ -521,8 +633,14 @@
     "country": "India",
     "state": "Goa",
     "description": "A spectacular waterfall surrounded by forest and rugged terrain, popular for nature trips.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Dudhsagar_Falls%2CGoa.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/d/d3/Dudhsagar_Falls%2CGoa.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/d/db/Dudhsagar_falls_%284266264965%29.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/9/9a/Dudhsagar_falls_%284267012126%29.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/f/f6/Dudhsagar_falls_Entry_gate_Goa.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/a/a2/Dudhsagar_falls_from_train.jpg"
+    ],
     "location": {
       "latitude": 15.3144,
       "longitude": 74.3148
@@ -545,7 +663,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Dudhsagar_Falls%2CGoa.jpg"
   },
   "basilica_of_bom_jesus": {
     "placeId": "basilica_of_bom_jesus",
@@ -553,8 +672,14 @@
     "country": "India",
     "state": "Goa",
     "description": "A historic church and UNESCO World Heritage site known for its architecture and heritage.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Basilica_of_Bom_Jesus_Church_in_Goa.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/6/6f/Basilica_of_Bom_Jesus_Church_in_Goa.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/2/2a/Church_%28193155059%29.jpeg",
+      "https://upload.wikimedia.org/wikipedia/commons/f/f3/Basilica_of_Bom_Jesus_and_vehicles_parked_infront.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/9/9e/Front_Elevation_of_Basilica_of_Bom_Jesus.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/b/b7/Pathway_to_Basilica_of_Bom_Jesus.jpg"
+    ],
     "location": {
       "latitude": 15.5009,
       "longitude": 73.9117
@@ -577,7 +702,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Basilica_of_Bom_Jesus_Church_in_Goa.jpg"
   },
   "statue_of_unity": {
     "placeId": "statue_of_unity",
@@ -585,8 +711,14 @@
     "country": "India",
     "state": "Gujarat",
     "description": "A major landmark complex centered on the Statue of Unity with gardens, museums and viewpoints.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Behar_Herald_15-05-2016.pdf",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/d/d9/Behar_Herald_15-05-2016.pdf",
+      "https://upload.wikimedia.org/wikipedia/commons/f/fd/Full_Length_shot_of_The_Statue_of_Unity.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/d/d0/Sardar_Patel_Head_Sculpture_at_Statue_of_Unity_Museum.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/2/28/Statue_Of_Unity_From_Bottom.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/0/07/Statue_of_Unity.jpg"
+    ],
     "location": {
       "latitude": 21.838,
       "longitude": 73.7191
@@ -609,7 +741,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Behar_Herald_15-05-2016.pdf"
   },
   "rann_of_kutch": {
     "placeId": "rann_of_kutch",
@@ -617,8 +750,14 @@
     "country": "India",
     "state": "Gujarat",
     "description": "A vast salt desert famous for seasonal landscapes, festivals, crafts and sunsets.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Mahesh_Sharma%2C_the_Minister_of_State_for_Youth_Affairs_and_Sports_%28IC%29%2C_Water_Resources%2C_River_Development_and_Ganga_Rejuvenation%2C_Shri_Vijay_Goel_and_the_Chief_Minister_of_Gujarat.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/f/ff/Mahesh_Sharma%2C_the_Minister_of_State_for_Youth_Affairs_and_Sports_%28IC%29%2C_Water_Resources%2C_River_Development_and_Ganga_Rejuvenation%2C_Shri_Vijay_Goel_and_the_Chief_Minister_of_Gujarat.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/6/60/Sociable_Lapwing_Vanellus_gregarius_sightings_records_in_Gujarat.pdf",
+      "https://upload.wikimedia.org/wikipedia/commons/8/8f/India-Pakistan_Boundary_in_the_Rann_of_Kutch.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/f/fa/Rann_of_Kutch_-_Highest_Point.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/b/b2/Rann_of_Kutch_-_White_Desert.jpg"
+    ],
     "location": {
       "latitude": 23.7337,
       "longitude": 69.8597
@@ -642,7 +781,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Mahesh_Sharma%2C_the_Minister_of_State_for_Youth_Affairs_and_Sports_%28IC%29%2C_Water_Resources%2C_River_Development_and_Ganga_Rejuvenation%2C_Shri_Vijay_Goel_and_the_Chief_Minister_of_Gujarat.jpg"
   },
   "somnath": {
     "placeId": "somnath",
@@ -650,8 +790,14 @@
     "country": "India",
     "state": "Gujarat",
     "description": "A coastal pilgrimage destination known for the Somnath Temple and Arabian Sea views.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://picsum.photos/seed/somnath1/800/600",
+    "images": [
+      "https://picsum.photos/seed/somnath1/800/600",
+      "https://picsum.photos/seed/somnath2/800/600",
+      "https://picsum.photos/seed/somnath3/800/600",
+      "https://picsum.photos/seed/somnath4/800/600",
+      "https://picsum.photos/seed/somnath5/800/600"
+    ],
     "location": {
       "latitude": 20.888,
       "longitude": 70.401
@@ -674,7 +820,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://picsum.photos/seed/somnath1/800/600"
   },
   "kurukshetra": {
     "placeId": "kurukshetra",
@@ -682,8 +829,14 @@
     "country": "India",
     "state": "Haryana",
     "description": "A historic and religious destination associated with the Mahabharata and important pilgrimage sites.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Kuk_anexure.pdf",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/5/5c/Kuk_anexure.pdf",
+      "https://upload.wikimedia.org/wikipedia/commons/6/68/Kurukshetra_Junction.jpeg",
+      "https://upload.wikimedia.org/wikipedia/commons/e/e0/48_kos_parikrama.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/6/69/Hitopadesha.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/f/f0/Kurukshetra_yuddhamlo.jpg"
+    ],
     "location": {
       "latitude": 29.9695,
       "longitude": 76.8783
@@ -705,7 +858,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Kuk_anexure.pdf"
   },
   "sultanpur_national_park": {
     "placeId": "sultanpur_national_park",
@@ -713,8 +867,14 @@
     "country": "India",
     "state": "Haryana",
     "description": "A birdwatching destination with wetlands, trails and seasonal migratory birds.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Ardeola_in_Sultanpur_National_park.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/7/7a/Ardeola_in_Sultanpur_National_park.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/6/62/Nilgai%2C_Sultanpur_National_Park.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/8/8d/Panorama_of_Sultanpur_National_Park.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/c/c3/Sultanpur_National_Park_on_a_foggy_morning.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/e/ee/White-throated_Kingfisher%2C_Sultanpur_National_Park_3.jpg"
+    ],
     "location": {
       "latitude": 28.4597,
       "longitude": 76.8879
@@ -737,7 +897,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Ardeola_in_Sultanpur_National_park.jpg"
   },
   "morni_hills": {
     "placeId": "morni_hills",
@@ -745,8 +906,14 @@
     "country": "India",
     "state": "Haryana",
     "description": "A hill retreat known for forested slopes, lakes and outdoor activities.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Morni_Hills_and_Tikkar_Taal%2C_Haryana%2C_India_-_1.jpeg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/1/1c/Morni_Hills_and_Tikkar_Taal%2C_Haryana%2C_India_-_1.jpeg",
+      "https://upload.wikimedia.org/wikipedia/commons/3/3b/Morni_Hills_and_Tikkar_Taal%2C_Haryana%2C_India_-_4.jpeg",
+      "https://upload.wikimedia.org/wikipedia/commons/7/7b/Morni_Hills_and_Tikkar_Taal%2C_Haryana%2C_India_-_8.jpeg",
+      "https://upload.wikimedia.org/wikipedia/commons/6/68/Morni_Hills_and_Tikkar_Taal%2C_Haryana%2C_India_-_9.jpeg",
+      "https://upload.wikimedia.org/wikipedia/commons/6/6f/Morni_hills_panchkula.jpg"
+    ],
     "location": {
       "latitude": 30.6844,
       "longitude": 77.0361
@@ -769,7 +936,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Morni_Hills_and_Tikkar_Taal%2C_Haryana%2C_India_-_1.jpeg"
   },
   "manali": {
     "placeId": "manali",
@@ -777,8 +945,14 @@
     "country": "India",
     "state": "Himachal Pradesh",
     "description": "A popular mountain destination known for valleys, rivers, adventure activities and snow landscapes.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/4/46/Museum_Of_Himachal_Culture_%26_Folk_Art%2C_Manali%2C_Kullu%2C_HP_India.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/4/46/Museum_Of_Himachal_Culture_%26_Folk_Art%2C_Manali%2C_Kullu%2C_HP_India.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/d/d0/Yaks_on_Manali%2C_Himachal_Pradesh.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/2/21/Grass_Deodar_Monsoon_Mist_Manali_Sep20_R16_04026.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/0/0a/Manali_5.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/f/f8/Manali_6.jpg"
+    ],
     "location": {
       "latitude": 32.2396,
       "longitude": 77.1887
@@ -802,7 +976,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/4/46/Museum_Of_Himachal_Culture_%26_Folk_Art%2C_Manali%2C_Kullu%2C_HP_India.jpg"
   },
   "shimla": {
     "placeId": "shimla",
@@ -810,8 +985,14 @@
     "country": "India",
     "state": "Himachal Pradesh",
     "description": "A historic hill station known for colonial architecture, viewpoints and mountain scenery.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/6/67/Entrance_gate_at_Potters_Hill_Eco_Tourism%2C_Shimla.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/6/67/Entrance_gate_at_Potters_Hill_Eco_Tourism%2C_Shimla.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/6/64/Gallery_interior_at_the_State_Museum_of_Himachal_Pradesh%2C_Shimla.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/7/7e/Himachal_Pradesh_Tourism_Development_Corporation_-_Marketing_Office_-_Scandal_Point_-_Shimla_2014-05-07_0938.JPG",
+      "https://upload.wikimedia.org/wikipedia/commons/2/2f/Shimla_during_Winter_Carnival%2C_2025.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/a/a5/The_Ridge%2C_Shimla_during_Winter_Carnival_2025.jpg"
+    ],
     "location": {
       "latitude": 31.1048,
       "longitude": 77.1734
@@ -835,7 +1016,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/6/67/Entrance_gate_at_Potters_Hill_Eco_Tourism%2C_Shimla.jpg"
   },
   "dharamshala": {
     "placeId": "dharamshala",
@@ -843,8 +1025,14 @@
     "country": "India",
     "state": "Himachal Pradesh",
     "description": "A Himalayan destination known for monasteries, mountain views and trekking around McLeod Ganj.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Nature_Beauty_in_Himachal_Pradesh%2C_India.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/8/8e/Nature_Beauty_in_Himachal_Pradesh%2C_India.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/7/78/Bhagsu_nag_temple.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/d/db/Daramsalla_mountain_shelter_in_Tibet.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/a/a6/Dharamshala_03_%28Cropped%29.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/7/7b/Dharamshala_Vipassana_meditatsooni_keskuse_sissep%C3%A4%C3%A4s.jpg"
+    ],
     "location": {
       "latitude": 32.219,
       "longitude": 76.3234
@@ -867,7 +1055,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Nature_Beauty_in_Himachal_Pradesh%2C_India.jpg"
   },
   "deoghar": {
     "placeId": "deoghar",
@@ -875,8 +1064,14 @@
     "country": "India",
     "state": "Jharkhand",
     "description": "A major pilgrimage destination known for the Baidyanath Temple and surrounding religious sites.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Historic_heritage_sites_of_Jharkhand_with_GPS_coordinates.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/6/6b/Historic_heritage_sites_of_Jharkhand_with_GPS_coordinates.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/4/40/Deoghar-2a.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/1/11/Deoghar-3.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/4/46/Deoghar_District_Court_campus_in_Deoghar_02.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/3/3b/Deoghar_District_Court_campus_in_Deoghar_12.jpg"
+    ],
     "location": {
       "latitude": 24.492,
       "longitude": 86.698
@@ -898,7 +1093,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Historic_heritage_sites_of_Jharkhand_with_GPS_coordinates.jpg"
   },
   "netarhat": {
     "placeId": "netarhat",
@@ -906,8 +1102,14 @@
     "country": "India",
     "state": "Jharkhand",
     "description": "A quiet hill retreat known for forests, viewpoints and scenic sunrise and sunset spots.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/0/00/Hill_station_of_jharkhand%2CNetarhat.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/0/00/Hill_station_of_jharkhand%2CNetarhat.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/a/a4/Netarhat%2C_Jharkhand.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/7/75/Prabhat_Niwas.JPG",
+      "https://upload.wikimedia.org/wikipedia/commons/3/3c/Netarhat_Gate%2C_Latehar%2C_Jharkhand_Sample_2.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/4/41/Sunset_in_netarhatt%2C_jharkhand.jpg"
+    ],
     "location": {
       "latitude": 23.4745,
       "longitude": 84.2679
@@ -930,7 +1132,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/0/00/Hill_station_of_jharkhand%2CNetarhat.jpg"
   },
   "hundru_falls": {
     "placeId": "hundru_falls",
@@ -938,8 +1141,14 @@
     "country": "India",
     "state": "Jharkhand",
     "description": "A dramatic waterfall on the Subarnarekha River surrounded by rocky and forested scenery.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Jonha_falls%2C_Jharkhand.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/1/1c/Jonha_falls%2C_Jharkhand.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/9/91/Hundru_Falls%2C_Jharkhand%2C_India.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/a/ac/Hundru_Falls%2C_Jharkhand%2C_India_3.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/9/9f/Hundru_Falls%2C_Jharkhand%2C_India_5.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/b/b7/Hundru_Falls%2C_Jharkhand%2C_India_7.jpg"
+    ],
     "location": {
       "latitude": 23.4457,
       "longitude": 85.5913
@@ -962,7 +1171,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Jonha_falls%2C_Jharkhand.jpg"
   },
   "mysore": {
     "placeId": "mysore",
@@ -970,8 +1180,14 @@
     "country": "India",
     "state": "Karnataka",
     "description": "A heritage city famous for Mysore Palace, culture, cuisine and surrounding attractions.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Ashoka_Empire.png",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/c/c5/Ashoka_Empire.png",
+      "https://upload.wikimedia.org/wikipedia/commons/0/03/Ashoka_Maurya_Empire.png",
+      "https://upload.wikimedia.org/wikipedia/commons/6/66/Journal_of_the_Bombay_Natural_History_Society_%28IA_journalofbomba9111994bomb%29.pdf",
+      "https://upload.wikimedia.org/wikipedia/commons/1/10/Mysore_Amba_Vilas_palace.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/a/ac/Mysore_Tourism_Information_Center.JPG"
+    ],
     "location": {
       "latitude": 12.2958,
       "longitude": 76.6394
@@ -995,7 +1211,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Ashoka_Empire.png"
   },
   "coorg": {
     "placeId": "coorg",
@@ -1003,8 +1220,14 @@
     "country": "India",
     "state": "Karnataka",
     "description": "A lush hill region known for coffee plantations, forests, waterfalls and scenic viewpoints.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/9/93/Tourism_Information_Center_Coorg.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/9/93/Tourism_Information_Center_Coorg.jpg",
+      "https://picsum.photos/seed/coorg1/800/600",
+      "https://picsum.photos/seed/coorg2/800/600",
+      "https://picsum.photos/seed/coorg3/800/600",
+      "https://picsum.photos/seed/coorg4/800/600"
+    ],
     "location": {
       "latitude": 12.3375,
       "longitude": 75.8069
@@ -1028,7 +1251,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/9/93/Tourism_Information_Center_Coorg.jpg"
   },
   "hampi": {
     "placeId": "hampi",
@@ -1036,8 +1260,14 @@
     "country": "India",
     "state": "Karnataka",
     "description": "A celebrated heritage landscape filled with ancient temple ruins, monuments and boulder hills.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://picsum.photos/seed/hampi1/800/600",
+    "images": [
+      "https://picsum.photos/seed/hampi1/800/600",
+      "https://picsum.photos/seed/hampi2/800/600",
+      "https://picsum.photos/seed/hampi3/800/600",
+      "https://picsum.photos/seed/hampi4/800/600",
+      "https://picsum.photos/seed/hampi5/800/600"
+    ],
     "location": {
       "latitude": 15.335,
       "longitude": 76.46
@@ -1061,7 +1291,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://picsum.photos/seed/hampi1/800/600"
   },
   "munnar": {
     "placeId": "munnar",
@@ -1069,8 +1300,14 @@
     "country": "India",
     "state": "Kerala",
     "description": "A famous hill destination known for tea plantations, misty mountains and nature trails.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Munnar_-_Flickr_-_%28_pranav_%29.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/e/e1/Munnar_-_Flickr_-_%28_pranav_%29.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/d/dd/Munnar_Scenery.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/a/ad/Munnar_hillstation_kerala.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/6/63/Nitin_Gadkari_delivering_the_inaugural_address_at_the_foundation_stone_laying_ceremony_of_Rehabilitation_and_Upgradation_of_NH_85_from_Bodhimettu_to_Munnar_to_two_lane_with_paved_shoulders%2C_at_Munnar%2C_Kerala.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/5/5d/Nitin_Gadkari_unveiling_the_plaque_to_lay_the_foundation_stone_of_Rehabilitation_and_Upgradation_of_NH_85_from_Bodhimettu_to_Munnar_to_two_lane_with_paved_shoulders%2C_at_Munnar%2C_Kerala.jpg"
+    ],
     "location": {
       "latitude": 10.0889,
       "longitude": 77.0595
@@ -1094,7 +1331,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Munnar_-_Flickr_-_%28_pranav_%29.jpg"
   },
   "alleppey": {
     "placeId": "alleppey",
@@ -1102,8 +1340,14 @@
     "country": "India",
     "state": "Kerala",
     "description": "A backwater destination known for houseboats, canals, lagoons and peaceful village landscapes.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/e/e9/A_boat_on_Alleppey_Kerala_India.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/e/e9/A_boat_on_Alleppey_Kerala_India.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/e/ec/Alleppey_tourism_01.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/c/c1/Arrival_at_Rest_Stop_Bird_in_Alleppey_Kerala_India.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/8/84/Kerala-alleppey.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/1/17/KeralaHouseBoat.JPG"
+    ],
     "location": {
       "latitude": 9.4981,
       "longitude": 76.3388
@@ -1126,7 +1370,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/e/e9/A_boat_on_Alleppey_Kerala_India.jpg"
   },
   "wayanad": {
     "placeId": "wayanad",
@@ -1134,8 +1379,14 @@
     "country": "India",
     "state": "Kerala",
     "description": "A green highland region known for forests, wildlife, waterfalls and trekking routes.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/e/ed/En_Ooru_Tribal_Heritage_Village%2C_Wayanad_-_vinnila2k24_%281%29.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/e/ed/En_Ooru_Tribal_Heritage_Village%2C_Wayanad_-_vinnila2k24_%281%29.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/1/1e/En_Ooru_Tribal_Heritage_Village%2C_Wayanad_-_vinnila2k24_%2817%29.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/2/25/Karapuzha_Tourism_Project.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/5/57/Karapuzha_Tourism_Project_Entrance.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/b/be/Muneeswaran_Kunnu_Hill_Top_-_Photographed_by_Harikrishna_J.jpg"
+    ],
     "location": {
       "latitude": 11.6854,
       "longitude": 76.132
@@ -1159,7 +1410,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/e/ed/En_Ooru_Tribal_Heritage_Village%2C_Wayanad_-_vinnila2k24_%281%29.jpg"
   },
   "khajuraho": {
     "placeId": "khajuraho",
@@ -1167,8 +1419,14 @@
     "country": "India",
     "state": "Madhya Pradesh",
     "description": "A major heritage destination known for intricately carved temple complexes.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Historic_heritage_sites_of_Madhya_Pradesh_with_GPS_coordinates.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/d/d0/Historic_heritage_sites_of_Madhya_Pradesh_with_GPS_coordinates.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/4/4e/Surendra_Patwa.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/1/17/The_Minister_of_Tourism%2C_Madhya_Pradesh%2C_Shri_Surendra_Patwa%2C_the_Secretary%2C_Ministry_of_Tourism%2C_Shri_Vinod_Zutshi_and_other_dignitaries_at_the_inauguration_of_the_BRICS_Convention_on_Tourism%2C_in_Khajuraho%2C_Madhya_Pradesh.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/9/90/The_Secretary%2C_Ministry_of_Tourism%2C_Shri_Vinod_Zutshi_addressing_at_the_inauguration_of_the_BRICS_Convention_on_Tourism%2C_in_Khajuraho%2C_Madhya_Pradesh.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/8/81/The_Secretary%2C_Ministry_of_Tourism%2C_Shri_Vinod_Zutshi_lighting_the_lamp_at_the_inauguration_of_the_BRICS_Convention_on_Tourism%2C_in_Khajuraho%2C_Madhya_Pradesh.jpg"
+    ],
     "location": {
       "latitude": 24.8318,
       "longitude": 79.9199
@@ -1191,7 +1449,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Historic_heritage_sites_of_Madhya_Pradesh_with_GPS_coordinates.jpg"
   },
   "ujjain": {
     "placeId": "ujjain",
@@ -1199,8 +1458,14 @@
     "country": "India",
     "state": "Madhya Pradesh",
     "description": "An ancient city and pilgrimage centre on the Shipra River known for Mahakaleshwar Temple.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/8/80/Behar_Herald_30-11-2019.pdf",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/8/80/Behar_Herald_30-11-2019.pdf",
+      "https://upload.wikimedia.org/wikipedia/commons/d/d0/Historic_heritage_sites_of_Madhya_Pradesh_with_GPS_coordinates.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/1/1b/Road_sign_in_Madhya_Pradesh.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/4/4c/Mazar_e_Najmi_Ujjain.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/b/bf/Sculpture_of_Sheshayi_Vishnu%2C_circa_10th_century_CE%2C_Ujjain%2C_Triveni_Museum%2C_Ujjain%2C_Madhya_Pradesh.jpg"
+    ],
     "location": {
       "latitude": 23.1765,
       "longitude": 75.7885
@@ -1222,7 +1487,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/8/80/Behar_Herald_30-11-2019.pdf"
   },
   "pachmarhi": {
     "placeId": "pachmarhi",
@@ -1230,8 +1496,14 @@
     "country": "India",
     "state": "Madhya Pradesh",
     "description": "A forested hill station known for waterfalls, caves, viewpoints and outdoor activities.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Satpura_Retreat_%28MP_tourism%29_Hotel.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/7/7e/Satpura_Retreat_%28MP_tourism%29_Hotel.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/7/7a/..._at_Jatashankar%2C_Pachmarhi_%289932086844%29.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/5/54/Pachmarhi_Cave_Paintings_-_1.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/a/ac/Pachmarhi_bee_fall.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/6/62/Pachmarhi_rock_layers.jpg"
+    ],
     "location": {
       "latitude": 22.4675,
       "longitude": 78.4331
@@ -1254,7 +1526,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Satpura_Retreat_%28MP_tourism%29_Hotel.jpg"
   },
   "mumbai": {
     "placeId": "mumbai",
@@ -1262,8 +1535,14 @@
     "country": "India",
     "state": "Maharashtra",
     "description": "A major coastal city known for landmarks, food, beaches, arts and entertainment.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Ajit_Singh_addressing_at_the_28th_Annual_Convention_of_Indian_Association_of_Tour_Operators%2C_in_Mumbai._The_Governor_of_Maharashtra%2C_Shri_K._Sankaranarayanan_and_the_Union_Tourism_Minister.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/9/9c/Ajit_Singh_addressing_at_the_28th_Annual_Convention_of_Indian_Association_of_Tour_Operators%2C_in_Mumbai._The_Governor_of_Maharashtra%2C_Shri_K._Sankaranarayanan_and_the_Union_Tourism_Minister.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/5/53/Historic_heritage_sites_of_Maharashtra_with_GPS_coordinates.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/9/99/Shaare_Rason_Synagogue%2C_Mumbai%2C_Notice_2.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/b/be/Shri_Gopal_Shetty%2C_MP%2C_Mumbai_North%2C_Maharashtra_along_with_a_delegation_meeting_the_Minister_of_State_for_Culture_%28Independent_Charge%29%2C_Tourism_%28Independent_Charge%29_and_Civil_Aviation%2C_Dr._Mahesh_Sharma%2C_in_New_Delhi.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/8/87/The_Minister_of_State_for_Culture_%28Independent_Charge%29%2C_Tourism_%28Independent_Charge%29_and_Civil_Aviation%2C_Dr._Mahesh_Sharma_attending_the_Maharashtra_International_Tourism_Mart%2C_in_Mumbai._The_Chief_Minister_of_Maharashtra.jpg"
+    ],
     "location": {
       "latitude": 19.076,
       "longitude": 72.8777
@@ -1287,7 +1566,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Ajit_Singh_addressing_at_the_28th_Annual_Convention_of_Indian_Association_of_Tour_Operators%2C_in_Mumbai._The_Governor_of_Maharashtra%2C_Shri_K._Sankaranarayanan_and_the_Union_Tourism_Minister.jpg"
   },
   "mahabaleshwar": {
     "placeId": "mahabaleshwar",
@@ -1295,8 +1575,14 @@
     "country": "India",
     "state": "Maharashtra",
     "description": "A popular hill station known for viewpoints, forests, valleys and strawberry farms.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/6/66/Journal_of_the_Bombay_Natural_History_Society_%28IA_journalofbomba9111994bomb%29.pdf",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/6/66/Journal_of_the_Bombay_Natural_History_Society_%28IA_journalofbomba9111994bomb%29.pdf",
+      "https://upload.wikimedia.org/wikipedia/commons/5/5f/New_Mahabaleshwar.JPG",
+      "https://picsum.photos/seed/mahabaleshwar2/800/600",
+      "https://picsum.photos/seed/mahabaleshwar3/800/600",
+      "https://picsum.photos/seed/mahabaleshwar4/800/600"
+    ],
     "location": {
       "latitude": 17.9307,
       "longitude": 73.6477
@@ -1319,7 +1605,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/6/66/Journal_of_the_Bombay_Natural_History_Society_%28IA_journalofbomba9111994bomb%29.pdf"
   },
   "ajanta_ellora": {
     "placeId": "ajanta_ellora",
@@ -1327,8 +1614,14 @@
     "country": "India",
     "state": "Maharashtra",
     "description": "Ancient rock-cut cave complexes renowned for Buddhist, Hindu and Jain art and architecture.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Aurangabad%2C_ladies_carrying_lights_for_a_wedding_%289841465464%29.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/e/e6/Aurangabad%2C_ladies_carrying_lights_for_a_wedding_%289841465464%29.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/5/53/Historic_heritage_sites_of_Maharashtra_with_GPS_coordinates.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/6/66/Journal_of_the_Bombay_Natural_History_Society_%28IA_journalofbomba9111994bomb%29.pdf",
+      "https://upload.wikimedia.org/wikipedia/commons/5/5c/AJANTA_ELLORA_CAVES-Dr._Murali_Mohan_Gurram_%2837%29.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/f/f3/Ajanta_Ellora_caves-_Maharashtra%2CIndia.jpg"
+    ],
     "location": {
       "latitude": 20.5519,
       "longitude": 75.7033
@@ -1351,7 +1644,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Aurangabad%2C_ladies_carrying_lights_for_a_wedding_%289841465464%29.jpg"
   },
   "imphal": {
     "placeId": "imphal",
@@ -1359,8 +1653,14 @@
     "country": "India",
     "state": "Manipur",
     "description": "The state capital known for markets, museums, historical sites and surrounding green hills.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/b/b7/The_Governor_of_Manipur%2C_Dr._Najma_Heptulla_inaugurating_the_%E2%80%98Development_of_North_East_Circuit_Imphal_%26_Khongjom_projects%E2%80%99_under_Swadesh_Darshan_Scheme%2C_in_Imphal%2C_Manipur.JPG",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/b/b7/The_Governor_of_Manipur%2C_Dr._Najma_Heptulla_inaugurating_the_%E2%80%98Development_of_North_East_Circuit_Imphal_%26_Khongjom_projects%E2%80%99_under_Swadesh_Darshan_Scheme%2C_in_Imphal%2C_Manipur.JPG",
+      "https://upload.wikimedia.org/wikipedia/commons/7/76/The_Governor_of_Manipur%2C_Dr._Najma_Heptulla_lighting_the_lamp_at_the_inauguration_of_the_%E2%80%98Development_of_North_East_Circuit_Imphal_%26_Khongjom_projects%E2%80%99_under_Swadesh_Darshan_Scheme%2C_in_Imphal%2C_Manipur.JPG",
+      "https://upload.wikimedia.org/wikipedia/commons/1/1b/The_Minister_of_State_for_Tourism_%28IC%29%2C_Shri_Alphons_Kannanthanam_addressing_at_the_inauguration_of_the_%E2%80%98Development_of_North_East_Circuit_Imphal_%26_Khongjom_projects%E2%80%99_under_Swadesh_Darshan_Scheme%2C_in_Imphal%2C_Manipur.JPG",
+      "https://upload.wikimedia.org/wikipedia/commons/d/db/The_President%2C_Shri_Ram_Nath_Kovind_at_the_inaugural_event_of_%E2%80%98Manipur_Sangai_Festival_2017%E2%80%99_at_Hapta_Kangjeibung%2C_at_Imphal%2C_in_Manipur.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/c/c2/The_President%2C_Shri_Ram_Nath_Kovind_inaugurating_the_%E2%80%98Manipur_Sangai_Festival_2017%E2%80%99_at_Hapta_Kangjeibung%2C_at_Imphal%2C_in_Manipur.jpg"
+    ],
     "location": {
       "latitude": 24.817,
       "longitude": 93.9368
@@ -1382,7 +1682,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/b/b7/The_Governor_of_Manipur%2C_Dr._Najma_Heptulla_inaugurating_the_%E2%80%98Development_of_North_East_Circuit_Imphal_%26_Khongjom_projects%E2%80%99_under_Swadesh_Darshan_Scheme%2C_in_Imphal%2C_Manipur.JPG"
   },
   "loktak_lake": {
     "placeId": "loktak_lake",
@@ -1390,8 +1691,14 @@
     "country": "India",
     "state": "Manipur",
     "description": "A large freshwater lake famous for floating phumdis and scenic island landscapes.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/7/70/Loktak_Lake_View.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/7/70/Loktak_Lake_View.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/a/ad/Loktak_Lake.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/2/29/Loktak_Lake_Manipur_01.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/0/09/Office_building_of_Loktak_Inland_Water_Transport_Complex_Karang_-_in_the_Karang_Island%2C_in_the_middle_of_the_Loktak_Lake_%28alias_%22Meitei_Sea%22%29_in_Kangleipak_%28Manipur%29_01.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/2/25/Office_building_of_Loktak_Inland_Water_Transport_Complex_Karang_-_in_the_Karang_Island%2C_in_the_middle_of_the_Loktak_Lake_%28alias_%22Meitei_Sea%22%29_in_Kangleipak_%28Manipur%29_02.jpg"
+    ],
     "location": {
       "latitude": 24.5417,
       "longitude": 93.8257
@@ -1414,7 +1721,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/7/70/Loktak_Lake_View.jpg"
   },
   "keibul_lamjao": {
     "placeId": "keibul_lamjao",
@@ -1422,8 +1730,14 @@
     "country": "India",
     "state": "Manipur",
     "description": "A unique floating national park known as the habitat of the Sangai deer.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Calotes_mystaceus_manipur.JPG",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/f/fd/Calotes_mystaceus_manipur.JPG",
+      "https://upload.wikimedia.org/wikipedia/commons/8/88/Etymology_of_a_Classical_Meitei_language_term_for_%E2%80%9CKeibul_Lamjao%E2%80%9D%2C_the_world%27s_only_floating_national_park.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/a/ac/Etymology_of_%E2%80%9CSangai%E2%80%9D%2C_a_Classical_Meitei_language_term_for_the_brow_antlered_deer_of_Keibul_Lamjao_National_Park.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/1/1c/Keibul_lamjao_national_park.jpeg",
+      "https://upload.wikimedia.org/wikipedia/commons/3/3c/THE_FLOATING_NATIONAL_PARK-_The_Keibul_Lamjao_National_Park%2C_Manipur.jpg"
+    ],
     "location": {
       "latitude": 24.473,
       "longitude": 93.7937
@@ -1445,7 +1759,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Calotes_mystaceus_manipur.JPG"
   },
   "shillong": {
     "placeId": "shillong",
@@ -1453,8 +1768,14 @@
     "country": "India",
     "state": "Meghalaya",
     "description": "A scenic hill city known for waterfalls, viewpoints, music and surrounding mountain landscapes.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Jitendra_Singh_holding_a_discussion_on_tourism_promotion_plans_for_Shillong_and_other_surrounding_areas_of_Northeast_with_a_group_of_professionals_led_by_the_Member_of_Parliament_from_Meghalaya%2C_Shri_Conrad_K._Sangma.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/a/a0/Jitendra_Singh_holding_a_discussion_on_tourism_promotion_plans_for_Shillong_and_other_surrounding_areas_of_Northeast_with_a_group_of_professionals_led_by_the_Member_of_Parliament_from_Meghalaya%2C_Shri_Conrad_K._Sangma.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/b/b7/Mawkdok_Dympep_Valley_%2CShillong-Cherrapunjee_Highway%2C_Cherrapunjee%2C_India.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/8/8d/Mukul_Sangma_lighting_the_lamp_to_inaugurate_the_3rd_International_Tourism_Mart%2C_in_the_presence_of_the_Minister_of_State_%28Independent_Charge%29_for_Culture_and_Tourism%2C_Shri_Shripad_Yesso_Naik%2C_in_Shillong%2C_Meghalaya.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/f/f5/Shilong_view_point.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/e/ec/Shilong_view_point_panorma.jpg"
+    ],
     "location": {
       "latitude": 25.5788,
       "longitude": 91.8933
@@ -1478,7 +1799,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Jitendra_Singh_holding_a_discussion_on_tourism_promotion_plans_for_Shillong_and_other_surrounding_areas_of_Northeast_with_a_group_of_professionals_led_by_the_Member_of_Parliament_from_Meghalaya%2C_Shri_Conrad_K._Sangma.jpg"
   },
   "cherrapunji": {
     "placeId": "cherrapunji",
@@ -1486,8 +1808,14 @@
     "country": "India",
     "state": "Meghalaya",
     "description": "A renowned rain-soaked region known for waterfalls, caves, cliffs and living root bridges.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Cherrapunji.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/f/ff/Cherrapunji.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/d/db/Devil_basket_or_Motrop%2C_Cherrapunji%2C_Meghalaya.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/d/d8/Lyngksiar%2C_Sohra%2C_India.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/6/69/Prut_falls%2C_Cherrapunji_Meghalaya%2C_India.webm",
+      "https://upload.wikimedia.org/wikipedia/commons/7/74/Roadside_view_of_Cherrapunji_%282%29.jpg"
+    ],
     "location": {
       "latitude": 25.2702,
       "longitude": 91.7323
@@ -1510,7 +1838,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Cherrapunji.jpg"
   },
   "dawki": {
     "placeId": "dawki",
@@ -1518,8 +1847,14 @@
     "country": "India",
     "state": "Meghalaya",
     "description": "A border town famous for the clear waters of the Umngot River and surrounding hills.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Dawki%2C_Meghalaya_from_Bangladesh.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/9/9c/Dawki%2C_Meghalaya_from_Bangladesh.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/1/14/Dawki_Bridge_and_Umngot_River.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/0/0e/Dawki_River_Boating.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/6/6f/Dawki_bridge.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/9/95/Streets_of_Dawki%2C_Meghalaya.jpg"
+    ],
     "location": {
       "latitude": 25.1856,
       "longitude": 92.0246
@@ -1542,7 +1877,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Dawki%2C_Meghalaya_from_Bangladesh.jpg"
   },
   "aizawl": {
     "placeId": "aizawl",
@@ -1550,8 +1886,14 @@
     "country": "India",
     "state": "Mizoram",
     "description": "A hill capital known for panoramic views, markets, churches and local culture.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/9/99/Aizawl_City_in_2023.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/9/99/Aizawl_City_in_2023.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/6/68/Aizawl_Montage.png",
+      "https://upload.wikimedia.org/wikipedia/commons/0/07/Aizawl_View_Point%2C_Mizoram.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/0/00/Aizawl_at_night.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/6/62/View_of_the_ridgetop_city_of_Aizawl%2C_state_capital_of_Mizoram.jpg"
+    ],
     "location": {
       "latitude": 23.7271,
       "longitude": 92.7176
@@ -1573,7 +1915,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/9/99/Aizawl_City_in_2023.jpg"
   },
   "reiek": {
     "placeId": "reiek",
@@ -1581,8 +1924,14 @@
     "country": "India",
     "state": "Mizoram",
     "description": "A mountain and viewpoint destination offering panoramic views over the surrounding countryside.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Mizo_village_in_Reiek.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/8/8a/Mizo_village_in_Reiek.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/b/ba/A_cave_on_the_way_to_Reiek_top.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/b/bd/Reiek.JPG",
+      "https://upload.wikimedia.org/wikipedia/commons/3/3b/Reiek_Heritage_Village.JPG",
+      "https://upload.wikimedia.org/wikipedia/commons/f/f0/Reiek_Tlang_Mamit_Mizoram.jpg"
+    ],
     "location": {
       "latitude": 23.6833,
       "longitude": 92.5833
@@ -1605,7 +1954,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Mizo_village_in_Reiek.jpg"
   },
   "champhai": {
     "placeId": "champhai",
@@ -1613,8 +1963,14 @@
     "country": "India",
     "state": "Mizoram",
     "description": "A scenic eastern town known for valleys, vineyards, hills and views toward Myanmar.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Champhai%2C_Aizawl.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/d/d5/Champhai%2C_Aizawl.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/e/e9/Champhai%2C_Mizoram%2C_from_south%2C_with_Zotlang_in_the_foreground.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/0/00/Champhai_Hills-_Lushai_Chysalis.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/8/8b/Mizoram_Champhai_District.svg",
+      "https://upload.wikimedia.org/wikipedia/commons/a/ae/Vehicle_of_Champhai_DC_%28SUV%29.jpg"
+    ],
     "location": {
       "latitude": 23.4658,
       "longitude": 93.3289
@@ -1637,7 +1993,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Champhai%2C_Aizawl.jpg"
   },
   "kohima": {
     "placeId": "kohima",
@@ -1645,8 +2002,14 @@
     "country": "India",
     "state": "Nagaland",
     "description": "A hill city known for Naga culture, war history, markets and surrounding landscapes.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/7/70/Acts_of_the_Parliament_of_India_1972.pdf",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/7/70/Acts_of_the_Parliament_of_India_1972.pdf",
+      "https://upload.wikimedia.org/wikipedia/commons/b/b2/Kohima_24_July_2021.jpeg",
+      "https://upload.wikimedia.org/wikipedia/commons/0/01/Kohima_City.jpeg",
+      "https://upload.wikimedia.org/wikipedia/commons/0/04/Kohima_Jain_Temple_%282024%29.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/0/01/Kohima_skyline_from_Bara_Basti_%282024%29.jpg"
+    ],
     "location": {
       "latitude": 25.6751,
       "longitude": 94.1086
@@ -1668,7 +2031,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/7/70/Acts_of_the_Parliament_of_India_1972.pdf"
   },
   "dzukou_valley": {
     "placeId": "dzukou_valley",
@@ -1676,8 +2040,14 @@
     "country": "India",
     "state": "Nagaland",
     "description": "A famous highland valley known for rolling green landscapes and trekking trails.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/4/44/Breathtaking_beauty_of_Dzukou_Valley_in_Manipur-Nagaland_border_%28edit%29.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/4/44/Breathtaking_beauty_of_Dzukou_Valley_in_Manipur-Nagaland_border_%28edit%29.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/8/89/Dzukou_Lily_01.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/1/1d/Dz%C3%BCkou_Valley%2C_Viswema%2C_Nagaland.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/8/83/Dz%C3%BCkou_Valley%2C_Viswema%2C_Nagaland_12.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/3/38/Dz%C3%BCkou_Valley%2C_Viswema%2C_Nagaland_48.jpg"
+    ],
     "location": {
       "latitude": 25.536,
       "longitude": 94.02
@@ -1700,7 +2070,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/4/44/Breathtaking_beauty_of_Dzukou_Valley_in_Manipur-Nagaland_border_%28edit%29.jpg"
   },
   "mokokchung": {
     "placeId": "mokokchung",
@@ -1708,8 +2079,14 @@
     "country": "India",
     "state": "Nagaland",
     "description": "A cultural hill destination known for Ao Naga traditions, villages and scenic viewpoints.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/7/70/Acts_of_the_Parliament_of_India_1972.pdf",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/7/70/Acts_of_the_Parliament_of_India_1972.pdf",
+      "https://upload.wikimedia.org/wikipedia/commons/f/fc/Mokokchung%2C_Nagaland%2C_India_%28photo_by_Jim_Ankan_Deka%29.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/2/2d/Mokokchung.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/d/d1/MokokchungVillageSkyline.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/7/7a/Mokokchung_town.jpg"
+    ],
     "location": {
       "latitude": 26.3229,
       "longitude": 94.5181
@@ -1732,7 +2109,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/7/70/Acts_of_the_Parliament_of_India_1972.pdf"
   },
   "puri": {
     "placeId": "puri",
@@ -1740,8 +2118,14 @@
     "country": "India",
     "state": "Odisha",
     "description": "A famous coastal pilgrimage city known for Jagannath Temple, beaches and local cuisine.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/4/41/13th_Century_sculptures_at_Konark_Sun_Temple_Puri_district%2C_Odisha%2C_India.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/4/41/13th_Century_sculptures_at_Konark_Sun_Temple_Puri_district%2C_Odisha%2C_India.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/f/f2/13th_Century_stone_curvings_at_Konark_Sun_Temple_Puri_district%2C_Odisha%2C_India.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/0/0f/13th_Century_stone_curvings_at_Konark_Sun_Temple_Puri_district%2C_Odisha%2C_India_5.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/6/66/Marine_Drive%2C_Puri%2C_Odisha%2C_India.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/c/cb/Toys_in_a_store%2C_Puri%2C_Odisha%2C_India.jpg"
+    ],
     "location": {
       "latitude": 19.8135,
       "longitude": 85.8312
@@ -1765,7 +2149,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/4/41/13th_Century_sculptures_at_Konark_Sun_Temple_Puri_district%2C_Odisha%2C_India.jpg"
   },
   "konark": {
     "placeId": "konark",
@@ -1773,8 +2158,14 @@
     "country": "India",
     "state": "Odisha",
     "description": "A heritage destination centered on the Sun Temple and its remarkable stone architecture.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/4/41/13th_Century_sculptures_at_Konark_Sun_Temple_Puri_district%2C_Odisha%2C_India.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/4/41/13th_Century_sculptures_at_Konark_Sun_Temple_Puri_district%2C_Odisha%2C_India.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/f/f2/13th_Century_stone_curvings_at_Konark_Sun_Temple_Puri_district%2C_Odisha%2C_India.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/0/0f/13th_Century_stone_curvings_at_Konark_Sun_Temple_Puri_district%2C_Odisha%2C_India_5.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/8/84/Konark_Sun_Temple_Puri_district%2C_Odisha%2C_India_2.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/1/16/Wheel_engraved_in_the_13th_century_built_Konark_Sun_Temple_in_Orissa%2C_India.jpg"
+    ],
     "location": {
       "latitude": 19.8876,
       "longitude": 86.0945
@@ -1797,7 +2188,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/4/41/13th_Century_sculptures_at_Konark_Sun_Temple_Puri_district%2C_Odisha%2C_India.jpg"
   },
   "bhubaneswar": {
     "placeId": "bhubaneswar",
@@ -1805,8 +2197,14 @@
     "country": "India",
     "state": "Odisha",
     "description": "A historic city known for ancient temples, museums and regional food culture.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/e/e6/K._Chiranjeevi_at_the_inauguration_of_the_new_campus_of_Indian_Institute_of_Tourism_%26_Travel_Management%2C_at_Bhubaneswar_on_April_18%2C_2013._The_Chief_Minister_of_Odisha%2C_Shri_Naveen_Patnaik_is_also_seen.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/e/e6/K._Chiranjeevi_at_the_inauguration_of_the_new_campus_of_Indian_Institute_of_Tourism_%26_Travel_Management%2C_at_Bhubaneswar_on_April_18%2C_2013._The_Chief_Minister_of_Odisha%2C_Shri_Naveen_Patnaik_is_also_seen.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/e/ec/National_handloom_expo_Bhubaneswar_Odisha.JPG",
+      "https://upload.wikimedia.org/wikipedia/commons/a/a5/Sleeping_Buddha_at_the_Dhauli_Giri_Shanti_Stupa_%28Peace_Pagoda%29_near_Bhubaneswar%2C_Odisha%2C_India..jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/e/ec/The_Minister_of_State_for_Culture_%28Independent_Charge%29%2C_Tourism_%28Independent_Charge%29_and_Civil_Aviation%2C_Dr._Mahesh_Sharma_on_an_inspection_round_of_the_Hotel_Kalinga_Ashok_of_ITDC_%28MOT%29%2C_in_Bhubaneswar%2C_Odisha_%281%29.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/2/28/Udaygiri_Bhubaneswar_Odisha_Tourism.jpg"
+    ],
     "location": {
       "latitude": 20.2961,
       "longitude": 85.8245
@@ -1830,7 +2228,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/e/e6/K._Chiranjeevi_at_the_inauguration_of_the_new_campus_of_Indian_Institute_of_Tourism_%26_Travel_Management%2C_at_Bhubaneswar_on_April_18%2C_2013._The_Chief_Minister_of_Odisha%2C_Shri_Naveen_Patnaik_is_also_seen.jpg"
   },
   "amritsar": {
     "placeId": "amritsar",
@@ -1838,8 +2237,14 @@
     "country": "India",
     "state": "Punjab",
     "description": "A major cultural and pilgrimage city known for the Golden Temple, food and heritage sites.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/4/41/Amritsar_Overhead_Panorama_View_Artwork_circa_1860%27s.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/4/41/Amritsar_Overhead_Panorama_View_Artwork_circa_1860%27s.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/e/ee/Bagwan_Valmiki_Tirath%2C_Amritsar%2C_Punjab.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/b/b1/Behar_Herald_30-09-2016.pdf",
+      "https://upload.wikimedia.org/wikipedia/commons/b/b9/EcoSikh_30JuneBackdrop%28framed%29_%287513578504%29.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/9/9a/Sadda_Pind_-_Best_Tourist_Destination_in_Amritsar.jpg"
+    ],
     "location": {
       "latitude": 31.634,
       "longitude": 74.8723
@@ -1863,7 +2268,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/4/41/Amritsar_Overhead_Panorama_View_Artwork_circa_1860%27s.jpg"
   },
   "anandpur_sahib": {
     "placeId": "anandpur_sahib",
@@ -1871,8 +2277,14 @@
     "country": "India",
     "state": "Punjab",
     "description": "A historic Sikh pilgrimage town surrounded by the Shivalik hills and heritage sites.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Political_economy_of_drugs_and_insurgency-_the_case_of_Punjab_%28IA_politicaleconomy1094553029%29.pdf",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/6/6e/Political_economy_of_drugs_and_insurgency-_the_case_of_Punjab_%28IA_politicaleconomy1094553029%29.pdf",
+      "https://upload.wikimedia.org/wikipedia/commons/d/d0/Khalsa_Heritage_Memorial_176_Edit.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/e/e3/Photograph_of_Takht_Kesgarh_Sahib%2C_Anandpur_Sahib%2C_Punjab%2C_India%2C_ca.1952_01.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/3/3b/Photograph_of_Takht_Kesgarh_Sahib%2C_Anandpur_Sahib%2C_Punjab%2C_India%2C_ca.1952_02.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/6/64/Photograph_of_Takht_Kesgarh_Sahib%2C_Anandpur_Sahib%2C_Punjab%2C_India%2C_ca.1952_03.jpg"
+    ],
     "location": {
       "latitude": 31.2381,
       "longitude": 76.501
@@ -1894,7 +2306,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Political_economy_of_drugs_and_insurgency-_the_case_of_Punjab_%28IA_politicaleconomy1094553029%29.pdf"
   },
   "patiala": {
     "placeId": "patiala",
@@ -1902,8 +2315,14 @@
     "country": "India",
     "state": "Punjab",
     "description": "A heritage city known for palaces, forts, gardens, traditional culture and food.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Behar_Herald_30-09-2016.pdf",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/b/b1/Behar_Herald_30-09-2016.pdf",
+      "https://upload.wikimedia.org/wikipedia/commons/1/19/CRM-M-49763_of_2022.pdf",
+      "https://upload.wikimedia.org/wikipedia/commons/b/bb/Challenges_and_opportunities_associated_with_waste_management_in_India.pdf",
+      "https://upload.wikimedia.org/wikipedia/commons/9/9d/Maneka_Sanjay_Gandhi_and_the_Minister_of_State_for_Culture_%28Independent_Charge%29%2C_Tourism_%28Independent_Charge%29_and_Civil_Aviation%2C_Dr._Mahesh_Sharma_highlighting_the_two-year_achievements_of_the_Union_Government_in_Punjab.jpg",
+      "https://picsum.photos/seed/patiala4/800/600"
+    ],
     "location": {
       "latitude": 30.3398,
       "longitude": 76.3869
@@ -1926,7 +2345,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Behar_Herald_30-09-2016.pdf"
   },
   "jaipur": {
     "placeId": "jaipur",
@@ -1934,8 +2354,14 @@
     "country": "India",
     "state": "Rajasthan",
     "description": "The Pink City is known for forts, palaces, bazaars and rich architectural heritage.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://picsum.photos/seed/jaipur1/800/600",
+    "images": [
+      "https://picsum.photos/seed/jaipur1/800/600",
+      "https://picsum.photos/seed/jaipur2/800/600",
+      "https://picsum.photos/seed/jaipur3/800/600",
+      "https://picsum.photos/seed/jaipur4/800/600",
+      "https://picsum.photos/seed/jaipur5/800/600"
+    ],
     "location": {
       "latitude": 26.9124,
       "longitude": 75.7873
@@ -1959,7 +2385,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://picsum.photos/seed/jaipur1/800/600"
   },
   "udaipur": {
     "placeId": "udaipur",
@@ -1967,8 +2394,14 @@
     "country": "India",
     "state": "Rajasthan",
     "description": "A romantic city known for lakes, palaces, gardens and historic old-city streets.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/7/74/20191207_Lake_Pichola%2C_City_Palace%2C_Udaipur%2C_1516_7254.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/7/74/20191207_Lake_Pichola%2C_City_Palace%2C_Udaipur%2C_1516_7254.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/f/fb/20191207_Lake_Pichola%2C_Udaipur%2C_1531_7276.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/e/e9/20191207_Lake_Pichola%2C_Udaipur%2C_1652_7315.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/1/1a/20191207_Street_musician_in_Udaipur_1511_7249_01.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/4/43/20191207_Street_musician_in_Udaipur_1511_7249_02.jpg"
+    ],
     "location": {
       "latitude": 24.5854,
       "longitude": 73.7125
@@ -1992,7 +2425,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/7/74/20191207_Lake_Pichola%2C_City_Palace%2C_Udaipur%2C_1516_7254.jpg"
   },
   "jaisalmer": {
     "placeId": "jaisalmer",
@@ -2000,8 +2434,14 @@
     "country": "India",
     "state": "Rajasthan",
     "description": "A desert city known for its golden fort, havelis and camel safaris.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Culture_of_Rajasthan.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/f/fc/Culture_of_Rajasthan.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/3/33/Historic_heritage_sites_of_Rajasthan_with_GPS_coordinates.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/4/47/Nathmal_Haweli_with_signature_seals_of_architects.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/b/b7/Nathmal_ji_haweli_-asymmetric_design_Jaisalmer_India.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/8/88/The_Journal_of_the_Bombay_Natural_History_Society_%28IA_journal10810920112012bomb%29.pdf"
+    ],
     "location": {
       "latitude": 26.9157,
       "longitude": 70.9083
@@ -2024,7 +2464,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Culture_of_Rajasthan.jpg"
   },
   "gangtok": {
     "placeId": "gangtok",
@@ -2032,8 +2473,14 @@
     "country": "India",
     "state": "Sikkim",
     "description": "A mountain capital known for monasteries, viewpoints, markets and Himalayan scenery.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/8/80/B20_meeting_under_India%E2%80%99s_G20_presidency_begins_in_Gangtok_today_01.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/8/80/B20_meeting_under_India%E2%80%99s_G20_presidency_begins_in_Gangtok_today_01.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/6/66/B20_meeting_under_India%E2%80%99s_G20_presidency_begins_in_Gangtok_today_03.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/0/0e/Locals_and_Tourists_in_front_of_the_Tourism_Department_office_at_M.G._Marg%2C_Gangtok_on_September_18%2C_2011_night_after_earthquake.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/4/4b/Locals_and_Tourists_in_front_of_the_Tourism_Department_office_at_M.G._Marg%2C_Gangtok_on_September_18%2C_2011_night_after_earthquake_%281%29.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/7/78/Sikkim_Tourism_Office_in_MG_Road%2C_Gangtok.jpg"
+    ],
     "location": {
       "latitude": 27.3389,
       "longitude": 88.6065
@@ -2057,7 +2504,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/8/80/B20_meeting_under_India%E2%80%99s_G20_presidency_begins_in_Gangtok_today_01.jpg"
   },
   "pelling": {
     "placeId": "pelling",
@@ -2065,8 +2513,14 @@
     "country": "India",
     "state": "Sikkim",
     "description": "A peaceful hill destination offering Himalayan views, monasteries and heritage attractions.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/0/02/Inexplicable_Pelling.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/0/02/Inexplicable_Pelling.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/a/a8/Kanchenjunga_from_Pelling.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/9/99/Lisa_Pelling_2021.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/6/68/Madeleine_pelling_2019_1.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/1/19/Pelling%2C_John_-_Unit-_30th_Infantry%2C_Company-_K_-_Enlistment_Rank-_Pvt%2C_Discharge_Rank-_Pvt_-_DPLA_-_6904adfccd7722c1cdc00e085c1ad29e.jpg"
+    ],
     "location": {
       "latitude": 27.2255,
       "longitude": 88.2089
@@ -2089,7 +2543,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/0/02/Inexplicable_Pelling.jpg"
   },
   "lachung": {
     "placeId": "lachung",
@@ -2097,8 +2552,14 @@
     "country": "India",
     "state": "Sikkim",
     "description": "A high mountain village serving as a base for scenic valleys, waterfalls and alpine landscapes.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/2/27/Lachung_River_North_Sikkim.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/2/27/Lachung_River_North_Sikkim.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/6/6b/Lachung_Sikkim.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/f/f4/Lachung_Town.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/8/83/Lachung_river%2C_lachung%2C_sikkim%2C_India.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/d/da/View_of_lachung_river_from_lachung.jpg"
+    ],
     "location": {
       "latitude": 27.6867,
       "longitude": 88.738
@@ -2121,7 +2582,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/2/27/Lachung_River_North_Sikkim.jpg"
   },
   "ooty": {
     "placeId": "ooty",
@@ -2129,8 +2591,14 @@
     "country": "India",
     "state": "Tamil Nadu",
     "description": "A classic hill station known for tea estates, gardens, lakes and cool mountain weather.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Ooty_Sensory.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/b/bc/Ooty_Sensory.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/e/e0/Scenaries_of_Ooty%2CTamil_Nadu%2CIndia._01.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/d/d2/Stay_at_Ooty.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/d/d8/Fields_Hazy_Mountains_Marlimund_Ooty_Nilgiris_Aug25_A7CR_07258.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/0/05/Gladiolus_dalenii_flower_Ooty_Jul25_A7CR_06187-224_zsp.jpg"
+    ],
     "location": {
       "latitude": 11.4064,
       "longitude": 76.6932
@@ -2154,7 +2622,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Ooty_Sensory.jpg"
   },
   "kodaikanal": {
     "placeId": "kodaikanal",
@@ -2162,8 +2631,14 @@
     "country": "India",
     "state": "Tamil Nadu",
     "description": "A scenic hill retreat known for lakes, forests, viewpoints and walking trails.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/1/18/Hill_View%2C_Kodaikanal%2C_Tamilnadu_india.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/1/18/Hill_View%2C_Kodaikanal%2C_Tamilnadu_india.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/c/ce/Indian_giant_squirrel%2C_Kodaikanal%2C_Tamil_Nadu%2C_India.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/7/75/The_beautiful_village_POOMBARAI_at_Kodaikanal%2C_Tamil_Nadu%2C_India.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/d/d9/Vattakanal_%28Kodaikanal%29_2025_-_Monsoon_Afternoon.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/d/d2/Vattakanal_%28Kodaikanal%29_2025_-_Monsoon_Evening.jpg"
+    ],
     "location": {
       "latitude": 10.2381,
       "longitude": 77.4892
@@ -2186,7 +2661,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/1/18/Hill_View%2C_Kodaikanal%2C_Tamilnadu_india.jpg"
   },
   "rameswaram": {
     "placeId": "rameswaram",
@@ -2194,8 +2670,14 @@
     "country": "India",
     "state": "Tamil Nadu",
     "description": "A coastal pilgrimage destination known for the Ramanathaswamy Temple and island landscapes.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/2/23/Lighthouse..._%40_Rameshwaram_%286357870013%29.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/2/23/Lighthouse..._%40_Rameshwaram_%286357870013%29.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/9/99/Rameswaram_Temple_3.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/0/06/A_truck_moving_across_the_historic_Pamban_Rail_Road_Bridge_connecting_Rameswaram_to_mainland_India..jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/e/ef/Both_old_Railway_Bridge_%26_National_Highway_%28NH_-_49%29%2C_Rameswaram%2C_Tamil_Nadu%2C_India.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/4/48/Rameswaram_coral_beach.jpg"
+    ],
     "location": {
       "latitude": 9.2876,
       "longitude": 79.3129
@@ -2218,7 +2700,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/2/23/Lighthouse..._%40_Rameshwaram_%286357870013%29.jpg"
   },
   "hyderabad": {
     "placeId": "hyderabad",
@@ -2226,8 +2709,14 @@
     "country": "India",
     "state": "Telangana",
     "description": "A historic city known for forts, palaces, markets, biryani and modern attractions.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/d/de/Telangana_State_Tourism_Corporation_Ltd_Hyderabad_%2824338%29.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/d/de/Telangana_State_Tourism_Corporation_Ltd_Hyderabad_%2824338%29.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/b/b5/Telangana_State_Tourism_Corporation_Ltd_Hyderabad_%2826058%29.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/d/d8/Telangana_State_Tourism_Corporation_Ltd_Hyderabad_%2858134%29.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/1/1d/Telangana_State_Tourism_Corporation_Ltd_Hyderabad_%2874008%29.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/b/ba/Telangana_State_Tourism_Corporation_Ltd_Hyderabad_%2897380%29.jpg"
+    ],
     "location": {
       "latitude": 17.385,
       "longitude": 78.4867
@@ -2251,7 +2740,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/d/de/Telangana_State_Tourism_Corporation_Ltd_Hyderabad_%2824338%29.jpg"
   },
   "warangal": {
     "placeId": "warangal",
@@ -2259,8 +2749,14 @@
     "country": "India",
     "state": "Telangana",
     "description": "A heritage destination known for forts, temples, lakes and Kakatiya architecture.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/b/be/Historic_heritage_sites_of_Telangana_with_GPS_coordinates.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/b/be/Historic_heritage_sites_of_Telangana_with_GPS_coordinates.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/4/47/Location_map_of_Historical_Temples_in_Warangal.png",
+      "https://upload.wikimedia.org/wikipedia/commons/d/d8/Palampet_village_and_nearby_farmlands%2C_Telangana_India_-_1.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/4/4b/Palampet_village_and_nearby_farmlands%2C_Telangana_India_-_2.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/3/38/Palampet_village_and_nearby_farmlands%2C_Telangana_India_-_3.jpg"
+    ],
     "location": {
       "latitude": 17.9689,
       "longitude": 79.5941
@@ -2283,7 +2779,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/b/be/Historic_heritage_sites_of_Telangana_with_GPS_coordinates.jpg"
   },
   "nagarjuna_sagar": {
     "placeId": "nagarjuna_sagar",
@@ -2291,8 +2788,14 @@
     "country": "India",
     "state": "Telangana",
     "description": "A large reservoir and heritage region known for scenic surroundings and nearby Buddhist sites.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/2/20/Nagarjuna_Sagar_Dam.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/2/20/Nagarjuna_Sagar_Dam.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/6/6a/Nagarjuna_Sagar_Interstate_bridge.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/b/bc/Nagarjuna_Sagar_dam_with_all_Crest_gates_closed.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/a/a3/Nagarjuna_Sagar_dam_with_all_Crest_gates_closed_%28Closeup%29.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/3/38/Nagarjuna_Sagar_dam_with_all_Crest_gates_closed_%28Wide_angle%29.jpg"
+    ],
     "location": {
       "latitude": 16.542,
       "longitude": 79.3124
@@ -2316,7 +2819,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/2/20/Nagarjuna_Sagar_Dam.jpg"
   },
   "agartala": {
     "placeId": "agartala",
@@ -2324,8 +2828,14 @@
     "country": "India",
     "state": "Tripura",
     "description": "The state capital known for palaces, temples, museums and local culture.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Baramura_Eco_Park_Tripura_Gazebo.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/2/2c/Baramura_Eco_Park_Tripura_Gazebo.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/b/b3/Baramura_eco_park_entrance_Tripura.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/1/11/Heritage_Park_Stage_Agartala_Tripura.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/c/c8/Save_Baramura_wall_art_at_Baramura_Eco_park%2C_Tripura.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/1/16/Ujjayanta_Palace_Agartala_Tripura_Front.jpg"
+    ],
     "location": {
       "latitude": 23.8315,
       "longitude": 91.2868
@@ -2347,7 +2857,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Baramura_Eco_Park_Tripura_Gazebo.jpg"
   },
   "unakoti": {
     "placeId": "unakoti",
@@ -2355,8 +2866,14 @@
     "country": "India",
     "state": "Tripura",
     "description": "A historic rock relief site famous for enormous carved images and forested surroundings.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/1/10/Hindu_gods_on_hills.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/1/10/Hindu_gods_on_hills.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/d/d8/Rock-cut_sculptures_of_Unakoti.jpg",
+      "https://picsum.photos/seed/unakoti2/800/600",
+      "https://picsum.photos/seed/unakoti3/800/600",
+      "https://picsum.photos/seed/unakoti4/800/600"
+    ],
     "location": {
       "latitude": 24.3275,
       "longitude": 92.0126
@@ -2379,7 +2896,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/1/10/Hindu_gods_on_hills.jpg"
   },
   "neermahal": {
     "placeId": "neermahal",
@@ -2387,8 +2905,14 @@
     "country": "India",
     "state": "Tripura",
     "description": "A palace built in the middle of a lake, surrounded by water and scenic rural landscapes.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/4/45/A_minar_inside_Neermahal%2C_Tripura%2C_India.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/4/45/A_minar_inside_Neermahal%2C_Tripura%2C_India.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/a/ab/Interior_of_Neermahal%2C_Tripura.JPG",
+      "https://upload.wikimedia.org/wikipedia/commons/4/49/Neer_Mahal%2C_the_water_palace_of_Tripura_05.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/c/c1/Neermahal%2C_Tripra%2C_India.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/c/c7/Neermahal%2C_Tripura_9_March%2C_2018_02.jpg"
+    ],
     "location": {
       "latitude": 23.4996,
       "longitude": 91.3028
@@ -2411,7 +2935,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/4/45/A_minar_inside_Neermahal%2C_Tripura%2C_India.jpg"
   },
   "agra": {
     "placeId": "agra",
@@ -2419,8 +2944,14 @@
     "country": "India",
     "state": "Uttar Pradesh",
     "description": "A world-famous heritage city known for the Taj Mahal, Agra Fort and Mughal architecture.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Edicts_of_Ashoka_%28Agra_Fort%29%2C_Agra%2C_varios_%282002%29%2C_Uttar_Pradesh%2C_India_%2801%29.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/4/4b/Edicts_of_Ashoka_%28Agra_Fort%29%2C_Agra%2C_varios_%282002%29%2C_Uttar_Pradesh%2C_India_%2801%29.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/1/18/Etawahagra.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/6/66/Journal_of_the_Bombay_Natural_History_Society_%28IA_journalofbomba9111994bomb%29.pdf",
+      "https://upload.wikimedia.org/wikipedia/commons/6/68/Agra_03-2016_14_Agra_Fort.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/a/a4/Sikh_man%2C_Agra_10.jpg"
+    ],
     "location": {
       "latitude": 27.1767,
       "longitude": 78.0081
@@ -2443,7 +2974,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Edicts_of_Ashoka_%28Agra_Fort%29%2C_Agra%2C_varios_%282002%29%2C_Uttar_Pradesh%2C_India_%2801%29.jpg"
   },
   "varanasi": {
     "placeId": "varanasi",
@@ -2451,8 +2983,14 @@
     "country": "India",
     "state": "Uttar Pradesh",
     "description": "An ancient city on the Ganges known for ghats, temples, spiritual traditions and cuisine.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Sadhu_V%C3%A2r%C3%A2nas%C3%AE.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/c/c9/Sadhu_V%C3%A2r%C3%A2nas%C3%AE.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/a/ab/Scindia_Ghat_in_morning%2C_Varanasi%2C_Uttar_Pradesh%2C_India_%282012%29.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/6/6b/Varanasi_2010_Ahilyabai_Ghat.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/b/b1/Varanasi_2010_ghats3.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/3/3a/Varanasi_Munshi_Ghat3.jpg"
+    ],
     "location": {
       "latitude": 25.3176,
       "longitude": 82.9739
@@ -2476,7 +3014,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Sadhu_V%C3%A2r%C3%A2nas%C3%AE.jpg"
   },
   "ayodhya": {
     "placeId": "ayodhya",
@@ -2484,8 +3023,14 @@
     "country": "India",
     "state": "Uttar Pradesh",
     "description": "A major religious destination known for temples, riverfront areas and cultural heritage.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/7/77/Acts_of_the_Parliament_of_India_1993.djvu",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/7/77/Acts_of_the_Parliament_of_India_1993.djvu",
+      "https://upload.wikimedia.org/wikipedia/commons/6/6c/CRM..._Volume_17%2C_Number_3..._U.S._Department_of_the_Interior..._1994_%28IA_doi-report_i-2986-217-3%29.pdf",
+      "https://upload.wikimedia.org/wikipedia/commons/4/41/Ayodhya.ogg",
+      "https://upload.wikimedia.org/wikipedia/commons/f/fb/Ayodhya_Junction_railway_station%2C_Ayodhya.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/9/90/Bharat_mandir%2C_Nandigram_near_ayodhya.jpg"
+    ],
     "location": {
       "latitude": 26.7922,
       "longitude": 82.1998
@@ -2507,7 +3052,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/7/77/Acts_of_the_Parliament_of_India_1993.djvu"
   },
   "rishikesh": {
     "placeId": "rishikesh",
@@ -2515,8 +3061,14 @@
     "country": "India",
     "state": "Uttarakhand",
     "description": "A riverside destination known for yoga, rafting, suspension bridges and Himalayan foothills.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/3/34/Post_Office_at_Chaurasi_Kutiya%2C_Rishikesh%2C_Uttarakhand.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/3/34/Post_Office_at_Chaurasi_Kutiya%2C_Rishikesh%2C_Uttarakhand.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/e/ee/Rafting_rishikesh_uttarakhand.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/6/67/The_Minister_of_State_for_Tourism_%28IC%29_and_Electronics_%26_Information_Technology%2C_Shri_Alphons_Kannanthanam_addressing_the_International_Yoga_Festival%2C_at_Parmarth_Niketan%2C_Rishikesh%2C_in_Uttarakhand_on_March_03%2C_2018.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/d/d7/The_Vice_President%2C_Shri_M._Venkaiah_Naidu_at_the_International_Yoga_Festival%2C_at_Parmarth_Niketan%2C_Rishikesh%2C_in_Uttarakhand_.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/d/d5/Kundalini_Yoga_Teacher_Training_in_Rishikesh.jpg"
+    ],
     "location": {
       "latitude": 30.0869,
       "longitude": 78.2676
@@ -2540,7 +3092,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/3/34/Post_Office_at_Chaurasi_Kutiya%2C_Rishikesh%2C_Uttarakhand.jpg"
   },
   "nainital": {
     "placeId": "nainital",
@@ -2548,8 +3101,14 @@
     "country": "India",
     "state": "Uttarakhand",
     "description": "A popular lake town surrounded by wooded hills and viewpoints.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/2/22/Pangot-The_Bird_Watcher%27s_Paradise.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/2/22/Pangot-The_Bird_Watcher%27s_Paradise.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/5/50/Boat_on_Nainital_Lake.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/8/84/Nainital_Lake_03.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/2/25/Nainital_Lake_07.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/a/a7/Nainital_Lake_view_%2831709%29.jpg"
+    ],
     "location": {
       "latitude": 29.3919,
       "longitude": 79.4542
@@ -2572,7 +3131,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/2/22/Pangot-The_Bird_Watcher%27s_Paradise.jpg"
   },
   "mussoorie": {
     "placeId": "mussoorie",
@@ -2580,8 +3140,14 @@
     "country": "India",
     "state": "Uttarakhand",
     "description": "A classic hill station known for scenic roads, viewpoints, waterfalls and colonial-era charm.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/6/63/Butterflies_of_Garhwal%2C_Uttarakhand%2C_western_Himalaya%2C_India.pdf",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/6/63/Butterflies_of_Garhwal%2C_Uttarakhand%2C_western_Himalaya%2C_India.pdf",
+      "https://upload.wikimedia.org/wikipedia/commons/d/df/Park_Estate%2C_George_Everest%2C_Mussoorie.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/0/0c/Mussoorie_2.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/9/9b/Mussoorie_3.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/2/2d/Mussoorie_4.jpg"
+    ],
     "location": {
       "latitude": 30.4599,
       "longitude": 78.0664
@@ -2605,7 +3171,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/6/63/Butterflies_of_Garhwal%2C_Uttarakhand%2C_western_Himalaya%2C_India.pdf"
   },
   "kolkata": {
     "placeId": "kolkata",
@@ -2613,8 +3180,14 @@
     "country": "India",
     "state": "West Bengal",
     "description": "A cultural metropolis known for colonial architecture, museums, food and arts.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Dinesh_Trivedi_and_Chief_Minister_of_West_Bengal%2C_Kumari_Mamata_Banerjee_distributed_Scholarships_to_minority_students_at_Kolkata._The_Minister_of_State_for_Tourism.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/f/f8/Dinesh_Trivedi_and_Chief_Minister_of_West_Bengal%2C_Kumari_Mamata_Banerjee_distributed_Scholarships_to_minority_students_at_Kolkata._The_Minister_of_State_for_Tourism.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/d/d6/Kolkata_Tourism.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/4/40/The_Minister_of_State_for_Tourism%2C_Shri_Sultan_Ahmed_addressing_a_meeting_on_%22Projecting_West_Bengal_as_a_tourist_destination%22%2C_at_the_Bengal_National_Chamber_of_Commerce_%26_Industry_%28BNCCI%29_Kolkata_on_December_04%2C_2010.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/3/3d/The_Minister_of_State_for_Tourism_Smt._Renuka_Chaudhuri%2C_with_the_West_Bengal_Cheif_Minister_Shri_Buddhadev_Bhattacharyya_in_Kolkata_on_February_21%2C_2005.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/f/f8/The_Union_Minister_for_Tourism_and_Culture%2C_Smt._Ambika_Soni_calls_on_the_West_Bengal_Chief_Minister_Shri_Buddhadev_Bhattacharya_in_Kolkata_on_July_5%2C_2006.jpg"
+    ],
     "location": {
       "latitude": 22.5726,
       "longitude": 88.3639
@@ -2638,7 +3211,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Dinesh_Trivedi_and_Chief_Minister_of_West_Bengal%2C_Kumari_Mamata_Banerjee_distributed_Scholarships_to_minority_students_at_Kolkata._The_Minister_of_State_for_Tourism.jpg"
   },
   "darjeeling": {
     "placeId": "darjeeling",
@@ -2646,8 +3220,14 @@
     "country": "India",
     "state": "West Bengal",
     "description": "A famous Himalayan hill station known for tea gardens, mountain views and heritage railways.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/2/28/Morgan%27s_House%2C_Kalimpong%2C_West_Bengal_01.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/2/28/Morgan%27s_House%2C_Kalimpong%2C_West_Bengal_01.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/9/9f/Morgan%27s_House%2C_Kalimpong%2C_West_Bengal_02.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/8/82/Morgan%27s_House%2C_Kalimpong%2C_West_Bengal_03.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/f/fc/Morgan%27s_House%2C_Kalimpong%2C_West_Bengal_04.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/d/df/Tourist_Information_Kiosk_-_Darjeeling.jpg"
+    ],
     "location": {
       "latitude": 27.041,
       "longitude": 88.2663
@@ -2671,7 +3251,8 @@
     ],
     "featured": false,
     "createdAt": null,
-    "updatedAt": null
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/2/28/Morgan%27s_House%2C_Kalimpong%2C_West_Bengal_01.jpg"
   },
   "sundarbans": {
     "placeId": "sundarbans",
@@ -2679,8 +3260,14 @@
     "country": "India",
     "state": "West Bengal",
     "description": "A vast mangrove ecosystem known for wildlife, waterways and unique natural landscapes.",
-    "coverImage": null,
-    "images": [],
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Dobanki_Camp_Entry_Gate_Jetty%2C_Sundarban_Tiger_Reserve%2C_West_Bengal%2C_India_01.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/0/0a/Dobanki_Camp_Entry_Gate_Jetty%2C_Sundarban_Tiger_Reserve%2C_West_Bengal%2C_India_01.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/5/5b/Dobanki_Camp_Entry_Gate_Jetty%2C_Sundarban_Tiger_Reserve%2C_West_Bengal%2C_India_02.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/5/5c/Dobanki_Camp_Entry_Gate_Jetty%2C_Sundarban_Tiger_Reserve%2C_West_Bengal%2C_India_03.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/f/fa/India_Tourism_Pavilion_-_Sundarban_Kristi_Mela_O_Loko_Sanskriti_Utsab_-_Narayantala_-_South_24_Parganas_2015-12-23_7703.JPG",
+      "https://upload.wikimedia.org/wikipedia/commons/c/c7/Journal_of_the_Bombay_Natural_History_Society_%28IA_journalofbombay951998bomb%29.pdf"
+    ],
     "location": {
       "latitude": 21.9497,
       "longitude": 89.1833
@@ -2700,6 +3287,47 @@
       "boat",
       "nature",
       "photography"
+    ],
+    "featured": false,
+    "createdAt": null,
+    "updatedAt": null,
+    "image": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Dobanki_Camp_Entry_Gate_Jetty%2C_Sundarban_Tiger_Reserve%2C_West_Bengal%2C_India_01.jpg"
+  },
+  "ranipuram": {
+    "placeId": "ranipuram",
+    "name": "Ranipuram",
+    "country": "India",
+    "state": "Kerala",
+    "description": "Known as the 'Ooty of Kerala', Ranipuram is a famous hill station in Kasaragod district known for its trekking trails, shola forests, and rolling green hills.",
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Ranipuram.jpg",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Ranipuram.jpg",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/b/b2/Ranipuram.jpg",
+      "https://images.unsplash.com/photo-1593693397690-362cb9666cb2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1629815049363-23d24268e64c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1596766479007-885ec0dc9eaf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+      "https://images.unsplash.com/photo-1571536802807-30451e3955d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+    ],
+    "location": {
+      "latitude": 12.427,
+      "longitude": 75.351
+    },
+    "geoPoint": {
+      "latitude": 12.427,
+      "longitude": 75.351
+    },
+    "categories": [
+      "Adventure",
+      "Relax",
+      "Sightseeing",
+      "Nature"
+    ],
+    "keywords": [
+      "hills",
+      "trekking",
+      "forest",
+      "nature",
+      "mist"
     ],
     "featured": false,
     "createdAt": null,
