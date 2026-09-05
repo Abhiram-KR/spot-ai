@@ -2,10 +2,25 @@
 Place Information Service - Fetches Wikipedia data, images, and highlights
 """
 
+import re
+
 from app.connectors.wikipedia_client import WikipediaClient
 from app.ai.gemini_service import ask_spot
 from app.services.conversation_context import ConversationContext
 from app.database.place_repository import PlaceRepository
+
+
+_AI_ERROR_RESPONSES = (
+    "i couldn't process that request",
+    "sorry, i'm having trouble connecting",
+)
+
+
+def _is_ai_error_response(value: str | None) -> bool:
+    """Return True when the shared AI client returned one of its error messages."""
+    if not isinstance(value, str):
+        return True
+    return any(message in value.strip().lower() for message in _AI_ERROR_RESPONSES)
 
 
 class PlaceInfoService:
@@ -112,7 +127,9 @@ Return as a simple list (one per line, no bullets):
 - Use only facts supported by the text. Do not invent festivals, events, prices, facilities, or current information.
 """
             
-            response = ask_spot(prompt)
+            response = ask_spot(prompt, fallback_response="")
+            if _is_ai_error_response(response):
+                return self._extract_fallback_highlights(summary)
             
             # Split by newline and clean
             highlights = [h.strip() for h in response.split('\n') if h.strip() and len(h.strip()) > 5]
@@ -159,7 +176,8 @@ What's the best time to visit {place_name}?
 Answer in 1 sentence max. Include season/months.
 """
             
-            return ask_spot(prompt)
+            response = ask_spot(prompt, fallback_response="")
+            return response if not _is_ai_error_response(response) else "Check local weather and seasons"
         
         except Exception:
             return "Year-round destination"
@@ -175,7 +193,9 @@ Based on: {summary[:300]}
 Return as simple list (one activity per line, no bullets):
 """
             
-            response = ask_spot(prompt)
+            response = ask_spot(prompt, fallback_response="")
+            if _is_ai_error_response(response):
+                return ["Sightseeing", "Photography", "Local exploration"]
             activities = [a.strip() for a in response.split('\n') if a.strip() and len(a.strip()) > 3]
             return activities[:4]
         
@@ -240,6 +260,20 @@ def extract_place_name(user_query: str) -> str:
     - "Define Niagara Falls" -> "Niagara Falls"
     """
     
+    # These common requests do not need an AI call.  Calling Gemini here made a
+    # transient provider failure look like a place name in the chat response.
+    query = user_query.strip()
+    direct_match = re.match(
+        r"^(?:about|tell\s+me\s+(?:about\s+)?|define|what\s+is|info\s+on|show\s+me|"
+        r"teach\s+me\s+(?:about\s+)?|explain|describe|history\s+of|guide\s+to)\s+(.+?)\s*[?.!]*$",
+        query,
+        re.IGNORECASE,
+    )
+    if direct_match:
+        place_name = direct_match.group(1).strip()
+        if len(place_name) > 2:
+            return place_name
+
     try:
         from app.ai.gemini_service import ask_spot
         
@@ -257,8 +291,8 @@ User query: {user_query}
 Return just the place name:
 """
         
-        place_name = ask_spot(prompt).strip()
-        return place_name if place_name else None
+        place_name = ask_spot(prompt, fallback_response="").strip()
+        return place_name if place_name and not _is_ai_error_response(place_name) else None
     
     except Exception:
         # Fallback: look for common place indicators
