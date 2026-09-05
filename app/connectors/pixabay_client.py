@@ -7,9 +7,9 @@ class PixabayClient:
     """Fetch destination photos from Pixabay's image search API."""
 
     SEARCH_URL = "https://pixabay.com/api/"
-    MAX_IMAGES = 4
+    MAX_IMAGES = 5
 
-    def search_images(self, place_name: str) -> list[str]:
+    def search_images(self, place_name: str, limit: int = 5) -> list[str]:
         if not PIXABAY_API_KEY or not place_name:
             return []
 
@@ -22,7 +22,7 @@ class PixabayClient:
                     "image_type": "photo",
                     "orientation": "horizontal",
                     "safesearch": "true",
-                    "per_page": self.MAX_IMAGES,
+                    "per_page": max(10, limit), # Fetch a few more to filter out duplicates effectively
                 },
                 timeout=10,
             )
@@ -36,4 +36,4 @@ class PixabayClient:
             image_url = hit.get("largeImageURL") or hit.get("webformatURL")
             if image_url and image_url not in images:
                 images.append(image_url)
-        return images[:self.MAX_IMAGES]
+        return images[:limit]
