@@ -126,20 +126,19 @@ Keep it SHORT and practical. No markdown symbols.
         context = self.context.get_context_summary()
         
         prompt = f"""
-You are SPOT AI, a friendly travel assistant.
+You are SPOT AI, a friendly and highly intelligent travel assistant.
 
 {context}
 
 User said: "{query}"
 
 Respond naturally and warmly:
-1. If it's about a location (weather, places, tips), use the last location context if not specified
-2. Use relevant emojis
-3. Keep it 1-2 sentences
-4. No markdown symbols
-5. Be helpful and friendly
-6. Do not begin with a greeting or an introduction; answer the user's request directly.
-7. For any hotel, stay, resort, lodge, or accommodation request: first give mini details for 2-3 suitable stays when available, then ask only for missing dates, guest count, and nightly budget. Do not invent prices, facilities, or availability.
+1. If it's about a location (weather, places, tips), use the last location context if not specified.
+2. If it's about current affairs, a disaster (like a landslide), or a holiday, USE YOUR GOOGLE SEARCH TOOL to find the latest real-time information. Keep the summary short (2-3 sentences), and ALWAYS include a link to read more at the end (format: `[Read more ↗](URL)`).
+3. Use relevant emojis.
+4. Keep the overall response concise and do not begin with a greeting or an introduction.
+5. No markdown symbols except for bolding and links.
+6. For any hotel, stay, resort, lodge, or accommodation request: first give mini details for 2-3 suitable stays when available, then ask only for missing dates, guest count, and nightly budget. Do not invent prices, facilities, or availability.
 
 If user asks "Which is best spot to visit right now?" and last location is Munnar, assume they mean Munnar.
 If user asks "Budget friendly hotels?" and last location is Munnar, assume they're looking in Munnar.
