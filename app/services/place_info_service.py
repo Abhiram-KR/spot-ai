@@ -5,6 +5,7 @@ Place Information Service - Fetches Wikipedia data, images, and highlights
 import re
 
 from app.connectors.wikipedia_client import WikipediaClient
+from app.connectors.pixabay_client import PixabayClient
 from app.ai.gemini_service import ask_spot
 from app.services.conversation_context import ConversationContext
 from app.database.place_repository import PlaceRepository
@@ -29,6 +30,7 @@ class PlaceInfoService:
     
     def __init__(self):
         self.wiki_client = WikipediaClient()
+        self.image_client = PixabayClient()
         self.context = ConversationContext()
         self.place_repository = PlaceRepository()
     
@@ -65,11 +67,12 @@ class PlaceInfoService:
             # Get additional info using AI
             best_time = self._get_best_time_to_visit(place_name, wiki_data.summary)
             activities = self._get_activities(place_name, wiki_data.summary)
+            images = self.image_client.search_images(place_name)
             
             place_info = {
                 "name": wiki_data.title or place_name,
-                "image": wiki_data.images[0] if wiki_data.images else None,
-                "images": wiki_data.images[:4] if wiki_data.images else [],
+                "image": images[0] if images else None,
+                "images": images,
                 "description": wiki_data.description or "",
                 "summary": self._truncate_summary(wiki_data.summary),
                 "highlights": highlights,
@@ -238,14 +241,27 @@ Return as simple list (one activity per line, no bullets):
         for field in ("name", "description"):
             if curated_place.get(field):
                 place_info[field] = curated_place[field]
-        if curated_place.get("coverImage"):
+        cover_image = curated_place.get("coverImage")
+        if not place_info.get("image") and self._is_external_image(cover_image):
             place_info["image"] = curated_place["coverImage"]
-        if curated_place.get("images"):
-            place_info["images"] = curated_place["images"][:4]
+        curated_images = [
+            image for image in curated_place.get("images", [])
+            if self._is_external_image(image)
+        ]
+        if not place_info.get("images") and curated_images:
+            place_info["images"] = curated_images[:4]
         place_info["latitude"] = location.get("latitude", place_info.get("latitude"))
         place_info["longitude"] = location.get("longitude", place_info.get("longitude"))
         place_info["predefined_info"] = curated_place
         return place_info
+
+    @staticmethod
+    def _is_external_image(image_url: str | None) -> bool:
+        """Exclude image-provider URLs that are no longer used by SPOT."""
+        if not image_url:
+            return False
+        image_url = image_url.lower()
+        return "wikimedia.org" not in image_url and "unsplash.com" not in image_url
 
     def _get_fallback_place_info(self, place_name: str, curated_place: dict | None = None) -> dict:
         """Return fallback info if Wikipedia fetch fails"""
