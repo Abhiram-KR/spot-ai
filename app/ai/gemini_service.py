@@ -1,5 +1,4 @@
 from google import genai
-from google.genai import types
 from app.ai.personality import SPOT_PERSONALITY
 from app.config import GEMINI_API_KEY
 
@@ -30,11 +29,8 @@ User Request:
 """
 
         response = client.models.generate_content(
-            model="gemini-2.5-flash",
-            contents=final_prompt,
-            config=types.GenerateContentConfig(
-                tools=[types.Tool(google_search=types.GoogleSearch())]
-            )
+            model="gemini-3.1-flash-lite",
+            contents=final_prompt
         )
 
         result = response.text

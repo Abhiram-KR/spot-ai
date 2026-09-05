@@ -83,7 +83,7 @@ class PlaceInfoService:
             return self._get_fallback_place_info(place_name, curated_place)
     
     def format_place_info_response(self, place_info: dict) -> str:
-        """Format a concise, fact-based place overview for the chat response."""
+        """Format a short, Markdown-friendly place overview for chat."""
         
         if not place_info or "name" not in place_info:
             return "Sorry, I couldn't find information about that place."
@@ -93,24 +93,24 @@ class PlaceInfoService:
         summary = place_info.get("summary", "")
         highlights = place_info.get("highlights", [])
         best_time = place_info.get("best_time", "")
-        activities = place_info.get("what_to_do", [])
         
-        response = f"📍 {name}"
-        if description:
-            response += f"\nKnown for: {description}"
+        lines = [f"📍 **{name}**"]
+
+        # Keep the basic context short enough for a chat bubble.
         if summary:
-            response += f"\nAbout: {summary}"
-        
-        for highlight in highlights[:3]:
-            response += f"\n• {highlight}"
-        
+            lines.append(f"**About:** {summary}")
+
+        # The concise Wikipedia description is usually the clearest single
+        # attraction. Use a verified highlight if that is not available.
+        key_attraction = description or (highlights[0] if highlights else "")
+        if key_attraction:
+            lines.append(f"**Key attraction:** **{key_attraction}**")
+
         if best_time:
-            response += f"\nBest time: {best_time}"
-        
-        if activities:
-            response += f"\nTry: {', '.join(activities[:3])}"
-        
-        return response
+            lines.append(f"**Best time:** {best_time}")
+
+        return "\n".join(lines)
+
     
     def _extract_highlights(self, summary: str, place_name: str) -> list:
         """Extract key highlights from Wikipedia summary"""
