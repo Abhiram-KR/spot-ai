@@ -35,10 +35,48 @@ class LocationEnrichmentService:
         videos = self.youtube_client.get_destination_videos(name)
         
         try:
-            wiki_text = wikipedia.summary(name, sentences=4)
-            # Bold important nouns/locations. Simple heuristic: consecutive capitalized words.
-            bolded_wiki = re.sub(r'([A-Z][a-z]+(?:\s+[A-Z][a-z]+)+)', r'<b>\1</b>', wiki_text)
-        except Exception:
+            page = wikipedia.page(name, auto_suggest=True)
+            
+            # Helper to split text into sentences
+            def get_sentences(text, count):
+                if not text: return ""
+                sentences = re.split(r'(?<=[.!?])\s+', text.strip())
+                return " ".join(sentences[:count])
+                
+            intro_text = get_sentences(page.summary, 10)
+            
+            attractions_text = ""
+            for sec in ["Tourism", "Attractions", "Landmarks", "Places of interest"]:
+                sec_text = page.section(sec)
+                if sec_text:
+                    attractions_text = get_sentences(sec_text, 5)
+                    break
+                    
+            summary_text = ""
+            for sec in ["Geography", "History", "Culture"]:
+                sec_text = page.section(sec)
+                if sec_text:
+                    summary_text = get_sentences(sec_text, 5)
+                    break
+                    
+            if not attractions_text or not summary_text:
+                full_body = re.sub(r'==.*?==', '', page.content.replace(page.summary, '')).strip()
+                body_sentences = re.split(r'(?<=[.!?])\s+', full_body)
+                if not attractions_text:
+                    attractions_text = " ".join(body_sentences[:5])
+                    body_sentences = body_sentences[5:]
+                if not summary_text:
+                    summary_text = " ".join(body_sentences[:5])
+            
+            def bold_important(text):
+                return re.sub(r'([A-Z][a-z]+(?:\s+[A-Z][a-z]+)+)', r'<b>\1</b>', text)
+                
+            html_desc = f"<b>Introduction:</b><br/>{bold_important(intro_text)}<br/><br/>"
+            html_desc += f"<b>Attractions:</b><br/>{bold_important(attractions_text)}<br/><br/>"
+            html_desc += f"<b>Overview & History:</b><br/>{bold_important(summary_text)}"
+            
+            bolded_wiki = html_desc
+        except Exception as e:
             bolded_wiki = None
 
         info = {
