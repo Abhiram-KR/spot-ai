@@ -1,5 +1,5 @@
 """
-Place Information Service - Fetches Wikipedia data, images, and highlights
+Place Information Service - Fetches place text and Pixabay images
 """
 
 import re
@@ -26,7 +26,7 @@ def _is_ai_error_response(value: str | None) -> bool:
 
 
 class PlaceInfoService:
-    """Service to fetch and present place information from Wikipedia"""
+    """Service to fetch place information with Pixabay imagery."""
     
     def __init__(self):
         self.wiki_client = WikipediaClient()
@@ -54,12 +54,13 @@ class PlaceInfoService:
         """
         
         curated_place = self.place_repository.find(place_name)
+        images = self.image_client.search_images(place_name)
         try:
-            # Fetch from Wikipedia
+            # Wikipedia supplies text only; Pixabay supplies all imagery.
             wiki_data = self.wiki_client.get_summary(place_name)
             
             if not wiki_data:
-                return self._get_fallback_place_info(place_name, curated_place)
+                return self._get_fallback_place_info(place_name, curated_place, images)
             
             # Extract highlights from summary
             highlights = self._extract_highlights(wiki_data.summary, place_name)
@@ -67,8 +68,6 @@ class PlaceInfoService:
             # Get additional info using AI
             best_time = self._get_best_time_to_visit(place_name, wiki_data.summary)
             activities = self._get_activities(place_name, wiki_data.summary)
-            images = self.image_client.search_images(place_name)
-            
             place_info = {
                 "name": wiki_data.title or place_name,
                 "image": images[0] if images else None,
@@ -85,7 +84,7 @@ class PlaceInfoService:
             return self._merge_curated_place(place_info, curated_place)
         
         except Exception as e:
-            return self._get_fallback_place_info(place_name, curated_place)
+            return self._get_fallback_place_info(place_name, curated_place, images)
     
     def format_place_info_response(self, place_info: dict) -> str:
         """Format a short, Markdown-friendly place overview for chat."""
@@ -241,35 +240,23 @@ Return as simple list (one activity per line, no bullets):
         for field in ("name", "description"):
             if curated_place.get(field):
                 place_info[field] = curated_place[field]
-        cover_image = curated_place.get("coverImage")
-        if not place_info.get("image") and self._is_external_image(cover_image):
-            place_info["image"] = curated_place["coverImage"]
-        curated_images = [
-            image for image in curated_place.get("images", [])
-            if self._is_external_image(image)
-        ]
-        if not place_info.get("images") and curated_images:
-            place_info["images"] = curated_images[:4]
         place_info["latitude"] = location.get("latitude", place_info.get("latitude"))
         place_info["longitude"] = location.get("longitude", place_info.get("longitude"))
         place_info["predefined_info"] = curated_place
         return place_info
 
-    @staticmethod
-    def _is_external_image(image_url: str | None) -> bool:
-        """Exclude image-provider URLs that are no longer used by SPOT."""
-        if not image_url:
-            return False
-        image_url = image_url.lower()
-        return "wikimedia.org" not in image_url and "unsplash.com" not in image_url
-
-    def _get_fallback_place_info(self, place_name: str, curated_place: dict | None = None) -> dict:
-        """Return fallback info if Wikipedia fetch fails"""
+    def _get_fallback_place_info(
+        self,
+        place_name: str,
+        curated_place: dict | None = None,
+        images: list[str] | None = None,
+    ) -> dict:
+        """Return text and Pixabay image data when place text is unavailable."""
         
         fallback = {
             "name": place_name,
-            "image": None,
-            "images": [],
+            "image": images[0] if images else None,
+            "images": images or [],
             "description": "",
             "summary": f"Information about {place_name} is being loaded...",
             "highlights": ["Beautiful destination", "Worth visiting", "Unique experience"],

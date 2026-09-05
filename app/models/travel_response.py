@@ -23,7 +23,7 @@ class TravelResponse:
     
     safety_tips: Optional[str] = None
     
-    image: Optional[str] = None  # For Wikipedia place images
+    image: Optional[str] = None  # Primary Pixabay place image
     
     highlights: Optional[List[str]] = None  # For place highlights
     
@@ -31,7 +31,7 @@ class TravelResponse:
 
     calendar: Optional[dict] = None
 
-    image_carousel: Optional[List[str]] = None  # Wikipedia article images
+    image_carousel: Optional[List[str]] = None  # Pixabay place images
 
     map_data: Optional[dict] = None
 

@@ -1,7 +1,7 @@
 """Import places from JSON into a Firestore collection.
 
 Usage:
-    python import_places.py .\data\places.json
+    python import_places.py path/to/places.json
 """
 
 from __future__ import annotations
@@ -14,9 +14,6 @@ from pathlib import Path
 from typing import Any
 
 from app.database.firebase import get_firestore_client
-
-DEFAULT_SOURCE = Path(__file__).resolve().parent / "data" / "places.json"
-
 
 def _get_places(payload: Any) -> list[dict[str, Any]]:
     if isinstance(payload, list):
@@ -84,8 +81,8 @@ def import_places(source: Path, collection_name: str = "places") -> int:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Import places JSON into Firestore.")
-    parser.add_argument("source", nargs="?", type=Path, default=DEFAULT_SOURCE)
+    parser = argparse.ArgumentParser(description="Import a places JSON file into Firestore.")
+    parser.add_argument("source", type=Path, help="Path to the places JSON file")
     parser.add_argument("--collection", default="places")
     args = parser.parse_args()
 
