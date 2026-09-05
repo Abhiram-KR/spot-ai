@@ -9,6 +9,8 @@ from app.connectors.places_client import PlacesClient
 from app.connectors.weather_client import WeatherClient
 from app.connectors.youtube_client import YouTubeClient
 from app.config import GEOAPIFY_API_KEY, OPENWEATHER_API_KEY
+import wikipedia
+import re
 
 
 class LocationEnrichmentService:
@@ -32,6 +34,13 @@ class LocationEnrichmentService:
         # Fetch youtube IDs
         videos = self.youtube_client.get_destination_videos(name)
         
+        try:
+            wiki_text = wikipedia.summary(name, sentences=4)
+            # Bold important nouns/locations. Simple heuristic: consecutive capitalized words.
+            bolded_wiki = re.sub(r'([A-Z][a-z]+(?:\s+[A-Z][a-z]+)+)', r'<b>\1</b>', wiki_text)
+        except Exception:
+            bolded_wiki = None
+
         info = {
             "source": "SPOT AI live enrichment",
             "current_rating": None,
@@ -42,7 +51,8 @@ class LocationEnrichmentService:
             "nearby": {key: [] for key in self.NEARBY_CATEGORIES},
             "travel_guide_video_url": f"https://www.youtube.com/results?search_query={video_query}",
             "youtube_guide_id": videos.get("guide_id"),
-            "youtube_short_id": videos.get("short_id")
+            "youtube_short_id": videos.get("short_id"),
+            "wikipedia_summary": bolded_wiki
         }
         if latitude is None or longitude is None:
             return info
