@@ -11,6 +11,8 @@ from app.database.travel_history_repository import TravelHistoryRepository
 from app.models.firestore_models import (
     SpotChatRequest,
     SpotChatResponse,
+    SpotChatSaveRequest,
+    SpotChatSaveResponse,
     TravelHistoryCreateRequest,
     TravelHistoryUpdateRequest,
 )
@@ -83,7 +85,7 @@ def search(request: SearchRequest):
 
 @app.post("/spot/chat", response_model=SpotChatResponse)
 def spot_chat(request: SpotChatRequest, current_user: dict = Depends(get_current_user)):
-    """Process a SPOT message and save the exchange to Firestore."""
+    """Process a SPOT message; the client may save it later if selected."""
     user_id = current_user["uid"]
     ConversationContext.set_user(user_id)
     try:
@@ -96,16 +98,45 @@ def spot_chat(request: SpotChatRequest, current_user: dict = Depends(get_current
             answer = str(result)
 
         destination = request.destination or spot.context.get_last_location()
-        chat_id = chat_repository.save_message(user_id=user_id, destination=destination, user_message=request.message, spot_response=answer)
-        return SpotChatResponse(success=True, chatId=chat_id, userId=user_id, destination=destination, userMessage=request.message, spotResponse=answer)
+        return SpotChatResponse(
+            success=True,
+            userId=user_id,
+            destination=destination,
+            userMessage=request.message,
+            spotResponse=answer,
+        )
     finally:
         ConversationContext.clear_user()
+
+
+@app.post("/spot/chat/save", response_model=SpotChatSaveResponse)
+def spot_chat_save(
+    request: SpotChatSaveRequest,
+    current_user: dict = Depends(get_current_user),
+):
+    """Persist a SPOT response explicitly selected by the authenticated user."""
+    chat_id = chat_repository.save_message(
+        user_id=current_user["uid"],
+        destination=request.destination,
+        user_message=request.userMessage,
+        spot_response=request.spotResponse,
+    )
+    return SpotChatSaveResponse(success=True, chatId=chat_id)
 
 
 @app.get("/spot/chat/history")
 def spot_chat_history(limit: int = Query(default=50, ge=1, le=100), current_user: dict = Depends(get_current_user)):
     """Return only the authenticated user's saved SPOT conversations."""
     return {"success": True, "chats": chat_repository.list_messages(user_id=current_user["uid"], limit=limit)}
+
+
+@app.delete("/spot/chat/{chat_id}")
+def spot_chat_delete(chat_id: str, current_user: dict = Depends(get_current_user)):
+    """Delete a saved SPOT chat message."""
+    success = chat_repository.delete_message(user_id=current_user["uid"], chat_id=chat_id)
+    if not success:
+        raise HTTPException(status_code=404, detail="Chat not found or unauthorized")
+    return {"success": True}
 
 
 @app.get("/places/{place_name}")

@@ -54,3 +54,12 @@ class ChatRepository:
                 item["createdAt"] = timestamp.isoformat()
             messages.append(item)
         return messages
+
+    def delete_message(self, *, user_id: str, chat_id: str) -> bool:
+        database = get_firestore_client()
+        reference = database.collection(self.collection).document(chat_id)
+        doc = reference.get()
+        if not doc.exists or doc.to_dict().get("userId") != user_id:
+            return False
+        reference.delete()
+        return True

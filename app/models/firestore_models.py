@@ -12,11 +12,24 @@ class SpotChatRequest(BaseModel):
 
 class SpotChatResponse(BaseModel):
     success: bool
-    chatId: str
     userId: str
     destination: str | None = None
     userMessage: str
     spotResponse: str
+    chatId: str | None = None
+    saved: bool = False
+
+
+class SpotChatSaveRequest(BaseModel):
+    destination: str | None = Field(default=None, max_length=150)
+    userMessage: str = Field(min_length=1, max_length=4000)
+    spotResponse: str = Field(min_length=1, max_length=20000)
+
+
+class SpotChatSaveResponse(BaseModel):
+    success: bool
+    chatId: str
+    saved: bool = True
 
 
 class TravelHistoryCreateRequest(BaseModel):

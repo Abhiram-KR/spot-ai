@@ -32,23 +32,30 @@ class ConversationEngine:
 
 
     def detect(self, text):
-
         text = text.lower().strip()
 
-        for word in self.GREETINGS:
-            if word in text:
-                return "greeting"
+        def contains_exact_word(words_list, search_text):
+            for w in words_list:
+                # Use regex to match exact word boundary
+                if re.search(r'\b' + re.escape(w) + r'\b', search_text):
+                    return True
+            return False
+            
+        # If the text is very long (like a prompt from Travel History), 
+        # it's definitely a travel query, not just a simple greeting.
+        if len(text) > 40:
+            return "travel"
 
-        for word in self.THANKS:
-            if word in text:
-                return "thanks"
+        if contains_exact_word(self.GREETINGS, text):
+            return "greeting"
 
-        for word in self.BYE:
-            if word in text:
-                return "bye"
+        if contains_exact_word(self.THANKS, text):
+            return "thanks"
 
-        for word in self.HELP:
-            if word in text:
-                return "help"
+        if contains_exact_word(self.BYE, text):
+            return "bye"
+
+        if contains_exact_word(self.HELP, text):
+            return "help"
 
         return "travel"
