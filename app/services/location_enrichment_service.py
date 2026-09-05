@@ -7,6 +7,7 @@ from urllib.parse import quote_plus
 
 from app.connectors.places_client import PlacesClient
 from app.connectors.weather_client import WeatherClient
+from app.connectors.youtube_client import YouTubeClient
 from app.config import GEOAPIFY_API_KEY, OPENWEATHER_API_KEY
 
 
@@ -23,9 +24,14 @@ class LocationEnrichmentService:
     def __init__(self):
         self.weather_client = WeatherClient()
         self.places_client = PlacesClient()
+        self.youtube_client = YouTubeClient()
 
     def get_live_info(self, name: str, latitude: float | None, longitude: float | None) -> dict:
         video_query = quote_plus(f"{name} travel guide")
+        
+        # Fetch youtube IDs
+        videos = self.youtube_client.get_destination_videos(name)
+        
         info = {
             "source": "SPOT AI live enrichment",
             "current_rating": None,
@@ -35,6 +41,8 @@ class LocationEnrichmentService:
             "weather": None,
             "nearby": {key: [] for key in self.NEARBY_CATEGORIES},
             "travel_guide_video_url": f"https://www.youtube.com/results?search_query={video_query}",
+            "youtube_guide_id": videos.get("guide_id"),
+            "youtube_short_id": videos.get("short_id")
         }
         if latitude is None or longitude is None:
             return info
