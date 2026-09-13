@@ -11,6 +11,8 @@ from app.connectors.youtube_client import YouTubeClient
 from app.config import GEOAPIFY_API_KEY, OPENWEATHER_API_KEY
 import wikipedia
 import re
+import requests
+import json
 
 
 class LocationEnrichmentService:
@@ -35,7 +37,10 @@ class LocationEnrichmentService:
         videos = self.youtube_client.get_destination_videos(name)
         
         try:
-            page = wikipedia.page(name, auto_suggest=True)
+            try:
+                page = wikipedia.page(name, auto_suggest=False)
+            except Exception:
+                page = wikipedia.page(name, auto_suggest=True)
             
             # Helper to split text into sentences
             def get_sentences(text, count):
@@ -93,6 +98,9 @@ class LocationEnrichmentService:
             "wikipedia_summary": bolded_wiki
         }
         if latitude is None or longitude is None:
+            info["weather"] = self._get_fallback_weather(name, latitude, longitude)
+            weather_text = f"Expected weather is {info['weather']['condition']} at {round(info['weather']['temperature_c'])}°C."
+            info["travel_info"] = f"Explore curated places, top stays, and famous dining in {name}. {weather_text}".strip()
             return info
 
         if OPENWEATHER_API_KEY:
@@ -108,6 +116,9 @@ class LocationEnrichmentService:
             except Exception:
                 pass
 
+        if info["weather"] is None:
+            info["weather"] = self._get_fallback_weather(name, latitude, longitude)
+
         if GEOAPIFY_API_KEY:
             for key, category in self.NEARBY_CATEGORIES.items():
                 try:
@@ -117,6 +128,13 @@ class LocationEnrichmentService:
                     ]
                 except Exception:
                     pass
+
+        weather_text = ""
+        if info.get("weather"):
+            w = info["weather"]
+            weather_text = f"Expected weather is {w.get('condition')} at {round(w.get('temperature_c', 0))}°C."
+        info["travel_info"] = f"Explore curated places, top stays, and famous dining in {name}. {weather_text}".strip()
+
         return info
 
     @staticmethod
@@ -142,3 +160,83 @@ class LocationEnrichmentService:
         lat_delta, lon_delta = radians(lat2 - lat1), radians(lon2 - lon1)
         value = sin(lat_delta / 2) ** 2 + cos(radians(lat1)) * cos(radians(lat2)) * sin(lon_delta / 2) ** 2
         return 2 * radius_km * asin(sqrt(value))
+
+    def _get_fallback_weather(self, name: str, latitude: float | None, longitude: float | None) -> dict:
+        # 1. Try Open-Meteo free API if coordinates are present
+        if latitude is not None and longitude is not None:
+            try:
+                resp = requests.get(
+                    "https://api.open-meteo.com/v1/forecast",
+                    params={"latitude": latitude, "longitude": longitude, "current_weather": "true"},
+                    timeout=3
+                )
+                if resp.status_code == 200:
+                    cw = resp.json().get("current_weather", {})
+                    temp = cw.get("temperature")
+                    wcode = cw.get("weathercode", 0)
+                    cond = self._wmo_code_to_condition(wcode)
+                    if temp is not None:
+                        return {
+                            "temperature_c": round(float(temp), 1),
+                            "feels_like_c": round(float(temp), 1),
+                            "condition": cond,
+                            "humidity_percent": 60,
+                            "wind_speed_mps": round(float(cw.get("windspeed", 0)) / 3.6, 1),
+                            "source": "open_meteo"
+                        }
+            except Exception:
+                pass
+
+        # 2. Try Gemini (Spot AI)
+        try:
+            from app.ai.gemini_service import ask_spot
+            prompt = (
+                f"You are SPOT AI. Provide the current typical or seasonal weather for {name}, India. "
+                'Return strictly a JSON object with keys: "temperature_c" (number), "condition" (one of "Clear", "Cloudy", "Rainy", "Sunny", "Pleasant"). '
+                'Example: {"temperature_c": 24, "condition": "Sunny"}'
+            )
+            gemini_text = ask_spot(prompt)
+            if gemini_text:
+                match = re.search(r'\{[^{}]*\}', gemini_text)
+                if match:
+                    gw = json.loads(match.group(0))
+                    temp = float(gw.get("temperature_c", 24))
+                    cond = str(gw.get("condition", "Pleasant"))
+                    return {
+                        "temperature_c": temp,
+                        "feels_like_c": temp,
+                        "condition": cond,
+                        "humidity_percent": 60,
+                        "wind_speed_mps": 3.0,
+                        "source": "spot_ai_gemini"
+                    }
+        except Exception:
+            pass
+
+        return {
+            "temperature_c": 24.0,
+            "feels_like_c": 24.0,
+            "condition": "Pleasant",
+            "humidity_percent": 55,
+            "wind_speed_mps": 2.5,
+            "source": "default"
+        }
+
+    @staticmethod
+    def _wmo_code_to_condition(code: int) -> str:
+        if code == 0:
+            return "Clear"
+        elif code in (1, 2):
+            return "Partly Cloudy"
+        elif code == 3:
+            return "Overcast"
+        elif code in (45, 48):
+            return "Foggy"
+        elif code in (51, 53, 55, 61, 63, 65, 80, 81, 82):
+            return "Rainy"
+        elif code in (71, 73, 75, 77, 85, 86):
+            return "Snowy"
+        elif code in (95, 96, 99):
+            return "Thunderstorm"
+        return "Clear"
+
