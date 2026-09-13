@@ -1,6 +1,9 @@
+import os
 from fastapi import Depends, FastAPI, HTTPException, Query
+from fastapi.responses import FileResponse, HTMLResponse
 from pydantic import BaseModel
 from app.api.destination import router as destination_router
+from app.api.admin_api import router as admin_router
 from app.adapters.api_mapper import build_api_response
 from app.api.schemas import ApiResponseSchema
 from app.api.destination import router as destination_router
@@ -26,6 +29,24 @@ app = FastAPI(
     version="1.0"
 )
 app.include_router(destination_router)
+app.include_router(admin_router)
+
+ADMIN_HTML_PATH = os.path.join(os.path.dirname(__file__), "static", "admin", "index.html")
+ADMIN_LOGO_PATH = os.path.join(os.path.dirname(__file__), "static", "admin", "yatra_logo.png")
+
+@app.get("/admin", response_class=HTMLResponse)
+def admin_portal():
+    if os.path.exists(ADMIN_HTML_PATH):
+        with open(ADMIN_HTML_PATH, "r", encoding="utf-8") as f:
+            return f.read()
+    return "<h3>Admin Portal HTML file not found.</h3>"
+
+
+@app.get("/admin/logo")
+def admin_logo():
+    if os.path.exists(ADMIN_LOGO_PATH):
+        return FileResponse(ADMIN_LOGO_PATH, media_type="image/png")
+    raise HTTPException(status_code=404, detail="Admin logo file not found.")
 
 spot = SpotCore()
 chat_repository = ChatRepository()
