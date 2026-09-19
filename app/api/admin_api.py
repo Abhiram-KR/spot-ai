@@ -19,12 +19,64 @@ from fastapi import APIRouter, HTTPException, Query
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
 
+class AppVersionConfig(BaseModel):
+    latest_version_code: int = 1
+    latest_version_name: str = "1.0"
+    changelog: str = "Initial release."
+    download_url: str = ""
+    force_update: bool = False
+
 import requests
 import wikipedia
 
 from app.connectors.geocoding_client import GeocodingClient
 from app.services.location_enrichment_service import LocationEnrichmentService
 from app.ai.gemini_service import ask_spot
+
+try:
+    import firebase_admin
+    from firebase_admin import credentials, firestore as fs
+    _fb_app = None
+    def _get_firestore():
+        global _fb_app
+        try:
+            if _fb_app is None:
+                import os as _os
+                sa_path = _os.environ.get("FIREBASE_SERVICE_ACCOUNT_PATH", "./firebase-service-account.json")
+                if not firebase_admin._apps:
+                    cred = credentials.Certificate(sa_path)
+                    _fb_app = firebase_admin.initialize_app(cred)
+                else:
+                    _fb_app = firebase_admin.get_app()
+            return fs.client()
+        except Exception as e:
+            print(f"Firestore init error: {e}")
+            return None
+    FIRESTORE_AVAILABLE = True
+except ImportError:
+    FIRESTORE_AVAILABLE = False
+    def _get_firestore():
+        return None
+
+def sync_destination_to_firestore(dest: dict, delete: bool = False) -> bool:
+    """Push a destination add/update/delete to Firestore 'destinations' collection."""
+    if not FIRESTORE_AVAILABLE:
+        return False
+    db = _get_firestore()
+    if db is None:
+        return False
+    try:
+        doc_ref = db.collection("destinations").document(dest.get("id", ""))
+        if delete:
+            doc_ref.delete()
+        else:
+            dest_copy = dict(dest)
+            dest_copy["updatedAt"] = int(time.time() * 1000)
+            doc_ref.set(dest_copy)
+        return True
+    except Exception as e:
+        print(f"Firestore sync error: {e}")
+        return False
 
 router = APIRouter(prefix="/api/admin", tags=["Admin Portal"])
 
@@ -33,6 +85,7 @@ DESTINATIONS_PATH = r"c:\Users\Abhiram KR\AndroidStudioProjects\Yatra\app\src\ma
 DRAWABLE_DIR = r"c:\Users\Abhiram KR\AndroidStudioProjects\Yatra\app\src\main\res\drawable"
 ASSETS_IMAGES_DIR = r"c:\Users\Abhiram KR\AndroidStudioProjects\Yatra\app\src\main\assets\images"
 DATABASE_JAVA_PATH = r"c:\Users\Abhiram KR\AndroidStudioProjects\Yatra\app\src\main\java\com\echo\yatra\database\DestinationDatabase.java"
+VERSION_CONFIG_PATH = os.path.join(os.path.dirname(__file__), "..", "..", "version_config.json")
 
 # Ensure directories exist
 os.makedirs(DRAWABLE_DIR, exist_ok=True)
@@ -232,7 +285,7 @@ def get_destinations(
     q: Optional[str] = Query(None, description="Search query by name, location or id"),
     category: Optional[str] = Query(None, description="Filter by category"),
     page: int = Query(1, ge=1),
-    limit: int = Query(24, ge=1, le=200)
+    limit: int = Query(24, ge=1, le=1000)
 ):
     all_dests = load_destinations()
 
@@ -308,6 +361,8 @@ def create_destination(payload: DestinationPayload):
     if not save_destinations(destinations):
         raise HTTPException(status_code=500, detail="Failed to save destination to file.")
 
+    sync_destination_to_firestore(new_dest)
+
     return {
         "success": True,
         "message": f"Destination '{payload.name}' created successfully.",
@@ -340,6 +395,8 @@ def update_destination(dest_id: str, payload: DestinationPayload):
     if not save_destinations(destinations):
         raise HTTPException(status_code=500, detail="Failed to save updated destination.")
 
+    sync_destination_to_firestore(updated_dest)
+
     return {
         "success": True,
         "message": f"Destination '{payload.name}' updated successfully.",
@@ -358,6 +415,8 @@ def delete_destination(dest_id: str):
 
     if not save_destinations(filtered):
         raise HTTPException(status_code=500, detail="Failed to write changes to destinations file.")
+
+    sync_destination_to_firestore({"id": clean_id}, delete=True)
 
     return {
         "success": True,
@@ -684,6 +743,42 @@ def sync_room_database():
         ]
     }
 
+
+# ---------------------------------------------------------
+# App Version Management
+# ---------------------------------------------------------
+
+@router.get("/app-version", tags=["App Version"])
+def get_app_version():
+    """Returns the latest app version info for in-app update checking."""
+    try:
+        norm_path = os.path.normpath(VERSION_CONFIG_PATH)
+        if os.path.exists(norm_path):
+            with open(norm_path, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            return data
+    except Exception as e:
+        print(f"Error reading version config: {e}")
+    # Default fallback
+    return {
+        "latest_version_code": 1,
+        "latest_version_name": "1.0",
+        "changelog": "Initial release.",
+        "download_url": "",
+        "force_update": False
+    }
+
+@router.post("/app-version", tags=["App Version"])
+def update_app_version(payload: AppVersionConfig):
+    """Update the app version config (called from admin portal)."""
+    try:
+        norm_path = os.path.normpath(VERSION_CONFIG_PATH)
+        os.makedirs(os.path.dirname(norm_path), exist_ok=True)
+        with open(norm_path, "w", encoding="utf-8") as f:
+            json.dump(payload.dict(), f, indent=2)
+        return {"success": True, "message": "Version config updated successfully.", "config": payload.dict()}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to save version config: {e}")
 
 # ---------------------------------------------------------
 # Static Media Preview Route

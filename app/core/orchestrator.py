@@ -7,7 +7,21 @@ from app.services.conversation_context import ConversationContext
 from app.connectors.geocoding_client import GeocodingClient
 
 
-class SpotCore:
+class OnlineOrchestrator:
+    """
+    SPOT Online AI orchestrator.
+
+    Handles all intents that require live network access:
+      - Live weather (OpenWeather API)
+      - Place search (Geoapify)
+      - Place information (Wikipedia + Pixabay)
+      - Live travel updates and holiday checks (Gemini + Google Search grounding)
+      - AI trip planning and budget estimation (Gemini)
+      - Trip saving (Gemini + Firestore)
+
+    This class must NOT be used when the device is offline.
+    Use OfflineOrchestrator for network-free operation.
+    """
 
     def __init__(self):
         self.search = SearchWorkflow()
@@ -339,3 +353,10 @@ class SpotCore:
                 places=[],
                 answer=answer
             )
+
+
+# ---------------------------------------------------------------------------
+# Backward-compatible alias
+# main.py and existing tests import SpotCore; keep this alias so nothing breaks.
+# ---------------------------------------------------------------------------
+SpotCore = OnlineOrchestrator

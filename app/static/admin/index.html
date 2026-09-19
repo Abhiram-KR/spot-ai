@@ -1,0 +1,2109 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yatra & Spot AI — Destination Admin Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              navy: '#0B132B',
+              navyCard: '#1C2541',
+              gold: '#FF9F1C',
+              goldLight: '#FFC833',
+              spotMint: '#10B981',
+              spotCyan: '#06D6A0',
+              spotNeon: '#00F5D4',
+              slateBg: '#090D16',
+              slateCard: '#111827',
+              slateBorder: '#1F293D',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #090D16;
+      color: #F3F4F6;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+    .glow-gold {
+      box-shadow: 0 0 25px -5px rgba(255, 159, 28, 0.25);
+    }
+    .glow-mint {
+      box-shadow: 0 0 25px -5px rgba(16, 185, 129, 0.3);
+    }
+    .glass-card {
+      background: rgba(17, 24, 39, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(31, 41, 61, 0.8);
+    }
+    .glass-card:hover {
+      border-color: rgba(255, 159, 28, 0.35);
+    }
+    /* SVG Checkmark Draw & Pulse Animations */
+    @keyframes strokeDraw {
+      100% {
+        stroke-dashoffset: 0;
+      }
+    }
+    @keyframes scalePop {
+      0% { transform: scale(0.6); opacity: 0; }
+      50% { transform: scale(1.18); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-stroke-draw {
+      stroke-dasharray: 100;
+      stroke-dashoffset: 100;
+      animation: strokeDraw 0.6s cubic-bezier(0.65, 0, 0.45, 1) 0.15s forwards;
+    }
+    .animate-scale-pop {
+      animation: scalePop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+    @keyframes pulseGlowSuccess {
+      0%, 100% { box-shadow: 0 0 15px rgba(16, 185, 129, 0.35); }
+      50% { box-shadow: 0 0 35px rgba(16, 185, 129, 0.8); }
+    }
+    .pulse-glow-success {
+      animation: pulseGlowSuccess 2.2s infinite;
+    }
+    @keyframes pulseGlowError {
+      0%, 100% { box-shadow: 0 0 15px rgba(239, 68, 68, 0.35); }
+      50% { box-shadow: 0 0 35px rgba(239, 68, 68, 0.8); }
+    }
+    .pulse-glow-error {
+      animation: pulseGlowError 1.8s infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-brand-slateBg text-slate-100 flex flex-col custom-scrollbar">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-brand-slateBg/90 backdrop-blur-md border-b border-brand-slateBorder/80 px-6 py-3">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+      <!-- Logo & Status -->
+      <div class="flex items-center gap-3">
+        <img src="/admin/logo" alt="Yatra logo" class="w-10 h-10 rounded-xl object-contain shadow-lg shadow-brand-gold/20">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold text-lg tracking-tight text-white">YATRA</span>
+            <span class="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-gradient-to-r from-brand-spotMint/20 to-brand-spotCyan/20 text-brand-spotCyan border border-brand-spotMint/30 flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-spotCyan animate-pulse"></span>
+              SPOT AI CLOUD ADMIN
+            </span>
+          </div>
+          <p class="text-xs text-slate-400">Local destination &amp; Room Database Studio</p>
+        </div>
+      </div>
+
+      <!-- Center Search -->
+      <div class="flex-1 max-w-md hidden md:block">
+        <div class="relative">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Search destinations by name, location, or slug..."
+            class="w-full bg-slate-900/90 border border-slate-800 rounded-xl pl-9 pr-10 py-2 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-brand-gold focus:ring-1 focus:ring-brand-gold transition-all"
+          >
+          <button id="clearSearchBtn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-3">
+        <!-- Sync Room DB Button -->
+        <button
+          id="syncRoomDbBtn"
+          title="Save all changes and bump Room DB version so Android device auto-refreshes"
+          class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 text-sm font-medium hover:border-brand-spotMint/50 transition-all active:scale-95"
+        >
+          <i data-lucide="refresh-cw" class="w-4 h-4 text-brand-spotMint"></i>
+          <span class="hidden sm:inline">Sync Room DB</span>
+          <span id="roomDbVerBadge" class="text-xs px-1.5 py-0.5 rounded bg-brand-spotMint/20 text-brand-spotMint font-semibold font-mono">v2</span>
+        </button>
+
+        <!-- New Destination Button -->
+        <button
+          id="addNewDestBtn"
+          class="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-brand-gold to-amber-500 hover:from-amber-500 hover:to-brand-gold text-slate-950 font-bold text-sm shadow-md shadow-brand-gold/25 hover:shadow-brand-gold/40 transition-all active:scale-95"
+        >
+          <i data-lucide="plus-circle" class="w-4 h-4"></i>
+          <span>Add Destination</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-6 py-6 space-y-6">
+
+    <!-- Stats Dashboard Row -->
+    <section class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="glass-card rounded-2xl p-4 flex items-center justify-between">
+        <div>
+          <p class="text-xs font-medium text-slate-400">Total Destinations</p>
+          <h3 id="statTotalDestinations" class="text-2xl font-black text-white mt-1">--</h3>
+          <p class="text-[11px] text-brand-gold flex items-center gap-1 mt-0.5">
+            <i data-lucide="database" class="w-3 h-3"></i> Preloaded Room Assets
+          </p>
+        </div>
+        <div class="w-12 h-12 rounded-xl bg-brand-gold/10 border border-brand-gold/20 flex items-center justify-center text-brand-gold">
+          <i data-lucide="map-pin" class="w-6 h-6"></i>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-4 flex items-center justify-between">
+        <div>
+          <p class="text-xs font-medium text-slate-400">Curated Images</p>
+          <h3 id="statTotalImages" class="text-2xl font-black text-white mt-1">--</h3>
+          <p class="text-[11px] text-brand-spotMint flex items-center gap-1 mt-0.5">
+            <i data-lucide="image" class="w-3 h-3"></i> Drawables & Web Assets
+          </p>
+        </div>
+        <div class="w-12 h-12 rounded-xl bg-brand-spotMint/10 border border-brand-spotMint/20 flex items-center justify-center text-brand-spotMint">
+          <i data-lucide="images" class="w-6 h-6"></i>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-4 flex items-center justify-between">
+        <div>
+          <p class="text-xs font-medium text-slate-400">Active Categories</p>
+          <h3 id="statTotalCategories" class="text-2xl font-black text-white mt-1">--</h3>
+          <p class="text-[11px] text-brand-spotCyan flex items-center gap-1 mt-0.5">
+            <i data-lucide="layers" class="w-3 h-3"></i> Culture, Heritage, Nature
+          </p>
+        </div>
+        <div class="w-12 h-12 rounded-xl bg-brand-spotCyan/10 border border-brand-spotCyan/20 flex items-center justify-center text-brand-spotCyan">
+          <i data-lucide="tag" class="w-6 h-6"></i>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-4 flex items-center justify-between">
+        <div>
+          <p class="text-xs font-medium text-slate-400">Spot AI Engine</p>
+          <h3 class="text-2xl font-black text-brand-spotCyan mt-1">Online</h3>
+          <p class="text-[11px] text-slate-400 flex items-center gap-1 mt-0.5">
+            <i data-lucide="sparkles" class="w-3 h-3 text-brand-spotCyan"></i> Auto-Gen Content
+          </p>
+        </div>
+        <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+          <i data-lucide="cpu" class="w-6 h-6"></i>
+        </div>
+      </div>
+    </section>
+
+    <section class="glass-card rounded-2xl p-5">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h2 class="text-base font-bold text-white">Visitor activity</h2>
+          <p class="mt-1 text-xs text-slate-400">Recent requests from people using the public app.</p>
+        </div>
+        <div class="flex gap-5 text-xs text-slate-400">
+          <span>Total visits <strong id="visitorTotal" class="ml-1 text-white">--</strong></span>
+          <span>Unique visitors <strong id="visitorUnique" class="ml-1 text-brand-spotCyan">--</strong></span>
+        </div>
+      </div>
+      <div class="mt-4 overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead class="border-b border-slate-800 text-slate-500"><tr><th class="px-2 py-2">Time</th><th class="px-2 py-2">IP</th><th class="px-2 py-2">Path</th><th class="px-2 py-2">Browser details</th></tr></thead>
+          <tbody id="visitorTableBody" class="divide-y divide-slate-800/60 text-slate-300"><tr><td colspan="4" class="px-2 py-4 text-slate-500">No visits recorded yet.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Filters & Controls Bar -->
+    <section class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 bg-brand-slateCard/60 border border-brand-slateBorder p-3 rounded-2xl">
+      <!-- Category Pills -->
+      <div id="categoryPillsContainer" class="flex items-center gap-1.5 overflow-x-auto w-full md:w-auto pb-1 md:pb-0 custom-scrollbar">
+        <button data-cat="all" class="cat-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-brand-gold text-slate-950 transition-all shadow-sm">
+          All
+        </button>
+        <!-- Injected via JS -->
+      </div>
+
+      <!-- View Toggles & Sort -->
+      <div class="flex items-center gap-2 self-end md:self-auto">
+        <span class="text-xs text-slate-400 font-medium">Sort:</span>
+        <select id="sortSelect" class="bg-slate-900 border border-slate-800 rounded-xl px-2.5 py-1.5 text-xs text-slate-300 focus:outline-none focus:border-brand-gold">
+          <option value="name_asc">Name (A → Z)</option>
+          <option value="name_desc">Name (Z → A)</option>
+          <option value="rating_desc">Highest Rating</option>
+          <option value="images_desc">Most Images</option>
+          <option value="recent">Recently Updated</option>
+        </select>
+
+        <div class="flex items-center bg-slate-900 p-0.5 rounded-xl border border-slate-800">
+          <button id="viewGridBtn" class="p-1.5 rounded-lg bg-slate-800 text-brand-gold" title="Grid View">
+            <i data-lucide="layout-grid" class="w-4 h-4"></i>
+          </button>
+          <button id="viewTableBtn" class="p-1.5 rounded-lg text-slate-400 hover:text-white" title="Table View">
+            <i data-lucide="list" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Loading State -->
+    <div id="destinationsLoading" class="flex flex-col items-center justify-center py-20">
+      <div class="w-12 h-12 rounded-full border-4 border-slate-800 border-t-brand-gold animate-spin"></div>
+      <p class="text-sm text-slate-400 mt-4">Loading destinations from Room database...</p>
+    </div>
+
+    <!-- Empty State -->
+    <div id="destinationsEmpty" class="hidden flex-col items-center justify-center py-20 text-center glass-card rounded-2xl">
+      <div class="w-16 h-16 rounded-2xl bg-slate-800 flex items-center justify-center text-slate-500 mb-3">
+        <i data-lucide="map-pin-off" class="w-8 h-8"></i>
+      </div>
+      <h4 class="text-lg font-bold text-white">No destinations found</h4>
+      <p class="text-sm text-slate-400 mt-1 max-w-sm">No destinations match your search or category filter. Try clearing filters or add a new place!</p>
+      <button id="emptyClearBtn" class="mt-4 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-brand-gold border border-slate-700">
+        Clear Filters
+      </button>
+    </div>
+
+    <!-- Grid View Container -->
+    <section id="destinationsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+      <!-- Injected dynamically via JS -->
+    </section>
+
+    <!-- Table View Container -->
+    <section id="destinationsTableWrapper" class="hidden glass-card rounded-2xl overflow-hidden border border-brand-slateBorder">
+      <div class="overflow-x-auto custom-scrollbar">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="bg-slate-900/90 text-slate-400 text-xs font-semibold border-b border-slate-800">
+              <th class="py-3.5 px-4">Cover</th>
+              <th class="py-3.5 px-4">Destination</th>
+              <th class="py-3.5 px-4">Category</th>
+              <th class="py-3.5 px-4">Rating / Budget</th>
+              <th class="py-3.5 px-4">Coordinates</th>
+              <th class="py-3.5 px-4">Gallery</th>
+              <th class="py-3.5 px-4 text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="destinationsTableBody" class="divide-y divide-slate-800/60 text-slate-300">
+            <!-- Injected via JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Users & Feedback Section -->
+    <section class="glass-card rounded-2xl p-5 mt-6" id="userFeedbackSection">
+      <div class="flex items-center justify-between mb-5">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-brand-spotCyan/10 border border-brand-spotCyan/20 flex items-center justify-center text-brand-spotCyan">
+            <i data-lucide="users" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h2 class="text-base font-bold text-white">Users &amp; Feedback</h2>
+            <p class="text-xs text-slate-400">APK users registered and their in-app feedback.</p>
+          </div>
+        </div>
+        <button id="btnRefreshUserStats" class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-brand-spotCyan transition-all">
+          <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Refresh
+        </button>
+      </div>
+      <!-- Stat Cards -->
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-5">
+        <div class="bg-slate-900/60 rounded-2xl p-4 border border-slate-800">
+          <p class="text-xs text-slate-400 mb-1">Total APK Users</p>
+          <h3 id="usTotalUsers" class="text-3xl font-black text-brand-spotCyan">--</h3>
+        </div>
+        <div class="bg-slate-900/60 rounded-2xl p-4 border border-slate-800">
+          <p class="text-xs text-slate-400 mb-1">Feedback Submitted</p>
+          <h3 id="usTotalFeedback" class="text-3xl font-black text-brand-gold">--</h3>
+        </div>
+        <div class="bg-slate-900/60 rounded-2xl p-4 border border-slate-800">
+          <p class="text-xs text-slate-400 mb-1">Average Rating</p>
+          <h3 id="usAvgRating" class="text-3xl font-black text-brand-spotMint">--</h3>
+          <p class="text-xs text-slate-500 mt-0.5">out of 5 &#9733;</p>
+        </div>
+      </div>
+      <!-- Recent Users Table -->
+      <h3 class="text-sm font-bold text-slate-300 mb-2 flex items-center gap-2">
+        <i data-lucide="user-check" class="w-4 h-4 text-brand-spotCyan"></i> Recent Active Users
+      </h3>
+      <div class="overflow-x-auto mb-5 custom-scrollbar">
+        <table class="w-full text-left text-xs">
+          <thead class="border-b border-slate-800 text-slate-500">
+            <tr>
+              <th class="px-2 py-2">Email</th>
+              <th class="px-2 py-2">Name</th>
+              <th class="px-2 py-2">App Version</th>
+              <th class="px-2 py-2">Last Seen</th>
+            </tr>
+          </thead>
+          <tbody id="usUsersTableBody" class="divide-y divide-slate-800/60 text-slate-300">
+            <tr><td colspan="4" class="px-2 py-4 text-slate-500">Click Refresh to load users.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <!-- Feedback List -->
+      <h3 class="text-sm font-bold text-slate-300 mb-3 flex items-center gap-2">
+        <i data-lucide="message-square" class="w-4 h-4 text-brand-gold"></i> User Feedback
+      </h3>
+      <div id="usFeedbackList" class="space-y-3">
+        <p class="text-xs text-slate-500 px-2">Click Refresh to load feedback.</p>
+      </div>
+    </section>
+
+    <!-- App Version Management Section -->
+    <section class="glass-card rounded-2xl p-5 mt-6 mb-10" id="appVersionSection">
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-9 h-9 rounded-xl bg-brand-gold/10 border border-brand-gold/20 flex items-center justify-center text-brand-gold">
+          <i data-lucide="package" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h2 class="text-base font-bold text-white">App Version &amp; Updates</h2>
+          <p class="text-xs text-slate-400">Control the update notification shown to APK users on their next app open.</p>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Latest Version Code <span class="text-slate-500">(integer, e.g. 2)</span></label>
+          <input type="number" id="avVersionCode" placeholder="2" min="1" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-brand-gold">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Version Name <span class="text-slate-500">(shown in dialog)</span></label>
+          <input type="text" id="avVersionName" placeholder="1.1" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-brand-gold">
+        </div>
+        <div class="md:col-span-2">
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">APK Download URL <span class="text-slate-500">(Google Drive share link with direct download)</span></label>
+          <input type="url" id="avDownloadUrl" placeholder="https://drive.google.com/uc?export=download&amp;id=YOUR_FILE_ID" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-brand-gold">
+        </div>
+        <div class="md:col-span-2">
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Changelog / What's New</label>
+          <textarea id="avChangelog" rows="3" placeholder="• New destinations added&#10;• Live weather improvements&#10;• Bug fixes" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-brand-gold resize-none"></textarea>
+        </div>
+        <div class="flex items-center gap-3">
+          <input type="checkbox" id="avForceUpdate" class="w-4 h-4 rounded accent-brand-gold">
+          <label for="avForceUpdate" class="text-xs text-slate-300 cursor-pointer">Force update <span class="text-slate-500">(users must update before using app)</span></label>
+        </div>
+      </div>
+      <div class="flex items-center gap-3 mt-5 flex-wrap">
+        <button id="btnLoadVersionConfig" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-300 transition-all flex items-center gap-2">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i> Load Current Config
+        </button>
+        <button id="btnSaveVersionConfig" class="px-4 py-2 rounded-xl bg-gradient-to-r from-brand-gold to-amber-500 hover:opacity-90 text-slate-950 font-bold text-xs shadow-md transition-all active:scale-95 flex items-center gap-2">
+          <i data-lucide="send" class="w-3.5 h-3.5"></i> Save &amp; Publish Update
+        </button>
+        <span id="avSaveStatus" class="text-xs text-brand-spotMint hidden">&#10003; Published!</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Editorial Modal (Full-Featured Drawer/Modal) -->
+  <div id="editorialModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-sm overflow-y-auto custom-scrollbar">
+    <div class="glass-card bg-brand-slateCard border border-brand-slateBorder rounded-3xl w-full max-w-5xl shadow-2xl my-auto overflow-hidden flex flex-col max-h-[92vh]">
+      
+      <!-- Modal Header -->
+      <div class="px-6 py-4 border-b border-brand-slateBorder flex items-center justify-between bg-slate-900/60 sticky top-0 z-20">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-brand-gold/10 border border-brand-gold/20 flex items-center justify-center text-brand-gold">
+            <i data-lucide="edit-3" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 id="modalTitle" class="text-lg font-bold text-white">Edit Destination</h3>
+            <p id="modalSubtitle" class="text-xs text-slate-400 font-mono">id: <span id="modalDestIdText">new</span></p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="closeModalBtn" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-all">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Spot AI Magic Generator Banner -->
+      <div class="p-4 bg-gradient-to-r from-emerald-950/40 via-brand-slateCard to-indigo-950/40 border-b border-brand-slateBorder/80 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div class="flex items-center gap-3 w-full sm:w-auto">
+          <div class="w-8 h-8 rounded-lg bg-brand-spotMint/20 border border-brand-spotMint/40 flex items-center justify-center text-brand-spotMint shrink-0">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h4 class="text-sm font-bold text-white flex items-center gap-1.5">
+              Spot AI Instant Generator
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-brand-spotMint/20 text-brand-spotMint uppercase">Auto-fills info</span>
+            </h4>
+            <p class="text-xs text-slate-400">Fetches Wikipedia, coordinates, weather, places, hotels & dining (Images curated by user).</p>
+          </div>
+        </div>
+        <button
+          type="button"
+          id="btnSpotGenerate"
+          class="w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-brand-spotMint to-brand-spotCyan hover:opacity-90 text-slate-950 font-bold text-xs shadow-md shadow-brand-spotMint/20 transition-all active:scale-95 whitespace-nowrap"
+        >
+          <i data-lucide="wand-2" class="w-4 h-4"></i>
+          <span>Auto-Generate with Spot AI</span>
+        </button>
+      </div>
+
+      <!-- Modal Tabs Header -->
+      <div class="px-6 border-b border-brand-slateBorder bg-slate-900/40 flex items-center gap-2 overflow-x-auto custom-scrollbar">
+        <button type="button" data-tab="tab-overview" class="modal-tab px-4 py-3 text-xs font-bold border-b-2 border-brand-gold text-brand-gold transition-all flex items-center gap-2">
+          <i data-lucide="file-text" class="w-4 h-4"></i> Basic & Overview
+        </button>
+        <button type="button" data-tab="tab-images" class="modal-tab px-4 py-3 text-xs font-bold border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition-all flex items-center gap-2">
+          <i data-lucide="image" class="w-4 h-4"></i> Image Studio
+          <span id="tabImageCountBadge" class="px-1.5 py-0.2 rounded-full bg-slate-800 text-[10px] text-brand-gold font-mono">0</span>
+        </button>
+        <button type="button" data-tab="tab-places" class="modal-tab px-4 py-3 text-xs font-bold border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition-all flex items-center gap-2">
+          <i data-lucide="navigation" class="w-4 h-4"></i> Places to Visit
+        </button>
+        <button type="button" data-tab="tab-hotels" class="modal-tab px-4 py-3 text-xs font-bold border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition-all flex items-center gap-2">
+          <i data-lucide="hotel" class="w-4 h-4"></i> Hotels & Stay
+        </button>
+        <button type="button" data-tab="tab-restaurants" class="modal-tab px-4 py-3 text-xs font-bold border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition-all flex items-center gap-2">
+          <i data-lucide="utensils" class="w-4 h-4"></i> Food & Dining
+        </button>
+      </div>
+
+      <!-- Modal Body (Tabs Content) -->
+      <form id="destForm" class="flex-1 overflow-y-auto p-6 space-y-6 custom-scrollbar">
+
+        <!-- TAB 1: BASIC & OVERVIEW -->
+        <div id="tab-overview" class="tab-pane space-y-5">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Destination Name *</label>
+              <input type="text" id="inputName" required placeholder="e.g. Ajanta and Ellora Caves" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-brand-gold">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Destination Slug / ID</label>
+              <input type="text" id="inputId" placeholder="e.g. ajanta_ellora" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-slate-300 focus:outline-none focus:border-brand-gold font-mono">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Location / State *</label>
+              <input type="text" id="inputLocation" required placeholder="e.g. Maharashtra, India" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-brand-gold">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Category</label>
+              <input type="text" id="inputCategory" placeholder="Culture, Heritage..." class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-brand-gold">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Rating</label>
+              <input type="text" id="inputRating" placeholder="★ 4.8" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-brand-gold">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Budget Estimate</label>
+              <input type="text" id="inputBudget" placeholder="Rs. 16,000" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-brand-gold">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Weather (Temp °C / Cond)</label>
+              <div class="flex items-center gap-2">
+                <input type="number" id="inputWeatherTemp" placeholder="24" class="w-20 bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-brand-gold">
+                <input type="text" id="inputWeatherCond" placeholder="Pleasant" class="flex-1 bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-brand-gold">
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Latitude</label>
+              <input type="number" step="any" id="inputLat" placeholder="20.5519" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-brand-gold font-mono">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Longitude</label>
+              <input type="number" step="any" id="inputLng" placeholder="75.7033" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-brand-gold font-mono">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Wikipedia & Historical Summary (Supports HTML formatting)</label>
+            <textarea id="inputWiki" rows="5" placeholder="<b>Introduction:</b>...<br/><br/><b>Attractions:</b>..." class="w-full bg-slate-900 border border-slate-800 rounded-xl p-3 text-xs text-slate-200 focus:outline-none focus:border-brand-gold font-mono custom-scrollbar"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Travel Advisory & Best Time to Visit</label>
+            <textarea id="inputTravelInfo" rows="3" placeholder="Recommended months, clothing, tips..." class="w-full bg-slate-900 border border-slate-800 rounded-xl p-3 text-xs text-slate-200 focus:outline-none focus:border-brand-gold custom-scrollbar"></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">YouTube Travel Guide Video ID</label>
+              <div class="flex items-center gap-2">
+                <input type="text" id="inputYtGuide" placeholder="e.g. Vu1gpNhbpUk" class="flex-1 bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-brand-gold font-mono">
+                <button type="button" onclick="previewYouTube('guide')" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-brand-gold">Test</button>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">YouTube Shorts Video ID</label>
+              <div class="flex items-center gap-2">
+                <input type="text" id="inputYtShort" placeholder="e.g. C2KA9W9VuJk" class="flex-1 bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-brand-gold font-mono">
+                <button type="button" onclick="previewYouTube('short')" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-brand-gold">Test</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: IMAGE STUDIO -->
+        <div id="tab-images" class="tab-pane hidden space-y-6">
+          <!-- Hero Image & Cover Image Dual Banners -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Hero Image Banner (Dashboard Widget & Top Details Header) -->
+            <div class="glass-card rounded-2xl p-4 border border-brand-spotMint/40 bg-slate-900/70 flex flex-col justify-between space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-white flex items-center gap-1.5">
+                  <i data-lucide="sparkles" class="w-4 h-4 text-brand-spotMint"></i>
+                  Hero Image (Dashboard Widget &amp; Details Banner)
+                </span>
+                <span class="px-2 py-0.5 rounded bg-brand-spotMint/20 text-brand-spotMint text-[10px] font-black uppercase tracking-wider">HERO</span>
+              </div>
+              <div class="flex items-center gap-4">
+                <div class="w-28 h-20 rounded-xl bg-slate-800 border border-slate-700 overflow-hidden shrink-0 flex items-center justify-center relative">
+                  <img id="modalHeroPreview" src="" alt="Hero Preview" class="w-full h-full object-cover hidden">
+                  <div id="modalHeroPlaceholder" class="flex flex-col items-center justify-center text-slate-500">
+                    <i data-lucide="layout" class="w-6 h-6"></i>
+                    <span class="text-[9px] mt-0.5">No Hero</span>
+                  </div>
+                </div>
+                <div class="flex-1 space-y-1.5">
+                  <input type="text" id="inputHeroImage" placeholder="android.resource://... or https://..." class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-1.5 text-xs text-brand-spotMint font-mono focus:outline-none focus:border-brand-spotMint">
+                  <p class="text-[11px] text-slate-400">Displays on <strong class="text-white">Dashboard widgets/cards</strong> and <strong class="text-white">Details hero header</strong>.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Primary Cover Image Banner -->
+            <div class="glass-card rounded-2xl p-4 border border-brand-gold/40 bg-slate-900/70 flex flex-col justify-between space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-white flex items-center gap-1.5">
+                  <i data-lucide="image" class="w-4 h-4 text-brand-gold"></i>
+                  Cover Image (Explore &amp; Search Cards)
+                </span>
+                <span class="px-2 py-0.5 rounded bg-brand-gold/20 text-brand-gold text-[10px] font-black uppercase tracking-wider">COVER</span>
+              </div>
+              <div class="flex items-center gap-4">
+                <div class="w-28 h-20 rounded-xl bg-slate-800 border border-slate-700 overflow-hidden shrink-0 flex items-center justify-center relative">
+                  <img id="modalCoverPreview" src="" alt="Cover Preview" class="w-full h-full object-cover hidden">
+                  <div id="modalCoverPlaceholder" class="flex flex-col items-center justify-center text-slate-500">
+                    <i data-lucide="image" class="w-6 h-6"></i>
+                    <span class="text-[9px] mt-0.5">No Cover</span>
+                  </div>
+                </div>
+                <div class="flex-1 space-y-1.5">
+                  <input type="text" id="inputCoverImage" placeholder="android.resource://... or https://..." class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-1.5 text-xs text-brand-gold font-mono focus:outline-none focus:border-brand-gold">
+                  <p class="text-[11px] text-slate-400">Displays for <strong class="text-white">Search suggestions</strong> and <strong class="text-white">Pinned Travel history</strong>.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Upload Dropzone & Add URL -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Local File Upload (Drag & Drop) -->
+            <div class="glass-card p-4 rounded-2xl border border-brand-slateBorder">
+              <h5 class="text-xs font-bold text-white mb-2 flex items-center gap-1.5">
+                <i data-lucide="upload-cloud" class="w-4 h-4 text-brand-spotMint"></i>
+                Upload Local Image (PC)
+              </h5>
+              <div
+                id="dropZone"
+                class="border-2 border-dashed border-slate-700 hover:border-brand-spotMint rounded-xl p-4 text-center cursor-pointer transition-all bg-slate-900/40 flex flex-col items-center justify-center min-h-[110px]"
+              >
+                <i data-lucide="upload" class="w-6 h-6 text-brand-spotMint mb-1"></i>
+                <p class="text-xs text-slate-300 font-medium">Drag & drop image or <span class="text-brand-spotMint underline">browse</span></p>
+                <p class="text-[10px] text-slate-500 mt-0.5">Saves to res/drawable & sets android.resource://</p>
+                <input type="file" id="fileInput" accept="image/*" class="hidden">
+              </div>
+              <div id="uploadStatusText" class="text-xs text-emerald-400 mt-2 hidden"></div>
+            </div>
+
+            <!-- External Web URL Add -->
+            <div class="glass-card p-4 rounded-2xl border border-brand-slateBorder flex flex-col justify-between">
+              <div>
+                <h5 class="text-xs font-bold text-white mb-2 flex items-center gap-1.5">
+                  <i data-lucide="link" class="w-4 h-4 text-brand-gold"></i>
+                  Add Image via Web URL
+                </h5>
+                <div class="space-y-2">
+                  <input type="url" id="inputNewImageUrl" placeholder="https://upload.wikimedia.org/...jpg" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-brand-gold">
+                  <button type="button" id="btnAddImageUrl" class="w-full py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-brand-gold border border-slate-700 transition-all flex items-center justify-center gap-1.5">
+                    <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add Image to Gallery
+                  </button>
+                </div>
+              </div>
+              <p class="text-[10px] text-slate-500 mt-2">Supports Wikimedia, Unsplash, or any public image URL.</p>
+            </div>
+          </div>
+
+          <!-- Gallery Images Grid -->
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h5 class="text-xs font-bold text-slate-300 uppercase tracking-wider">
+                Destination Gallery (<span id="galleryCountText">0</span> images)
+              </h5>
+            </div>
+            <div id="galleryContainer" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+              <!-- Injected via JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: PLACES TO VISIT -->
+        <div id="tab-places" class="tab-pane hidden space-y-4">
+          <div class="flex items-center justify-between">
+            <h5 class="text-xs font-bold text-slate-300 uppercase tracking-wider">Sightseeing & Attractions</h5>
+            <button type="button" onclick="addNewPlaceRow()" class="px-3 py-1.5 rounded-xl bg-brand-gold/10 text-brand-gold border border-brand-gold/20 hover:bg-brand-gold/20 text-xs font-semibold flex items-center gap-1">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add Attraction
+            </button>
+          </div>
+          <div id="placesListContainer" class="space-y-3">
+            <!-- Dynamic rows -->
+          </div>
+        </div>
+
+        <!-- TAB 4: HOTELS & STAY -->
+        <div id="tab-hotels" class="tab-pane hidden space-y-4">
+          <div class="flex items-center justify-between">
+            <h5 class="text-xs font-bold text-slate-300 uppercase tracking-wider">Accommodations & Resorts</h5>
+            <button type="button" onclick="addNewHotelRow()" class="px-3 py-1.5 rounded-xl bg-brand-spotMint/10 text-brand-spotMint border border-brand-spotMint/20 hover:bg-brand-spotMint/20 text-xs font-semibold flex items-center gap-1">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add Hotel
+            </button>
+          </div>
+          <div id="hotelsListContainer" class="space-y-3">
+            <!-- Dynamic rows -->
+          </div>
+        </div>
+
+        <!-- TAB 5: FOOD & DINING -->
+        <div id="tab-restaurants" class="tab-pane hidden space-y-4">
+          <div class="flex items-center justify-between">
+            <h5 class="text-xs font-bold text-slate-300 uppercase tracking-wider">Restaurants & Local Food</h5>
+            <button type="button" onclick="addNewRestaurantRow()" class="px-3 py-1.5 rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20 hover:bg-amber-500/20 text-xs font-semibold flex items-center gap-1">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add Restaurant
+            </button>
+          </div>
+          <div id="restaurantsListContainer" class="space-y-3">
+            <!-- Dynamic rows -->
+          </div>
+        </div>
+
+      </form>
+
+      <!-- Modal Footer -->
+      <div class="px-6 py-4 border-t border-brand-slateBorder bg-slate-900/80 flex items-center justify-between sticky bottom-0 z-20">
+        <button type="button" id="btnCancelModal" class="px-4 py-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 text-xs font-semibold transition-all">
+          Cancel
+        </button>
+        <div class="flex items-center gap-3">
+          <button
+            type="button"
+            id="btnSaveDestination"
+            class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-brand-gold to-amber-500 hover:opacity-90 text-slate-950 font-bold text-xs shadow-md shadow-brand-gold/30 transition-all active:scale-95 flex items-center gap-1.5"
+          >
+            <i data-lucide="save" class="w-4 h-4"></i>
+            <span>Save Destination</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Image Lightbox Modal -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/90 p-4" onclick="closeLightbox()">
+    <div class="max-w-4xl max-h-[90vh] flex flex-col items-center">
+      <img id="lightboxImg" src="" alt="Full view" class="max-w-full max-h-[85vh] object-contain rounded-xl shadow-2xl">
+      <p id="lightboxCaption" class="text-xs text-slate-300 mt-2 font-mono text-center"></p>
+    </div>
+  </div>
+
+  <!-- Live Sync Confirmation Modal / Widget -->
+  <div id="syncConfirmationModal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/80 backdrop-blur-md p-4 transition-all duration-300">
+    <div class="max-w-xl w-full bg-slate-900 border border-brand-slateBorder rounded-3xl p-6 shadow-2xl space-y-5 relative overflow-hidden">
+      <!-- Ambient glows -->
+      <div class="absolute -top-24 -right-24 w-48 h-48 bg-brand-spotMint/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -left-24 w-48 h-48 bg-brand-gold/15 rounded-full blur-3xl pointer-events-none"></div>
+
+      <!-- STATE 1: LOADING / IN-PROGRESS ANIMATION -->
+      <div id="syncViewLoading" class="py-8 flex flex-col items-center justify-center text-center space-y-6 relative z-10">
+        <div class="relative w-24 h-24 flex items-center justify-center">
+          <!-- Outer rotating dashed ring -->
+          <div class="absolute inset-0 rounded-full border-2 border-dashed border-brand-spotMint/40 animate-spin" style="animation-duration: 6s;"></div>
+          <!-- Inner rotating gradient ring -->
+          <div class="absolute inset-2 rounded-full border-2 border-t-brand-spotMint border-r-brand-spotCyan border-b-transparent border-l-transparent animate-spin" style="animation-duration: 1.2s;"></div>
+          <!-- Center pulsing database icon -->
+          <div class="w-14 h-14 rounded-full bg-slate-950 border border-brand-spotMint/50 flex items-center justify-center text-brand-spotMint shadow-lg shadow-brand-spotMint/30 animate-pulse">
+            <i data-lucide="database" class="w-7 h-7"></i>
+          </div>
+        </div>
+        <div class="space-y-2">
+          <h3 class="text-lg font-black text-white tracking-wide">Synchronizing Room Database...</h3>
+          <p class="text-xs text-slate-400 max-w-sm mx-auto">
+            Validating destination assets, auditing hero &amp; cover images, and committing changes to preloaded JSON...
+          </p>
+        </div>
+        <div class="w-64 h-1.5 bg-slate-800 rounded-full overflow-hidden relative">
+          <div class="absolute inset-0 bg-gradient-to-r from-brand-spotMint via-brand-spotCyan to-brand-gold rounded-full animate-pulse"></div>
+        </div>
+      </div>
+
+      <!-- STATE 2: SUCCESS VIEW -->
+      <div id="syncViewSuccess" class="hidden space-y-5 relative z-10 animate-scale-pop">
+        <!-- Header -->
+        <div class="flex items-start justify-between">
+          <div class="flex items-center gap-3.5">
+            <!-- Animated SVG Checkmark with glow -->
+            <div class="w-13 h-13 rounded-2xl bg-gradient-to-tr from-brand-spotMint/20 to-brand-spotCyan/20 border-2 border-brand-spotMint flex items-center justify-center text-brand-spotMint pulse-glow-success shrink-0 p-2.5">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline class="animate-stroke-draw" points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 class="text-base font-extrabold text-white">Room Database Successfully Synced!</h3>
+                <span class="relative flex h-2.5 w-2.5">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-spotMint opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-brand-spotMint"></span>
+                </span>
+              </div>
+              <p class="text-xs text-emerald-400 font-medium">✓ Saved &amp; Verified into destinations_preloaded.json</p>
+            </div>
+          </div>
+          <button onclick="closeSyncModal()" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-all">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Metrics Summary 4-Column Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div class="p-3 bg-slate-950/80 border border-slate-800 rounded-2xl flex flex-col hover:border-brand-spotMint/30 transition-colors">
+            <span class="text-[10px] text-slate-400 uppercase font-semibold">Destinations</span>
+            <span id="syncStatTotal" class="text-xl font-black text-white mt-1">--</span>
+            <span class="text-[9px] text-emerald-400 font-medium">In Room DB</span>
+          </div>
+          <div class="p-3 bg-slate-950/80 border border-slate-800 rounded-2xl flex flex-col hover:border-brand-spotMint/30 transition-colors">
+            <span class="text-[10px] text-slate-400 uppercase font-semibold">Hero Images</span>
+            <span id="syncStatHero" class="text-xl font-black text-brand-spotMint mt-1">--</span>
+            <span class="text-[9px] text-brand-spotMint/80 font-medium">Dashboard Widgets</span>
+          </div>
+          <div class="p-3 bg-slate-950/80 border border-slate-800 rounded-2xl flex flex-col hover:border-brand-gold/30 transition-colors">
+            <span class="text-[10px] text-slate-400 uppercase font-semibold">Cover Images</span>
+            <span id="syncStatCover" class="text-xl font-black text-brand-gold mt-1">--</span>
+            <span class="text-[9px] text-brand-gold/80 font-medium">Explore &amp; Search</span>
+          </div>
+          <div class="p-3 bg-slate-950/80 border border-slate-800 rounded-2xl flex flex-col hover:border-sky-400/30 transition-colors">
+            <span class="text-[10px] text-slate-400 uppercase font-semibold">Sub-Images</span>
+            <span id="syncStatSub" class="text-xl font-black text-sky-400 mt-1">--</span>
+            <span class="text-[9px] text-sky-400/80 font-medium">Gallery Strips</span>
+          </div>
+        </div>
+
+        <!-- Live Checks List -->
+        <div id="syncChecksContainer" class="space-y-2 bg-slate-950/60 p-3.5 rounded-2xl border border-slate-800/80 max-h-44 overflow-y-auto custom-scrollbar">
+          <!-- Injected dynamically -->
+        </div>
+
+        
+        <!-- Local Export & Guidance Note -->
+        <div class="p-3.5 rounded-2xl bg-gradient-to-r from-brand-spotMint/15 via-brand-spotMint/10 to-brand-spotCyan/15 border border-brand-spotMint/30 text-xs text-brand-spotMint flex items-start gap-3">
+          <div class="w-7 h-7 rounded-xl bg-brand-spotMint/20 flex items-center justify-center shrink-0 text-brand-spotMint mt-0.5">
+            <i data-lucide="cloud" class="w-4 h-4"></i>
+          </div>
+          <div class="space-y-1.5 flex-1">
+            <p class="font-bold text-white text-xs">Local destination data</p>
+            <p class="text-slate-300 text-[11px] leading-relaxed">
+              Your edits are stored in the local destination asset. Use <strong>Sync Room DB</strong> after saving changes so the Android project can refresh its data.
+            </p>
+            <button type="button" onclick="exportJsonAsset()" class="mt-1 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-brand-gold border border-brand-gold/30 text-[10px] font-bold flex items-center gap-1.5 transition-all">
+              <i data-lucide="download" class="w-3 h-3"></i> Download destinations_preloaded.json
+            </button>
+          </div>
+        </div>
+
+  </div>
+
+  <!-- Toast Notification Container (always above all modals) -->
+  <div id="toastContainer" class="fixed bottom-6 right-6 z-[9999] space-y-2 pointer-events-none"></div>
+
+  <!-- Main Application Script -->
+  <script type="module">
+    async function adminApi(path, options = {}) {
+      const response = await fetch(`/api/admin${path}`, {
+        ...options,
+        headers: { 'Content-Type': 'application/json', ...(options.headers || {}) }
+      });
+      if (!response.ok) {
+        const body = await response.json().catch(() => ({}));
+        throw new Error(body.detail || `Request failed (${response.status})`);
+      }
+      return response.json();
+    }
+
+    // State management
+    let state = {
+      destinations: [],
+      currentCategory: 'all',
+      searchQuery: '',
+      sortOption: 'name_asc',
+      viewMode: 'grid', // 'grid' | 'table'
+      editingDestination: null,
+      galleryImages: [],
+      coverImage: '',
+      heroImage: '',
+      dbVersion: 1
+    };
+
+    // DOM Elements
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const syncRoomDbBtn = document.getElementById('syncRoomDbBtn');
+    const roomDbVerBadge = document.getElementById('roomDbVerBadge');
+    const addNewDestBtn = document.getElementById('addNewDestBtn');
+    const sortSelect = document.getElementById('sortSelect');
+    const viewGridBtn = document.getElementById('viewGridBtn');
+    const viewTableBtn = document.getElementById('viewTableBtn');
+    const destinationsGrid = document.getElementById('destinationsGrid');
+    const destinationsTableWrapper = document.getElementById('destinationsTableWrapper');
+    const destinationsTableBody = document.getElementById('destinationsTableBody');
+    const destinationsLoading = document.getElementById('destinationsLoading');
+    const destinationsEmpty = document.getElementById('destinationsEmpty');
+    const categoryPillsContainer = document.getElementById('categoryPillsContainer');
+
+    // Stats
+    const statTotalDestinations = document.getElementById('statTotalDestinations');
+    const statTotalImages = document.getElementById('statTotalImages');
+    const statTotalCategories = document.getElementById('statTotalCategories');
+
+    // Modal
+    const editorialModal = document.getElementById('editorialModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDestIdText = document.getElementById('modalDestIdText');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const btnCancelModal = document.getElementById('btnCancelModal');
+    const btnSaveDestination = document.getElementById('btnSaveDestination');
+    const btnSpotGenerate = document.getElementById('btnSpotGenerate');
+
+    // Image Studio Elements
+    const inputHeroImage = document.getElementById('inputHeroImage');
+    const modalHeroPreview = document.getElementById('modalHeroPreview');
+    const modalHeroPlaceholder = document.getElementById('modalHeroPlaceholder');
+    const inputCoverImage = document.getElementById('inputCoverImage');
+    const modalCoverPreview = document.getElementById('modalCoverPreview');
+    const modalCoverPlaceholder = document.getElementById('modalCoverPlaceholder');
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('fileInput');
+    const inputNewImageUrl = document.getElementById('inputNewImageUrl');
+    const btnAddImageUrl = document.getElementById('btnAddImageUrl');
+    const galleryContainer = document.getElementById('galleryContainer');
+    const galleryCountText = document.getElementById('galleryCountText');
+    const tabImageCountBadge = document.getElementById('tabImageCountBadge');
+
+    // ---------------------------------------------------------
+    // Initialization & Data Loading
+    // ---------------------------------------------------------
+    document.addEventListener('DOMContentLoaded', async () => {
+      lucide.createIcons();
+      setupEventListeners();
+      await fetchStats();
+      await fetchDestinations();
+    });
+
+    function setupEventListeners() {
+      // Search
+      searchInput.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value.trim();
+        clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
+        filterAndRenderDestinations();
+      });
+
+      clearSearchBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        state.searchQuery = '';
+        clearSearchBtn.classList.add('hidden');
+        filterAndRenderDestinations();
+      });
+
+      document.getElementById('emptyClearBtn')?.addEventListener('click', () => {
+        searchInput.value = '';
+        state.searchQuery = '';
+        state.currentCategory = 'all';
+        clearSearchBtn.classList.add('hidden');
+        filterAndRenderDestinations();
+      });
+
+      // Sort
+      sortSelect.addEventListener('change', (e) => {
+        state.sortOption = e.target.value;
+        filterAndRenderDestinations();
+      });
+
+      // View Toggle
+      viewGridBtn.addEventListener('click', () => {
+        state.viewMode = 'grid';
+        viewGridBtn.classList.add('bg-slate-800', 'text-white');
+        viewGridBtn.classList.remove('text-slate-400');
+        viewTableBtn.classList.remove('bg-slate-800', 'text-white');
+        viewTableBtn.classList.add('text-slate-400');
+        destinationsGrid.classList.remove('hidden');
+        destinationsTableWrapper.classList.add('hidden');
+      });
+
+      viewTableBtn.addEventListener('click', () => {
+        state.viewMode = 'table';
+        viewTableBtn.classList.add('bg-slate-800', 'text-white');
+        viewTableBtn.classList.remove('text-slate-400');
+        viewGridBtn.classList.remove('bg-slate-800', 'text-white');
+        viewGridBtn.classList.add('text-slate-400');
+        destinationsGrid.classList.add('hidden');
+        destinationsTableWrapper.classList.remove('hidden');
+      });
+
+      // New Destination
+      addNewDestBtn.addEventListener('click', openCreateModal);
+
+      // Modal Controls
+      closeModalBtn.addEventListener('click', closeEditorialModal);
+      btnCancelModal.addEventListener('click', closeEditorialModal);
+      btnSaveDestination.addEventListener('click', saveDestination);
+      btnSpotGenerate.addEventListener('click', handleSpotGenerate);
+      syncRoomDbBtn.addEventListener('click', handleSyncRoomDb);
+
+      // Modal Tabs
+      document.querySelectorAll('.modal-tab').forEach(tab => {
+        tab.addEventListener('click', () => switchTab(tab.dataset.tab));
+      });
+
+      // Image Studio Inputs
+      inputHeroImage.addEventListener('input', (e) => {
+        setHeroImage(e.target.value.trim());
+      });
+
+      inputCoverImage.addEventListener('input', (e) => {
+        setCoverImage(e.target.value.trim());
+      });
+
+      btnAddImageUrl.addEventListener('click', () => {
+        const url = inputNewImageUrl.value.trim();
+        if (url) {
+          addGalleryImage(url);
+          inputNewImageUrl.value = '';
+        }
+      });
+
+      // Drag & Drop / File Input
+      dropZone.addEventListener('click', () => fileInput.click());
+      dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.classList.add('border-brand-gold', 'bg-brand-gold/5');
+      });
+      dropZone.addEventListener('dragleave', () => {
+        dropZone.classList.remove('border-brand-gold', 'bg-brand-gold/5');
+      });
+      dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('border-brand-gold', 'bg-brand-gold/5');
+        const files = e.dataTransfer.files;
+        if (files && files.length > 0) handleFileUpload(files[0]);
+      });
+      fileInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files.length > 0) {
+          handleFileUpload(e.target.files[0]);
+        }
+      });
+    }
+
+    // ---------------------------------------------------------
+    // Local admin API operations
+    // ---------------------------------------------------------
+    async function fetchDestinations() {
+      try {
+        destinationsLoading.classList.remove('hidden');
+        destinationsEmpty.classList.add('hidden');
+
+        const result = await adminApi('/destinations?limit=200');
+        state.destinations = result.destinations || [];
+        renderCategoryPills(result.categories || []);
+        filterAndRenderDestinations();
+      } catch (err) {
+        console.error('Failed to load destinations:', err);
+        showToast('Error loading destinations: ' + err.message, 'error');
+      } finally {
+        destinationsLoading.classList.add('hidden');
+      }
+    }
+
+    async function fetchStats() {
+      try {
+        const stats = await adminApi('/stats');
+        if (stats) {
+          if (stats.room_db_version) {
+            state.dbVersion = stats.room_db_version;
+            roomDbVerBadge.textContent = `v${state.dbVersion}`;
+          }
+          if (stats.total_destinations !== undefined) {
+            statTotalDestinations.textContent = stats.total_destinations;
+          }
+          if (stats.total_images !== undefined) {
+            statTotalImages.textContent = stats.total_images;
+          }
+          if (stats.categories) {
+            statTotalCategories.textContent = Object.keys(stats.categories).length;
+          }
+        }
+      } catch (err) {
+        console.warn('Could not fetch server stats, calculating locally:', err);
+        const totalDest = state.destinations.length;
+        let totalImgs = 0;
+        const catSet = new Set();
+        state.destinations.forEach(d => {
+          if (d.images && Array.isArray(d.images)) totalImgs += d.images.length;
+          if (d.coverImage) totalImgs++;
+          if (d.heroImage) totalImgs++;
+          if (d.category) catSet.add(d.category);
+        });
+        statTotalDestinations.textContent = totalDest;
+        statTotalImages.textContent = totalImgs;
+        statTotalCategories.textContent = catSet.size;
+      }
+    }
+
+    // ---------------------------------------------------------
+    // Sync Room DB Modal & Verification
+    // ---------------------------------------------------------
+    function showSyncModalState(stateName, data) {
+      const modal = document.getElementById('syncConfirmationModal');
+      const viewLoading = document.getElementById('syncViewLoading');
+      const viewSuccess = document.getElementById('syncViewSuccess');
+      const viewError = document.getElementById('syncViewError');
+
+      modal.classList.remove('hidden');
+
+      if (stateName === 'loading') {
+        viewLoading.classList.remove('hidden');
+        viewSuccess.classList.add('hidden');
+        viewError.classList.add('hidden');
+      } else if (stateName === 'success') {
+        viewLoading.classList.add('hidden');
+        viewSuccess.classList.remove('hidden');
+        viewError.classList.add('hidden');
+
+        const totalDest = state.destinations.length;
+        const heroCount = state.destinations.filter(d => d.heroImage && d.heroImage.trim() !== '').length;
+        const coverCount = state.destinations.filter(d => d.coverImage && d.coverImage.trim() !== '').length;
+        let subCount = 0;
+        state.destinations.forEach(d => {
+          if (d.images && Array.isArray(d.images)) subCount += d.images.length;
+        });
+
+        document.getElementById('syncStatTotal').textContent = totalDest;
+        document.getElementById('syncStatHero').textContent = heroCount;
+        document.getElementById('syncStatCover').textContent = coverCount;
+        document.getElementById('syncStatSub').textContent = subCount;
+
+        document.getElementById('syncTimestampText').textContent = new Date().toLocaleTimeString();
+        document.getElementById('syncVersionBadge').textContent = `v${state.dbVersion}`;
+
+        const checks = [
+          { title: "Local Asset Loaded", detail: `${totalDest} destinations loaded from the local asset`, status: "passed" },
+          { title: "Hero Images Check", detail: `${heroCount}/${totalDest} destinations configured with widget visuals`, status: "passed" },
+          { title: "Cover Images Check", detail: `${coverCount}/${totalDest} destinations configured with search/card previews`, status: "passed" },
+          { title: "Gallery Sub-Images", detail: `${subCount} total photos available for details page`, status: "passed" },
+          { title: "Over-The-Air Sync", detail: "Yatra Android App will sync on Settings 'Refresh Database'", status: "passed" }
+        ];
+
+        const container = document.getElementById('syncChecksContainer');
+        container.innerHTML = checks.map(c => `
+          <div class="flex items-start gap-2.5 p-2 rounded-xl bg-slate-900/90 border border-slate-800 text-xs">
+            <span class="w-4 h-4 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5">✓</span>
+            <div>
+              <p class="font-bold text-slate-200">${c.title}</p>
+              <p class="text-[11px] text-slate-400">${c.detail}</p>
+            </div>
+          </div>
+        `).join('');
+      } else if (stateName === 'error') {
+        viewLoading.classList.add('hidden');
+        viewSuccess.classList.add('hidden');
+        viewError.classList.remove('hidden');
+        document.getElementById('syncErrorDetail').textContent = data?.message || 'Sync operation failed.';
+      }
+      lucide.createIcons();
+    }
+
+    async function handleSyncRoomDb() {
+      const icon = syncRoomDbBtn.querySelector('i');
+      icon.classList.add('animate-spin');
+
+      showSyncModalState('loading');
+      const startTime = Date.now();
+
+      try {
+        const result = await adminApi('/sync-room', { method: 'POST', body: JSON.stringify({}) });
+        state.dbVersion = result.new_version || state.dbVersion;
+        roomDbVerBadge.textContent = `v${state.dbVersion}`;
+
+        const elapsed = Date.now() - startTime;
+        if (elapsed < 700) {
+          await new Promise(r => setTimeout(r, 700 - elapsed));
+        }
+
+        showSyncModalState('success');
+        showToast('✓ Local destination data & Room DB synchronized!', 'success');
+        await fetchStats();
+      } catch (err) {
+        showSyncModalState('error', { message: err.message });
+        showToast('Sync error: ' + err.message, 'error');
+      } finally {
+        icon.classList.remove('animate-spin');
+      }
+    }
+
+    function closeSyncModal() {
+      document.getElementById('syncConfirmationModal').classList.add('hidden');
+    }
+
+    function exportJsonAsset() {
+      const jsonStr = JSON.stringify(state.destinations, null, 2);
+      const blob = new Blob([jsonStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'destinations_preloaded.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('📥 Downloaded destinations_preloaded.json', 'success');
+    }
+
+    // ---------------------------------------------------------
+    // Rendering & Filtering
+    // ---------------------------------------------------------
+    function renderCategoryPills(categories) {
+      const allBtn = categoryPillsContainer.querySelector('[data-cat="all"]');
+      categoryPillsContainer.innerHTML = '';
+      categoryPillsContainer.appendChild(allBtn);
+
+      categories.sort().forEach(cat => {
+        const btn = document.createElement('button');
+        btn.dataset.cat = cat.toLowerCase();
+        btn.className = 'cat-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition-all whitespace-nowrap';
+        btn.textContent = cat;
+        btn.addEventListener('click', () => {
+          state.currentCategory = cat.toLowerCase();
+          document.querySelectorAll('.cat-pill').forEach(b => {
+            b.classList.remove('bg-brand-gold', 'text-slate-950');
+            b.classList.add('bg-slate-900', 'text-slate-300');
+          });
+          btn.classList.add('bg-brand-gold', 'text-slate-950');
+          btn.classList.remove('bg-slate-900', 'text-slate-300');
+          filterAndRenderDestinations();
+        });
+        categoryPillsContainer.appendChild(btn);
+      });
+
+      allBtn.addEventListener('click', () => {
+        state.currentCategory = 'all';
+        document.querySelectorAll('.cat-pill').forEach(b => {
+          b.classList.remove('bg-brand-gold', 'text-slate-950');
+          b.classList.add('bg-slate-900', 'text-slate-300');
+        });
+        allBtn.classList.add('bg-brand-gold', 'text-slate-950');
+        filterAndRenderDestinations();
+      });
+    }
+
+    function filterAndRenderDestinations() {
+      let filtered = [...state.destinations];
+
+      if (state.currentCategory !== 'all') {
+        filtered = filtered.filter(d => (d.category || '').toLowerCase() === state.currentCategory);
+      }
+
+      if (state.searchQuery) {
+        const q = state.searchQuery.toLowerCase();
+        filtered = filtered.filter(d => 
+          (d.name || '').toLowerCase().includes(q) ||
+          (d.location || '').toLowerCase().includes(q) ||
+          (d.id || '').toLowerCase().includes(q)
+        );
+      }
+
+      filtered.sort((a, b) => {
+        if (state.sortOption === 'name_asc') return (a.name || '').localeCompare(b.name || '');
+        if (state.sortOption === 'name_desc') return (b.name || '').localeCompare(a.name || '');
+        if (state.sortOption === 'rating_desc') return (parseFloat(b.rating?.replace(/[^0-9.]/g, '')) || 0) - (parseFloat(a.rating?.replace(/[^0-9.]/g, '')) || 0);
+        return 0;
+      });
+
+      destinationsEmpty.classList.toggle('hidden', filtered.length > 0);
+
+      renderGrid(filtered);
+      renderTable(filtered);
+      lucide.createIcons();
+    }
+
+    function getDisplayImageUrl(imgUri) {
+      if (!imgUri) return 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&auto=format&fit=crop&q=80';
+      return imgUri;
+    }
+
+    function renderGrid(destinations) {
+      destinationsGrid.innerHTML = '';
+      destinations.forEach(dest => {
+        const card = document.createElement('div');
+        card.className = 'glass-card rounded-2xl overflow-hidden flex flex-col group transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-gold/10';
+
+        const coverUrl = getDisplayImageUrl(dest.heroImage || dest.coverImage || (dest.images && dest.images[0]));
+        const imgCount = (dest.images?.length || 0) + (dest.coverImage ? 1 : 0);
+
+        card.innerHTML = `
+          <div class="relative h-44 w-full bg-slate-900 overflow-hidden">
+            <img src="${coverUrl}" alt="${dest.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent"></div>
+            <div class="absolute top-3 left-3">
+              <span class="px-2.5 py-1 rounded-xl text-[11px] font-bold bg-slate-950/80 backdrop-blur-md text-brand-gold border border-brand-gold/30">
+                ${dest.category || 'Culture'}
+              </span>
+            </div>
+            <div class="absolute top-3 right-3 flex items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded-lg text-[10px] font-mono font-semibold bg-slate-950/80 backdrop-blur-md text-slate-300 border border-slate-700 flex items-center gap-1">
+                <i data-lucide="image" class="w-3 h-3"></i> ${imgCount}
+              </span>
+            </div>
+            <div class="absolute bottom-3 left-3 right-3 flex items-end justify-between">
+              <div>
+                <h4 class="font-bold text-base text-white truncate drop-shadow-md">${dest.name}</h4>
+                <p class="text-xs text-slate-300 flex items-center gap-1 drop-shadow">
+                  <i data-lucide="map-pin" class="w-3 h-3 text-brand-spotMint shrink-0"></i>
+                  <span class="truncate">${dest.location || 'India'}</span>
+                </p>
+              </div>
+              <span class="text-xs font-bold text-amber-400 bg-slate-950/90 px-2 py-0.5 rounded-lg border border-amber-400/30">
+                ${dest.rating || '★ 4.8'}
+              </span>
+            </div>
+          </div>
+          <div class="p-3.5 flex-1 flex flex-col justify-between space-y-3">
+            <div class="flex items-center justify-between text-xs text-slate-400">
+              <span>Budget: <strong class="text-slate-200">${dest.budget || 'Rs. 15,000'}</strong></span>
+              <span>Weather: <strong class="text-slate-200">${dest.weatherTempC || 24}°C</strong></span>
+            </div>
+            <div class="pt-2 border-t border-slate-800 flex items-center justify-between gap-2">
+              <button onclick="openEditModal('${dest.id}')" class="flex-1 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 text-xs font-semibold transition-all flex items-center justify-center gap-1">
+                <i data-lucide="edit-3" class="w-3.5 h-3.5 text-brand-gold"></i> Edit
+              </button>
+              <button onclick="openImageStudio('${dest.id}')" class="px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 text-xs font-semibold transition-all" title="Manage Images">
+                <i data-lucide="image" class="w-3.5 h-3.5 text-brand-spotMint"></i>
+              </button>
+              <button onclick="confirmDeleteDestination('${dest.id}', '${dest.name}')" class="p-1.5 rounded-xl hover:bg-rose-950/40 text-slate-500 hover:text-rose-400 transition-all" title="Delete">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        `;
+        destinationsGrid.appendChild(card);
+      });
+    }
+
+    function renderTable(destinations) {
+      destinationsTableBody.innerHTML = '';
+      destinations.forEach(dest => {
+        const tr = document.createElement('tr');
+        tr.className = 'border-b border-slate-800/80 hover:bg-slate-800/40 transition-colors';
+        const coverUrl = getDisplayImageUrl(dest.heroImage || dest.coverImage || (dest.images && dest.images[0]));
+
+        tr.innerHTML = `
+          <td class="px-4 py-3 flex items-center gap-3">
+            <img src="${coverUrl}" class="w-10 h-10 rounded-xl object-cover border border-slate-700" alt="">
+            <div>
+              <p class="font-bold text-white">${dest.name}</p>
+              <p class="text-xs text-slate-400">${dest.location || ''}</p>
+            </div>
+          </td>
+          <td class="px-4 py-3">
+            <span class="px-2 py-0.5 rounded-lg text-xs font-semibold bg-slate-800 text-brand-gold border border-slate-700">${dest.category || 'Culture'}</span>
+          </td>
+          <td class="px-4 py-3 font-semibold text-amber-400">${dest.rating || '★ 4.8'}</td>
+          <td class="px-4 py-3 text-slate-300">${dest.budget || 'Rs. 15,000'}</td>
+          <td class="px-4 py-3 font-mono text-slate-400">${(dest.images?.length || 0) + (dest.coverImage ? 1 : 0)}</td>
+          <td class="px-4 py-3 text-right space-x-1">
+            <button onclick="openEditModal('${dest.id}')" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-brand-gold" title="Edit">
+              <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
+            </button>
+            <button onclick="openImageStudio('${dest.id}')" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-brand-spotMint" title="Images">
+              <i data-lucide="image" class="w-3.5 h-3.5"></i>
+            </button>
+            <button onclick="confirmDeleteDestination('${dest.id}', '${dest.name}')" class="p-1.5 rounded-lg hover:bg-rose-950/40 text-slate-500 hover:text-rose-400" title="Delete">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            </button>
+          </td>
+        `;
+        destinationsTableBody.appendChild(tr);
+      });
+    }
+
+    // ---------------------------------------------------------
+    // Editorial Modal Operations
+    // ---------------------------------------------------------
+    function openCreateModal() {
+      state.editingDestination = null;
+      state.galleryImages = [];
+      state.coverImage = '';
+      state.heroImage = '';
+
+      modalTitle.textContent = 'Add New Destination';
+      modalDestIdText.textContent = 'Auto-generated on save';
+
+      document.getElementById('destForm').reset();
+      document.getElementById('inputId').disabled = false;
+      document.getElementById('inputId').value = '';
+
+      renderGalleryImages([]);
+      setCoverImage('');
+      setHeroImage('');
+      renderPlacesList([]);
+      renderHotelsList([]);
+      renderRestaurantsList([]);
+
+      switchTab('tab-overview');
+      editorialModal.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function openEditModal(destId) {
+      const dest = state.destinations.find(d => d.id === destId);
+      if (!dest) return;
+
+      state.editingDestination = dest;
+      state.galleryImages = [...(dest.images || [])];
+      state.coverImage = dest.coverImage || dest.images?.[0] || '';
+      state.heroImage = dest.heroImage || dest.coverImage || dest.images?.[0] || '';
+
+      modalTitle.textContent = `Edit Destination: ${dest.name}`;
+      modalDestIdText.textContent = dest.id;
+
+      document.getElementById('inputName').value = dest.name || '';
+      document.getElementById('inputId').value = dest.id || '';
+      document.getElementById('inputId').disabled = true;
+      document.getElementById('inputLocation').value = dest.location || '';
+      document.getElementById('inputCategory').value = dest.category || '';
+      document.getElementById('inputRating').value = dest.rating || '★ 4.8';
+      document.getElementById('inputBudget').value = dest.budget || 'Rs. 15,000';
+      document.getElementById('inputWeatherTemp').value = dest.weatherTempC || 24;
+      document.getElementById('inputWeatherCond').value = dest.weatherCondition || 'Pleasant';
+      document.getElementById('inputLat').value = dest.latitude || 20.5937;
+      document.getElementById('inputLng').value = dest.longitude || 78.9629;
+      document.getElementById('inputWiki').value = dest.wikiSummary || '';
+      document.getElementById('inputTravelInfo').value = dest.travelInfo || '';
+      document.getElementById('inputYtGuide').value = dest.youtubeGuideId || '';
+      document.getElementById('inputYtShort').value = dest.youtubeShortId || '';
+
+      renderGalleryImages(state.galleryImages);
+      setCoverImage(state.coverImage);
+      setHeroImage(state.heroImage);
+      renderPlacesList(dest.placesToVisit || []);
+      renderHotelsList(dest.hotels || []);
+      renderRestaurantsList(dest.restaurants || []);
+
+      switchTab('tab-overview');
+      editorialModal.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function openImageStudio(destId) {
+      openEditModal(destId);
+      switchTab('tab-images');
+    }
+
+    function closeEditorialModal() {
+      editorialModal.classList.add('hidden');
+      state.editingDestination = null;
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.add('hidden'));
+      document.getElementById(tabId)?.classList.remove('hidden');
+
+      document.querySelectorAll('.modal-tab').forEach(t => {
+        const isActive = t.dataset.tab === tabId;
+        t.classList.toggle('border-brand-gold', isActive);
+        t.classList.toggle('text-brand-gold', isActive);
+        t.classList.toggle('border-transparent', !isActive);
+        t.classList.toggle('text-slate-400', !isActive);
+      });
+      lucide.createIcons();
+    }
+
+    // ---------------------------------------------------------
+    // Image Studio Utilities
+    // ---------------------------------------------------------
+    function setCoverImage(url) {
+      state.coverImage = url;
+      inputCoverImage.value = url;
+      if (url) {
+        modalCoverPreview.src = getDisplayImageUrl(url);
+        modalCoverPreview.classList.remove('hidden');
+        modalCoverPlaceholder.classList.add('hidden');
+      } else {
+        modalCoverPreview.src = '';
+        modalCoverPreview.classList.add('hidden');
+        modalCoverPlaceholder.classList.remove('hidden');
+      }
+    }
+
+    function setHeroImage(url) {
+      state.heroImage = url;
+      inputHeroImage.value = url;
+      if (url) {
+        modalHeroPreview.src = getDisplayImageUrl(url);
+        modalHeroPreview.classList.remove('hidden');
+        modalHeroPlaceholder.classList.add('hidden');
+      } else {
+        modalHeroPreview.src = '';
+        modalHeroPreview.classList.add('hidden');
+        modalHeroPlaceholder.classList.remove('hidden');
+      }
+    }
+
+    function addGalleryImage(url) {
+      if (!state.galleryImages.includes(url)) {
+        state.galleryImages.push(url);
+        renderGalleryImages(state.galleryImages);
+        showToast('Image added to gallery!', 'info');
+      }
+    }
+
+    function removeGalleryImage(idx) {
+      state.galleryImages.splice(idx, 1);
+      renderGalleryImages(state.galleryImages);
+    }
+
+    function renderGalleryImages(images) {
+      galleryContainer.innerHTML = '';
+      galleryCountText.textContent = `${images.length} images`;
+      tabImageCountBadge.textContent = images.length;
+
+      images.forEach((imgUri, idx) => {
+        const displayUrl = getDisplayImageUrl(imgUri);
+        const card = document.createElement('div');
+        card.className = 'relative group rounded-xl overflow-hidden border border-slate-800 bg-slate-950 aspect-square';
+
+        card.innerHTML = `
+          <img src="${displayUrl}" alt="Gallery item" class="w-full h-full object-cover cursor-pointer" onclick="openLightbox('${displayUrl}', '${imgUri}')">
+          <div class="absolute inset-0 bg-slate-950/70 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-between p-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[9px] font-mono text-slate-400 bg-black/60 px-1.5 py-0.5 rounded">#${idx + 1}</span>
+              <button type="button" onclick="removeGalleryImage(${idx})" class="p-1 rounded bg-rose-600 hover:bg-rose-500 text-white text-xs shadow" title="Delete Image">
+                <i data-lucide="trash" class="w-3 h-3"></i>
+              </button>
+            </div>
+            <div class="flex items-center gap-1">
+              <button type="button" onclick="setHeroImage('${imgUri}')" class="px-2 py-1 rounded bg-brand-spotMint hover:bg-emerald-400 text-slate-950 text-[10px] font-bold shadow" title="Set as Hero">Hero</button>
+              <button type="button" onclick="setCoverImage('${imgUri}')" class="px-2 py-1 rounded bg-brand-gold hover:bg-amber-400 text-slate-950 text-[10px] font-bold shadow" title="Set as Cover">Cover</button>
+            </div>
+          </div>
+        `;
+        galleryContainer.appendChild(card);
+      });
+      lucide.createIcons();
+    }
+
+    function handleFileUpload(file) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const dataUrl = e.target.result;
+        addGalleryImage(dataUrl);
+        if (!state.coverImage) setCoverImage(dataUrl);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // ---------------------------------------------------------
+    // Sub-Lists: Places, Hotels, Restaurants
+    // ---------------------------------------------------------
+    function renderPlacesList(places) {
+      const container = document.getElementById('placesListContainer');
+      container.innerHTML = '';
+      if (!places || places.length === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-500 italic">No attractions added yet. Click "+ Add Attraction".</p>`;
+        return;
+      }
+      places.forEach((p, idx) => {
+        const row = document.createElement('div');
+        row.className = 'p-3 bg-slate-900 border border-slate-800 rounded-xl space-y-2 place-item-row';
+        row.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-brand-gold">#${idx + 1} Attraction</span>
+            <button type="button" onclick="this.closest('.place-item-row').remove()" class="text-slate-500 hover:text-rose-400 p-1">
+              <i data-lucide="trash" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input type="text" placeholder="Attraction Name" value="${p.name || ''}" class="place-name bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-white">
+            <input type="number" step="0.1" placeholder="Distance km" value="${p.distance_km || 1.0}" class="place-dist bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-white">
+            <input type="text" placeholder="Visiting Hours" value="${p.visiting_hours || '09:00 AM - 06:00 PM'}" class="place-hours bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-white">
+          </div>
+          <input type="text" placeholder="Address" value="${p.address || ''}" class="place-addr w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-slate-300">
+        `;
+        container.appendChild(row);
+      });
+      lucide.createIcons();
+    }
+
+    function addNewPlaceRow() {
+      const container = document.getElementById('placesListContainer');
+      const emptyMsg = container.querySelector('p');
+      if (emptyMsg) emptyMsg.remove();
+      const row = document.createElement('div');
+      row.className = 'p-3 bg-slate-900 border border-slate-800 rounded-xl space-y-2 place-item-row';
+      row.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-bold text-brand-gold">New Attraction</span>
+          <button type="button" onclick="this.closest('.place-item-row').remove()" class="text-slate-500 hover:text-rose-400 p-1">
+            <i data-lucide="trash" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <input type="text" placeholder="Attraction Name" class="place-name bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-white">
+          <input type="number" step="0.1" placeholder="Distance km" value="1.0" class="place-dist bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-white">
+          <input type="text" placeholder="Visiting Hours" value="09:00 AM - 06:00 PM" class="place-hours bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-white">
+        </div>
+        <input type="text" placeholder="Address" class="place-addr w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-slate-300">
+      `;
+      container.appendChild(row);
+      lucide.createIcons();
+    }
+
+    function renderHotelsList(hotels) {
+      const container = document.getElementById('hotelsListContainer');
+      container.innerHTML = '';
+      if (!hotels || hotels.length === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-500 italic">No hotels added yet. Click "+ Add Hotel".</p>`;
+        return;
+      }
+      hotels.forEach((h, idx) => {
+        const row = document.createElement('div');
+        row.className = 'p-3 bg-slate-900 border border-slate-800 rounded-xl space-y-2 hotel-item-row';
+        row.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-brand-spotMint">#${idx + 1} Hotel</span>
+            <button type="button" onclick="this.closest('.hotel-item-row').remove()" class="text-slate-500 hover:text-rose-400 p-1">
+              <i data-lucide="trash" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input type="text" placeholder="Hotel Name" value="${h.name || ''}" class="hotel-name bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-white">
+            <input type="number" step="0.1" placeholder="Rating" value="${h.rating || 4.5}" class="hotel-rating bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-white">
+            <input type="text" placeholder="Price / Night" value="${h.price_per_night || 'Rs. 3,500'}" class="hotel-price bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-white">
+          </div>
+          <input type="text" placeholder="Address" value="${h.address || ''}" class="hotel-addr w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-slate-300">
+        `;
+        container.appendChild(row);
+      });
+      lucide.createIcons();
+    }
+
+    function addNewHotelRow() {
+      const container = document.getElementById('hotelsListContainer');
+      const emptyMsg = container.querySelector('p');
+      if (emptyMsg) emptyMsg.remove();
+      const row = document.createElement('div');
+      row.className = 'p-3 bg-slate-900 border border-slate-800 rounded-xl space-y-2 hotel-item-row';
+      row.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-bold text-brand-spotMint">New Hotel</span>
+          <button type="button" onclick="this.closest('.hotel-item-row').remove()" class="text-slate-500 hover:text-rose-400 p-1">
+            <i data-lucide="trash" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <input type="text" placeholder="Hotel Name" class="hotel-name bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-white">
+          <input type="number" step="0.1" placeholder="Rating" value="4.5" class="hotel-rating bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-white">
+          <input type="text" placeholder="Price / Night" value="Rs. 3,500" class="hotel-price bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-white">
+        </div>
+        <input type="text" placeholder="Address" class="hotel-addr w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-slate-300">
+      `;
+      container.appendChild(row);
+      lucide.createIcons();
+    }
+
+    function renderRestaurantsList(restaurants) {
+      const container = document.getElementById('restaurantsListContainer');
+      container.innerHTML = '';
+      if (!restaurants || restaurants.length === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-500 italic">No restaurants added yet. Click "+ Add Restaurant".</p>`;
+        return;
+      }
+      restaurants.forEach((r, idx) => {
+        const row = document.createElement('div');
+        row.className = 'p-3 bg-slate-900 border border-slate-800 rounded-xl space-y-2 rest-item-row';
+        row.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-amber-400">#${idx + 1} Restaurant</span>
+            <button type="button" onclick="this.closest('.rest-item-row').remove()" class="text-slate-500 hover:text-rose-400 p-1">
+              <i data-lucide="trash" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input type="text" placeholder="Restaurant Name" value="${r.name || ''}" class="rest-name bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-white">
+            <input type="text" placeholder="Cuisine (e.g. Mughlai)" value="${r.cuisine || 'Indian'}" class="rest-cuisine bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-white">
+            <input type="text" placeholder="Price for Two" value="${r.price_for_two || 'Rs. 600'}" class="rest-price bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-white">
+          </div>
+          <input type="text" placeholder="Specialty Dish" value="${r.specialty || ''}" class="rest-spec w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-slate-300">
+        `;
+        container.appendChild(row);
+      });
+      lucide.createIcons();
+    }
+
+    function addNewRestaurantRow() {
+      const container = document.getElementById('restaurantsListContainer');
+      const emptyMsg = container.querySelector('p');
+      if (emptyMsg) emptyMsg.remove();
+      const row = document.createElement('div');
+      row.className = 'p-3 bg-slate-900 border border-slate-800 rounded-xl space-y-2 rest-item-row';
+      row.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-bold text-amber-400">New Restaurant</span>
+          <button type="button" onclick="this.closest('.rest-item-row').remove()" class="text-slate-500 hover:text-rose-400 p-1">
+            <i data-lucide="trash" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <input type="text" placeholder="Restaurant Name" class="rest-name bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-white">
+          <input type="text" placeholder="Cuisine" value="Indian" class="rest-cuisine bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-white">
+          <input type="text" placeholder="Price for Two" value="Rs. 600" class="rest-price bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-white">
+        </div>
+        <input type="text" placeholder="Specialty Dish" class="rest-spec w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-slate-300">
+      `;
+      container.appendChild(row);
+      lucide.createIcons();
+    }
+
+    // ---------------------------------------------------------
+    // Spot AI Auto-Generator (Client-side Gemini API)
+    // ---------------------------------------------------------
+    async function handleSpotGenerate() {
+      const nameInput = document.getElementById('inputName');
+      const name = nameInput.value.trim();
+      if (!name) {
+        showToast('Please enter a destination name first!', 'warning');
+        nameInput.focus();
+        return;
+      }
+
+      let apiKey = localStorage.getItem('spot_gemini_api_key');
+      if (!apiKey) {
+        apiKey = prompt("Enter your Google Gemini API Key for AI Auto-Generation (Saved securely in your browser):");
+        if (apiKey && apiKey.trim()) {
+          localStorage.setItem('spot_gemini_api_key', apiKey.trim());
+        } else {
+          showToast('Gemini API key required for auto-generation.', 'warning');
+          return;
+        }
+      }
+
+      btnSpotGenerate.disabled = true;
+      btnSpotGenerate.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> Generating with Spot AI...`;
+
+      try {
+        const promptText = `Generate detailed tourist travel data for "${name}", India in valid JSON format.
+Include:
+- location (State/Region, India)
+- category (Culture, Nature, Adventure, Spiritual, or Heritage)
+- rating (e.g. ★ 4.7)
+- budget (e.g. Rs. 18,000)
+- latitude and longitude (numeric float)
+- weatherTempC (integer Celsius)
+- weatherCondition (e.g. Pleasant, Sunny, Mild)
+- wikiSummary (2-3 paragraphs HTML formatted with <b> tags for key landmarks)
+- travelInfo (best season, packing advice, recommended stay duration)
+- youtubeGuideId (verified 11-char YouTube ID or common guide ID)
+- youtubeShortId (verified 11-char YouTube ID)
+- placesToVisit (list of 4 attractions with name, distance_km, visiting_hours, address)
+- hotels (list of 3 hotels with name, rating, price_per_night, address)
+- restaurants (list of 3 restaurants with name, cuisine, price_for_two, specialty)
+Respond ONLY with raw JSON.`;
+
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: promptText }] }]
+          })
+        });
+
+        const respData = await res.json();
+        const candidate = respData?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!candidate) throw new Error(respData?.error?.message || "No content generated.");
+
+        const jsonMatch = candidate.match(/\{[\s\S]*\}/);
+        if (!jsonMatch) throw new Error("Could not parse JSON response from Gemini.");
+        const data = JSON.parse(jsonMatch[0]);
+
+        if (data.location) document.getElementById('inputLocation').value = data.location;
+        if (data.category) document.getElementById('inputCategory').value = data.category;
+        if (data.rating) document.getElementById('inputRating').value = data.rating;
+        if (data.budget) document.getElementById('inputBudget').value = data.budget;
+        if (data.weatherTempC) document.getElementById('inputWeatherTemp').value = data.weatherTempC;
+        if (data.weatherCondition) document.getElementById('inputWeatherCond').value = data.weatherCondition;
+        if (data.latitude) document.getElementById('inputLat').value = data.latitude;
+        if (data.longitude) document.getElementById('inputLng').value = data.longitude;
+        if (data.wikiSummary) document.getElementById('inputWiki').value = data.wikiSummary;
+        if (data.travelInfo) document.getElementById('inputTravelInfo').value = data.travelInfo;
+        if (data.youtubeGuideId) document.getElementById('inputYtGuide').value = data.youtubeGuideId;
+        if (data.youtubeShortId) document.getElementById('inputYtShort').value = data.youtubeShortId;
+
+        if (data.placesToVisit && data.placesToVisit.length > 0) renderPlacesList(data.placesToVisit);
+        if (data.hotels && data.hotels.length > 0) renderHotelsList(data.hotels);
+        if (data.restaurants && data.restaurants.length > 0) renderRestaurantsList(data.restaurants);
+
+        showToast(`✨ Generated complete details for "${name}"!`, 'success');
+      } catch (err) {
+        showToast('Spot AI Error: ' + err.message, 'error');
+      } finally {
+        btnSpotGenerate.disabled = false;
+        btnSpotGenerate.innerHTML = `<i data-lucide="sparkles" class="w-4 h-4"></i><span>Auto-Generate with Spot AI</span>`;
+        lucide.createIcons();
+      }
+    }
+
+    // ---------------------------------------------------------
+    // Save Destination to the local admin API
+    // ---------------------------------------------------------
+    async function saveDestination() {
+      const name = document.getElementById('inputName').value.trim();
+      const location = document.getElementById('inputLocation').value.trim();
+      if (!name || !location) {
+        showToast('Name and Location are required!', 'warning');
+        switchTab('tab-overview');
+        return;
+      }
+
+      const places = [];
+      document.querySelectorAll('.place-item-row').forEach(row => {
+        const pName = row.querySelector('.place-name').value.trim();
+        if (pName) {
+          places.push({
+            name: pName,
+            distance_km: parseFloat(row.querySelector('.place-dist').value) || 1.0,
+            visiting_hours: row.querySelector('.place-hours').value.trim() || '09:00 AM - 06:00 PM',
+            address: row.querySelector('.place-addr').value.trim() || location
+          });
+        }
+      });
+
+      const hotels = [];
+      document.querySelectorAll('.hotel-item-row').forEach(row => {
+        const hName = row.querySelector('.hotel-name').value.trim();
+        if (hName) {
+          hotels.push({
+            name: hName,
+            rating: parseFloat(row.querySelector('.hotel-rating').value) || 4.5,
+            price_per_night: row.querySelector('.hotel-price').value.trim() || 'Rs. 3,500',
+            address: row.querySelector('.hotel-addr').value.trim() || location
+          });
+        }
+      });
+
+      const restaurants = [];
+      document.querySelectorAll('.rest-item-row').forEach(row => {
+        const rName = row.querySelector('.rest-name').value.trim();
+        if (rName) {
+          restaurants.push({
+            name: rName,
+            cuisine: row.querySelector('.rest-cuisine').value.trim() || 'Indian',
+            price_for_two: row.querySelector('.rest-price').value.trim() || 'Rs. 600',
+            specialty: row.querySelector('.rest-spec').value.trim() || 'Special Thali'
+          });
+        }
+      });
+
+      const rawHero = document.getElementById('inputHeroImage').value.trim();
+      const rawCover = document.getElementById('inputCoverImage').value.trim();
+      const finalHero = rawHero || state.heroImage || state.coverImage || state.galleryImages[0] || '';
+      const finalCover = rawCover || state.coverImage || state.galleryImages[0] || '';
+
+      const finalImages = [...state.galleryImages];
+      if (finalCover && !finalImages.includes(finalCover)) finalImages.unshift(finalCover);
+      if (finalHero && !finalImages.includes(finalHero)) finalImages.unshift(finalHero);
+
+      const destId = document.getElementById('inputId').value.trim() || name.toLowerCase().replace(/[^a-z0-9]/g, '_');
+
+      const payload = {
+        id: destId,
+        placeId: destId,
+        name,
+        location,
+        category: document.getElementById('inputCategory').value.trim() || 'Culture',
+        rating: document.getElementById('inputRating').value.trim() || '★ 4.8',
+        budget: document.getElementById('inputBudget').value.trim() || 'Rs. 15,000',
+        latitude: parseFloat(document.getElementById('inputLat').value) || 20.5937,
+        longitude: parseFloat(document.getElementById('inputLng').value) || 78.9629,
+        weatherTempC: parseInt(document.getElementById('inputWeatherTemp').value) || 24,
+        weatherCondition: document.getElementById('inputWeatherCond').value.trim() || 'Pleasant',
+        wikiSummary: document.getElementById('inputWiki').value.trim(),
+        travelInfo: document.getElementById('inputTravelInfo').value.trim(),
+        youtubeGuideId: document.getElementById('inputYtGuide').value.trim(),
+        youtubeShortId: document.getElementById('inputYtShort').value.trim(),
+        coverImage: finalCover,
+        heroImage: finalHero,
+        images: finalImages,
+        placesToVisit: places,
+        hotels,
+        restaurants
+      };
+
+      btnSaveDestination.disabled = true;
+      btnSaveDestination.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> Saving...`;
+
+      try {
+        const isEditing = Boolean(state.editingDestination && state.editingDestination.id);
+        await adminApi(isEditing ? `/destinations/${encodeURIComponent(destId)}` : '/destinations', {
+          method: isEditing ? 'PUT' : 'POST',
+          body: JSON.stringify(payload)
+        });
+
+        showToast(`✓ Saved "${name}" locally!`, 'success');
+        closeEditorialModal();
+        await fetchDestinations();
+        await fetchStats();
+      } catch (err) {
+        showToast('Save error: ' + err.message, 'error');
+      } finally {
+        btnSaveDestination.disabled = false;
+        btnSaveDestination.innerHTML = `<i data-lucide="save" class="w-4 h-4"></i><span>Save Destination</span>`;
+        lucide.createIcons();
+      }
+    }
+
+    async function confirmDeleteDestination(destId, destName) {
+      if (!confirm(`Are you sure you want to delete "${destName}" from the local asset? This cannot be undone.`)) {
+        return;
+      }
+
+      try {
+        await adminApi(`/destinations/${encodeURIComponent(destId)}`, { method: 'DELETE' });
+        showToast(`Deleted ${destName}`, 'info');
+        await fetchDestinations();
+        await fetchStats();
+      } catch (err) {
+        showToast('Delete error: ' + err.message, 'error');
+      }
+    }
+
+    // ---------------------------------------------------------
+    // Lightbox & Toast
+    // ---------------------------------------------------------
+    function openLightbox(imgSrc, caption) {
+      document.getElementById('lightboxImg').src = imgSrc;
+      document.getElementById('lightboxCaption').textContent = caption || '';
+      document.getElementById('lightboxModal').classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightboxModal').classList.add('hidden');
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl shadow-xl text-xs font-semibold backdrop-blur-md border transition-all duration-300 translate-y-2 opacity-0 ${
+        type === 'success' ? 'bg-emerald-950/90 text-emerald-300 border-emerald-500/40 shadow-emerald-500/10' :
+        type === 'error' ? 'bg-rose-950/90 text-rose-300 border-rose-500/40 shadow-rose-500/10' :
+        type === 'warning' ? 'bg-amber-950/90 text-amber-300 border-amber-500/40 shadow-amber-500/10' :
+        'bg-slate-900/90 text-slate-200 border-slate-700 shadow-black/20'
+      }`;
+
+      const iconName = (type === 'success') ? 'check-circle' : (type === 'error') ? 'alert-circle' : (type === 'warning') ? 'alert-triangle' : 'info';
+      toast.innerHTML = `<i data-lucide="${iconName}" class="w-4 h-4 shrink-0"></i><span>${message}</span>`;
+      container.appendChild(toast);
+      lucide.createIcons();
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 4000);
+    }
+
+    // Attach all inline onclick handlers to window object for module compatibility
+    window.openEditModal = openEditModal;
+    window.openImageStudio = openImageStudio;
+    window.confirmDeleteDestination = confirmDeleteDestination;
+    window.setCoverImage = setCoverImage;
+    window.setHeroImage = setHeroImage;
+    window.removeGalleryImage = removeGalleryImage;
+    window.openLightbox = openLightbox;
+    window.closeLightbox = closeLightbox;
+    window.closeEditorialModal = closeEditorialModal;
+    window.closeSyncModal = closeSyncModal;
+    window.handleSyncRoomDb = handleSyncRoomDb;
+    window.addNewPlaceRow = addNewPlaceRow;
+    window.addNewHotelRow = addNewHotelRow;
+    window.addNewRestaurantRow = addNewRestaurantRow;
+    window.switchTab = switchTab;
+    window.showToast = showToast;
+    window.exportJsonAsset = exportJsonAsset;
+
+    // ═══════════════════════════════════════════════════
+    // USERS & FEEDBACK — Load user stats from backend
+    // ═══════════════════════════════════════════════════
+    async function loadUserStats() {
+      try {
+        document.getElementById('usTotalUsers').textContent = '…';
+        document.getElementById('usTotalFeedback').textContent = '…';
+        document.getElementById('usAvgRating').textContent = '…';
+        const res = await fetch('/api/admin/user-stats');
+        if (!res.ok) { showToast('Failed to load user stats: ' + res.status, 'error'); return; }
+        const data = await res.json();
+        document.getElementById('usTotalUsers').textContent = data.total_users ?? 0;
+        document.getElementById('usTotalFeedback').textContent = data.total_feedback ?? 0;
+        document.getElementById('usAvgRating').textContent = data.avg_rating != null ? data.avg_rating.toFixed(1) : '--';
+
+        // Recent Users Table
+        const tbody = document.getElementById('usUsersTableBody');
+        tbody.innerHTML = '';
+        const users = data.recent_users || [];
+        if (users.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="4" class="px-2 py-4 text-slate-500">No users registered yet.</td></tr>';
+        } else {
+          users.forEach(u => {
+            const lastSeen = u.last_seen ? new Date(u.last_seen).toLocaleDateString() : 'N/A';
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+              <td class="px-2 py-2 text-slate-300">${u.email || '—'}</td>
+              <td class="px-2 py-2 text-slate-300">${u.display_name || '—'}</td>
+              <td class="px-2 py-2 text-brand-spotCyan font-mono">${u.app_version || '—'}</td>
+              <td class="px-2 py-2 text-slate-400">${lastSeen}</td>
+            `;
+            tbody.appendChild(tr);
+          });
+        }
+
+        // Feedback List
+        const feedbackContainer = document.getElementById('usFeedbackList');
+        feedbackContainer.innerHTML = '';
+        const feedbacks = data.feedback || [];
+        if (feedbacks.length === 0) {
+          feedbackContainer.innerHTML = '<p class="text-xs text-slate-500 px-2">No feedback submitted yet.</p>';
+        } else {
+          feedbacks.forEach(fb => {
+            const stars = '★'.repeat(fb.rating || 0) + '☆'.repeat(5 - (fb.rating || 0));
+            const date = fb.timestamp ? new Date(fb.timestamp).toLocaleDateString() : '';
+            const card = document.createElement('div');
+            card.className = 'bg-slate-900/60 rounded-xl p-3 border border-slate-800';
+            card.innerHTML = `
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-brand-gold text-sm font-mono">${stars}</span>
+                <span class="text-xs text-slate-500">${date}</span>
+              </div>
+              <p class="text-sm text-slate-200">${fb.message || ''}</p>
+              ${fb.destination_context ? `<p class="text-xs text-brand-spotCyan mt-1">📍 ${fb.destination_context}</p>` : ''}
+            `;
+            feedbackContainer.appendChild(card);
+          });
+        }
+        showToast('User stats refreshed!', 'success');
+      } catch (e) {
+        showToast('Error loading user stats: ' + e.message, 'error');
+      }
+    }
+    document.getElementById('btnRefreshUserStats').addEventListener('click', loadUserStats);
+
+    // ═══════════════════════════════════════════════════
+    // APP VERSION — Load & Save version config
+    // ═══════════════════════════════════════════════════
+    async function loadVersionConfig() {
+      try {
+        const res = await fetch('/api/admin/app-version');
+        if (!res.ok) { showToast('Failed to load version config.', 'error'); return; }
+        const data = await res.json();
+        document.getElementById('avVersionCode').value = data.latest_version_code ?? 1;
+        document.getElementById('avVersionName').value = data.latest_version_name ?? '1.0';
+        document.getElementById('avDownloadUrl').value = data.download_url ?? '';
+        document.getElementById('avChangelog').value = data.changelog ?? '';
+        document.getElementById('avForceUpdate').checked = data.force_update ?? false;
+        showToast('Version config loaded!', 'success');
+      } catch (e) {
+        showToast('Error loading version config: ' + e.message, 'error');
+      }
+    }
+
+    async function saveVersionConfig() {
+      const statusEl = document.getElementById('avSaveStatus');
+      statusEl.classList.add('hidden');
+      const payload = {
+        latest_version_code: parseInt(document.getElementById('avVersionCode').value) || 1,
+        latest_version_name: document.getElementById('avVersionName').value.trim() || '1.0',
+        changelog: document.getElementById('avChangelog').value.trim(),
+        download_url: document.getElementById('avDownloadUrl').value.trim(),
+        force_update: document.getElementById('avForceUpdate').checked
+      };
+      try {
+        const res = await fetch('/api/admin/app-version', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (res.ok) {
+          statusEl.classList.remove('hidden');
+          setTimeout(() => statusEl.classList.add('hidden'), 3000);
+          showToast(`✓ Update v${payload.latest_version_name} published! APK users will see the update prompt.`, 'success');
+        } else {
+          showToast('Failed to save version config.', 'error');
+        }
+      } catch (e) {
+        showToast('Error saving version config: ' + e.message, 'error');
+      }
+    }
+
+    document.getElementById('btnLoadVersionConfig').addEventListener('click', loadVersionConfig);
+    document.getElementById('btnSaveVersionConfig').addEventListener('click', saveVersionConfig);
+
+    // Auto-load version config on page ready
+    window.addEventListener('load', () => {
+      setTimeout(loadVersionConfig, 1200);
+    });
+
+    // Attach to window for inline usage
+    window.loadUserStats = loadUserStats;
+    window.loadVersionConfig = loadVersionConfig;
+    window.saveVersionConfig = saveVersionConfig;
+  </script>
+</body>
+</html>

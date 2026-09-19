@@ -78,7 +78,7 @@ def test_admin():
     res = client.get("/admin")
     assert res.status_code == 200
     assert "YATRA" in res.text
-    assert "SPOT AI ADMIN" in res.text
+    assert "SPOT AI" in res.text
     assert "syncConfirmationModal" in res.text
     print(f"Admin HTML served successfully ({len(res.text)} bytes).")
 
