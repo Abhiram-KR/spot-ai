@@ -6,3 +6,4 @@ wikipedia
 python-dotenv
 firebase-admin
 hai
+python-multipart

@@ -1,7 +1,7 @@
 import hashlib
 import os
 import secrets
-from fastapi import Cookie, Depends, FastAPI, Form, HTTPException, Query, Request, status
+from fastapi import Cookie, Depends, FastAPI, HTTPException, Query, Request, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
 from pydantic import BaseModel
@@ -115,7 +115,21 @@ def admin_portal(request: Request, admin_session: str | None = Cookie(default=No
     return "<h3>Admin Portal HTML file not found.</h3>"
 
 @app.post("/admin/login")
-def admin_login(response_obj: RedirectResponse = None, password: str = Form(...)):
+async def admin_login(request: Request):
+    password = ""
+    try:
+        content_type = request.headers.get("content-type", "")
+        if "json" in content_type:
+            data = await request.json()
+            password = data.get("password", "")
+        else:
+            body = await request.body()
+            from urllib.parse import parse_qs
+            parsed = parse_qs(body.decode("utf-8", errors="ignore"))
+            password = parsed.get("password", [""])[0]
+    except Exception:
+        password = ""
+
     pwd_hash = hashlib.sha256(password.encode()).hexdigest()
     if pwd_hash == ADMIN_PASSWORD_HASH:
         token = secrets.token_urlsafe(32)
