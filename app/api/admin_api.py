@@ -80,16 +80,31 @@ def sync_destination_to_firestore(dest: dict, delete: bool = False) -> bool:
 
 router = APIRouter(prefix="/api/admin", tags=["Admin Portal"])
 
-# Paths to Android Project
-DESTINATIONS_PATH = r"c:\Users\Abhiram KR\AndroidStudioProjects\Yatra\app\src\main\assets\destinations_preloaded.json"
-DRAWABLE_DIR = r"c:\Users\Abhiram KR\AndroidStudioProjects\Yatra\app\src\main\res\drawable"
-ASSETS_IMAGES_DIR = r"c:\Users\Abhiram KR\AndroidStudioProjects\Yatra\app\src\main\assets\images"
+# Paths to Android Project & Bundled Cloud Storage
+LOCAL_DESTINATIONS_PATH = r"c:\Users\Abhiram KR\AndroidStudioProjects\Yatra\app\src\main\assets\destinations_preloaded.json"
+BUNDLED_DESTINATIONS_PATH = os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "data", "destinations_preloaded.json"))
+
+LOCAL_DRAWABLE_DIR = r"c:\Users\Abhiram KR\AndroidStudioProjects\Yatra\app\src\main\res\drawable"
+LOCAL_ASSETS_IMAGES_DIR = r"c:\Users\Abhiram KR\AndroidStudioProjects\Yatra\app\src\main\assets\images"
 DATABASE_JAVA_PATH = r"c:\Users\Abhiram KR\AndroidStudioProjects\Yatra\app\src\main\java\com\echo\yatra\database\DestinationDatabase.java"
 VERSION_CONFIG_PATH = os.path.join(os.path.dirname(__file__), "..", "..", "version_config.json")
 
-# Ensure directories exist
-os.makedirs(DRAWABLE_DIR, exist_ok=True)
-os.makedirs(ASSETS_IMAGES_DIR, exist_ok=True)
+def get_destinations_path() -> str:
+    if os.path.exists(LOCAL_DESTINATIONS_PATH):
+        return LOCAL_DESTINATIONS_PATH
+    return BUNDLED_DESTINATIONS_PATH
+
+DESTINATIONS_PATH = get_destinations_path()
+DRAWABLE_DIR = LOCAL_DRAWABLE_DIR
+ASSETS_IMAGES_DIR = LOCAL_ASSETS_IMAGES_DIR
+
+# Ensure directories exist safely
+try:
+    if os.name == 'nt' and os.path.exists(os.path.dirname(LOCAL_DRAWABLE_DIR)):
+        os.makedirs(LOCAL_DRAWABLE_DIR, exist_ok=True)
+        os.makedirs(LOCAL_ASSETS_IMAGES_DIR, exist_ok=True)
+except Exception:
+    pass
 
 geocoding_client = GeocodingClient()
 enrichment_service = LocationEnrichmentService()
@@ -100,25 +115,60 @@ enrichment_service = LocationEnrichmentService()
 # ---------------------------------------------------------
 
 def load_destinations() -> List[Dict[str, Any]]:
-    if not os.path.exists(DESTINATIONS_PATH):
-        return []
-    try:
-        with open(DESTINATIONS_PATH, "r", encoding="utf-8") as f:
-            return json.load(f)
-    except Exception as e:
-        print(f"Error reading destinations file: {e}")
-        return []
+    # 1. First, check if Firestore has live destinations in cloud
+    if FIRESTORE_AVAILABLE:
+        try:
+            db = _get_firestore()
+            if db:
+                docs = list(db.collection("destinations").stream())
+                if docs and len(docs) > 0:
+                    return [{"id": d.id, **d.to_dict()} for d in docs]
+        except Exception as e:
+            print(f"Firestore load destinations check: {e}")
+
+    # 2. Read from JSON file (bundled in repo on cloud or local on PC)
+    active_path = get_destinations_path()
+    if os.path.exists(active_path):
+        try:
+            with open(active_path, "r", encoding="utf-8") as f:
+                data = json.load(f)
+                if data:
+                    return data
+        except Exception as e:
+            print(f"Error reading destinations file ({active_path}): {e}")
+
+    # 3. Fallback: check bundled path explicitly
+    if os.path.exists(BUNDLED_DESTINATIONS_PATH):
+        try:
+            with open(BUNDLED_DESTINATIONS_PATH, "r", encoding="utf-8") as f:
+                return json.load(f)
+        except Exception as e:
+            print(f"Error reading bundled destinations: {e}")
+
+    return []
 
 
 def save_destinations(destinations: List[Dict[str, Any]]) -> bool:
+    saved = False
+    # 1. Always save to bundled path in app/data
     try:
-        os.makedirs(os.path.dirname(DESTINATIONS_PATH), exist_ok=True)
-        with open(DESTINATIONS_PATH, "w", encoding="utf-8") as f:
+        os.makedirs(os.path.dirname(BUNDLED_DESTINATIONS_PATH), exist_ok=True)
+        with open(BUNDLED_DESTINATIONS_PATH, "w", encoding="utf-8") as f:
             json.dump(destinations, f, indent=2, ensure_ascii=False)
-        return True
+        saved = True
     except Exception as e:
-        print(f"Error writing destinations file: {e}")
-        return False
+        print(f"Error writing bundled destinations file: {e}")
+
+    # 2. If running locally on PC, also write to Android assets directory
+    if os.path.exists(os.path.dirname(LOCAL_DESTINATIONS_PATH)):
+        try:
+            with open(LOCAL_DESTINATIONS_PATH, "w", encoding="utf-8") as f:
+                json.dump(destinations, f, indent=2, ensure_ascii=False)
+            saved = True
+        except Exception as e:
+            print(f"Error writing local destinations file: {e}")
+
+    return saved
 
 
 def get_current_room_db_version() -> int:
@@ -722,6 +772,19 @@ def sync_room_database():
     new_version = bump_room_db_version()
     current_time_str = time.strftime("%Y-%m-%d %H:%M:%S")
 
+    # Sync all to Firestore so live updates push to cloud
+    firestore_count = 0
+    if FIRESTORE_AVAILABLE:
+        try:
+            db = _get_firestore()
+            if db:
+                for d in destinations:
+                    if d.get("id"):
+                        db.collection("destinations").document(d["id"]).set(d)
+                        firestore_count += 1
+        except Exception as e:
+            print(f"Firestore bulk sync in sync_room: {e}")
+
     return {
         "success": True,
         "message": f"Room Database successfully verified and synchronized! Bumped to Version {new_version}.",
@@ -742,6 +805,22 @@ def sync_room_database():
             {"title": "Room Schema Version", "detail": f"DestinationDatabase.java version bumped to {new_version} for automatic reseed", "status": "passed"}
         ]
     }
+
+
+@router.post("/sync-all-to-firestore", tags=["Admin Portal"])
+def sync_all_to_firestore():
+    """Bulk uploads all 92 bundled destinations to Firestore 'destinations' collection."""
+    destinations = load_destinations()
+    count = 0
+    if FIRESTORE_AVAILABLE:
+        db = _get_firestore()
+        if db:
+            for d in destinations:
+                if d.get("id"):
+                    db.collection("destinations").document(d["id"]).set(d)
+                    count += 1
+            return {"success": True, "count": count, "message": f"Successfully synced {count} destinations to Firestore!"}
+    raise HTTPException(status_code=500, detail="Firestore is not available.")
 
 
 # ---------------------------------------------------------

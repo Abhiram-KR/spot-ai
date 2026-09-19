@@ -3,5 +3,6 @@ __pycache__/
 *.py[cod]
 .env
 service-account*.json
-data/
+/data/
+!app/data/
 travel_history.db
