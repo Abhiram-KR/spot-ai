@@ -83,6 +83,9 @@ class LocationEnrichmentService:
             html_desc += f"<b>Overview & History:</b><br/>{bold_important(summary_text)}"
             
             bolded_wiki = html_desc
+        except Exception:
+            bolded_wiki = None
+
         # Fetch destination cover photo from Pixabay or Wikipedia
         cover_image = None
         try:
