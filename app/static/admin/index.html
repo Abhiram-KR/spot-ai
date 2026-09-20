@@ -1095,7 +1095,7 @@
     function renderGridView(list) {
       destinationsGrid.innerHTML = '';
       list.forEach(dest => {
-        const cover = getDisplayImageUrl(dest.coverImage || dest.heroImage || dest.images?.[0] || '');
+        const cover = getDisplayImageUrl(dest.heroImage || dest.coverImage || dest.images?.[0] || '');
         const card = document.createElement('div');
         card.className = 'glass-panel glass-panel-hover rounded-2xl overflow-hidden flex flex-col group';
         card.innerHTML = `
@@ -1151,7 +1151,7 @@
     function renderTableView(list) {
       destinationsTableBody.innerHTML = '';
       list.forEach(dest => {
-        const cover = getDisplayImageUrl(dest.coverImage || dest.heroImage || dest.images?.[0] || '');
+        const cover = getDisplayImageUrl(dest.heroImage || dest.coverImage || dest.images?.[0] || '');
         const tr = document.createElement('tr');
         tr.className = 'hover:bg-white/5 transition-all';
         tr.innerHTML = `
