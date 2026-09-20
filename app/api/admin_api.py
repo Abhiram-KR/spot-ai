@@ -827,17 +827,45 @@ def sync_all_to_firestore():
 # App Version Management
 # ---------------------------------------------------------
 
+def sync_version_to_firestore(config: dict) -> bool:
+    """Persist version configuration to Cloud Firestore so it survives Render ephemeral restarts."""
+    if not FIRESTORE_AVAILABLE:
+        return False
+    db = _get_firestore()
+    if db is None:
+        return False
+    try:
+        doc_ref = db.collection("app_config").document("app_version")
+        doc_ref.set(config)
+        return True
+    except Exception as e:
+        print(f"Firestore version sync error: {e}")
+        return False
+
 @router.get("/app-version", tags=["App Version"])
 def get_app_version():
     """Returns the latest app version info for in-app update checking."""
+    # 1. Try local JSON config file
     try:
         norm_path = os.path.normpath(VERSION_CONFIG_PATH)
         if os.path.exists(norm_path):
             with open(norm_path, "r", encoding="utf-8") as f:
                 data = json.load(f)
-            return data
+                if data and data.get("latest_version_name"):
+                    return data
     except Exception as e:
-        print(f"Error reading version config: {e}")
+        print(f"Error reading version config file: {e}")
+
+    # 2. Try Firestore fallback if local file not found or reset
+    db = _get_firestore()
+    if db is not None:
+        try:
+            doc = db.collection("app_config").document("app_version").get()
+            if doc.exists:
+                return doc.to_dict()
+        except Exception as e:
+            print(f"Error reading version config from Firestore: {e}")
+
     # Default fallback
     return {
         "latest_version_code": 1,
@@ -850,14 +878,19 @@ def get_app_version():
 @router.post("/app-version", tags=["App Version"])
 def update_app_version(payload: AppVersionConfig):
     """Update the app version config (called from admin portal)."""
+    cfg = payload.dict()
+    # Save to local file
     try:
         norm_path = os.path.normpath(VERSION_CONFIG_PATH)
         os.makedirs(os.path.dirname(norm_path), exist_ok=True)
         with open(norm_path, "w", encoding="utf-8") as f:
-            json.dump(payload.dict(), f, indent=2)
-        return {"success": True, "message": "Version config updated successfully.", "config": payload.dict()}
+            json.dump(cfg, f, indent=2)
     except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Failed to save version config: {e}")
+        print(f"Warning: Failed to save version config to file: {e}")
+
+    # Sync to Cloud Firestore for persistent cloud state
+    sync_version_to_firestore(cfg)
+    return {"success": True, "message": "Version config updated successfully.", "config": cfg}
 
 # ---------------------------------------------------------
 # Static Media Preview Route

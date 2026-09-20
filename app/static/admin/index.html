@@ -499,7 +499,7 @@
               Latest Version Code <span class="text-slate-500">(integer, e.g. 2)</span>
             </label>
             <input type="number" id="avVersionCode" min="1" placeholder="2" class="w-full glass-input rounded-xl px-3.5 py-2.5 text-xs text-white">
-            <p class="text-[11px] text-slate-500 mt-1">Must be higher than the user's current version (current: 1).</p>
+            <p class="text-[11px] text-slate-500 mt-1">Increment integer (e.g. 4) or bump Version Name (e.g. 1.1.5) so users' apps detect the release.</p>
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-300 mb-1.5">
@@ -1766,11 +1766,18 @@
     async function saveVersionConfig() {
       const statusEl = document.getElementById('avSaveStatus');
       statusEl.classList.add('hidden');
+      let rawUrl = document.getElementById('avDownloadUrl').value.trim();
+      // Auto convert Google drive view URLs to direct download
+      const driveMatch = rawUrl.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (driveMatch) {
+        rawUrl = `https://drive.google.com/uc?export=download&id=${driveMatch[1]}`;
+        document.getElementById('avDownloadUrl').value = rawUrl;
+      }
       const payload = {
         latest_version_code: parseInt(document.getElementById('avVersionCode').value) || 2,
         latest_version_name: document.getElementById('avVersionName').value.trim() || '1.1',
         changelog: document.getElementById('avChangelog').value.trim(),
-        download_url: document.getElementById('avDownloadUrl').value.trim(),
+        download_url: rawUrl,
         force_update: document.getElementById('avForceUpdate').checked
       };
 

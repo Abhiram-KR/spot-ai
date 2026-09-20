@@ -52,6 +52,16 @@ app.include_router(admin_router)
 app.include_router(offline_router, prefix="/spot/offline")   # SPOT Offline AI routes
 app.include_router(user_stats_router)  # User registration & feedback
 
+@app.get("/api/app-version", tags=["App Version"])
+def get_app_version_alias():
+    from app.api.admin_api import get_app_version
+    return get_app_version()
+
+@app.post("/api/app-version", tags=["App Version"])
+def update_app_version_alias(payload: dict):
+    from app.api.admin_api import update_app_version, AppVersionConfig
+    return update_app_version(AppVersionConfig(**payload))
+
 ADMIN_HTML_PATH = os.path.join(os.path.dirname(__file__), "static", "admin", "index.html")
 ADMIN_LOGO_PATH = os.path.join(os.path.dirname(__file__), "static", "admin", "yatra_logo.png")
 

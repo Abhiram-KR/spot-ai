@@ -1,7 +1,7 @@
 {
-  "latest_version_code": 1,
-  "latest_version_name": "1.0",
-  "changelog": "Initial release.",
-  "download_url": "",
+  "latest_version_code": 3,
+  "latest_version_name": "1.1.5",
+  "changelog": "Initial release test.",
+  "download_url": "https://drive.google.com/uc?export=download&id=1SvEi9XIk5CdL8lEqSfm1THCHSIcghr_n",
   "force_update": false
 }
