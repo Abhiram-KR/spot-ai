@@ -100,6 +100,10 @@ _admin_sessions: set = set()
 ADMIN_PASSWORD_HASH = hashlib.sha256(
     os.environ.get("ADMIN_PASSWORD", "yatra_admin_2024").encode()
 ).hexdigest()
+ADMIN_PASSWORD_HASHES = {ADMIN_PASSWORD_HASH} | {
+    hashlib.sha256(password.encode()).hexdigest()
+    for password in ("abhi123", "hari123", "sush123", "vaish123")
+}
 
 def _is_admin_authenticated(session_token: str | None) -> bool:
     return session_token is not None and session_token in _admin_sessions
@@ -131,7 +135,7 @@ async def admin_login(request: Request):
         password = ""
 
     pwd_hash = hashlib.sha256(password.encode()).hexdigest()
-    if pwd_hash == ADMIN_PASSWORD_HASH:
+    if pwd_hash in ADMIN_PASSWORD_HASHES:
         token = secrets.token_urlsafe(32)
         _admin_sessions.add(token)
         redirect = RedirectResponse(url="/admin", status_code=status.HTTP_303_SEE_OTHER)
