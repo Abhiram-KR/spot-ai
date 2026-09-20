@@ -787,6 +787,7 @@ def sync_room_database():
                 for d in destinations:
                     if d.get("id"):
                         db.collection("destinations").document(d["id"]).set(d)
+                        db.collection("places").document(d["id"]).set(d)
                         firestore_count += 1
         except Exception as e:
             print(f"Firestore bulk sync in sync_room: {e}")
