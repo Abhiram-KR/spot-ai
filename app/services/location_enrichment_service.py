@@ -8,6 +8,7 @@ from urllib.parse import quote_plus
 from app.connectors.places_client import PlacesClient
 from app.connectors.weather_client import WeatherClient
 from app.connectors.youtube_client import YouTubeClient
+from app.connectors.pixabay_client import PixabayClient
 from app.config import GEOAPIFY_API_KEY, OPENWEATHER_API_KEY
 import wikipedia
 import re
@@ -29,6 +30,7 @@ class LocationEnrichmentService:
         self.weather_client = WeatherClient()
         self.places_client = PlacesClient()
         self.youtube_client = YouTubeClient()
+        self.pixabay_client = PixabayClient()
 
     def get_live_info(self, name: str, latitude: float | None, longitude: float | None) -> dict:
         video_query = quote_plus(f"{name} travel guide")
@@ -81,8 +83,27 @@ class LocationEnrichmentService:
             html_desc += f"<b>Overview & History:</b><br/>{bold_important(summary_text)}"
             
             bolded_wiki = html_desc
-        except Exception as e:
-            bolded_wiki = None
+        # Fetch destination cover photo from Pixabay or Wikipedia
+        cover_image = None
+        try:
+            pixabay_photos = self.pixabay_client.search_images(name, limit=1)
+            if pixabay_photos:
+                cover_image = pixabay_photos[0]
+        except Exception:
+            pass
+
+        if not cover_image:
+            try:
+                if 'page' in locals() and hasattr(page, 'images') and page.images:
+                    valid_images = [
+                        img for img in page.images
+                        if any(img.lower().endswith(ext) for ext in ('.jpg', '.jpeg', '.png', '.webp'))
+                        and not any(bad in img.lower() for bad in ('icon', 'logo', 'flag', 'stub', 'wikimedia', 'symbol'))
+                    ]
+                    if valid_images:
+                        cover_image = valid_images[0]
+            except Exception:
+                pass
 
         info = {
             "source": "SPOT AI live enrichment",
@@ -95,7 +116,8 @@ class LocationEnrichmentService:
             "travel_guide_video_url": f"https://www.youtube.com/results?search_query={video_query}",
             "youtube_guide_id": videos.get("guide_id"),
             "youtube_short_id": videos.get("short_id"),
-            "wikipedia_summary": bolded_wiki
+            "wikipedia_summary": bolded_wiki,
+            "cover_image": cover_image,
         }
         if latitude is None or longitude is None:
             info["weather"] = self._get_fallback_weather(name, latitude, longitude)

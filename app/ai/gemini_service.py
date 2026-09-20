@@ -1,10 +1,12 @@
 from collections.abc import Mapping
-from collections.abc import Mapping
 
 from google import genai
 from google.genai import types
 from app.ai.personality import SPOT_PERSONALITY
 from app.config import GEMINI_API_KEY
+
+PRIMARY_MODEL = "gemini-3.1-flash-lite"
+FALLBACK_MODEL = "gemini-3.5-flash-lite"
 
 try:
     if not GEMINI_API_KEY:
@@ -14,6 +16,42 @@ try:
 except Exception as e:
     print(f"Warning: Gemini API not available: {e}")
     client = None
+
+
+def _generate_content_with_fallback(prompt: str, **kwargs):
+    """Use the fallback model when the primary model is rate-limited."""
+    try:
+        return client.models.generate_content(
+            model=PRIMARY_MODEL,
+            contents=prompt,
+            **kwargs,
+        )
+    except Exception as error:
+        if not _is_rate_limit_error(error):
+            raise
+
+        print(f"Gemini primary model limit reached; retrying with {FALLBACK_MODEL}: {error}")
+        return client.models.generate_content(
+            model=FALLBACK_MODEL,
+            contents=prompt,
+            **kwargs,
+        )
+
+
+def _is_rate_limit_error(error: Exception) -> bool:
+    """Recognize quota and rate-limit failures without hiding other errors."""
+    error_text = str(error).lower()
+    return any(
+        marker in error_text
+        for marker in (
+            "429",
+            "quota",
+            "rate limit",
+            "rate_limit",
+            "resource exhausted",
+            "too many requests",
+        )
+    )
 
 
 def ask_spot(user_prompt, fallback_response=None):
@@ -32,10 +70,7 @@ User Request:
 {user_prompt}
 """
 
-        response = client.models.generate_content(
-            model="gemini-3.1-flash-lite",
-            contents=final_prompt
-        )
+        response = _generate_content_with_fallback(final_prompt)
 
         result = response.text
 
@@ -64,9 +99,8 @@ def ask_spot_with_web_search(user_prompt: str, fallback_response: str | None = N
 
 {user_prompt}
 """
-        response = client.models.generate_content(
-            model="gemini-3.1-flash-lite",
-            contents=final_prompt,
+        response = _generate_content_with_fallback(
+            final_prompt,
             config=types.GenerateContentConfig(
                 tools=[types.Tool(google_search=types.GoogleSearch())]
             ),
