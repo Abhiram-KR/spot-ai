@@ -8,6 +8,10 @@ from pydantic import BaseModel, ConfigDict, Field
 class SpotChatRequest(BaseModel):
     message: str = Field(min_length=1, max_length=4000)
     destination: str | None = None
+    encrypted_location: str | None = None
+    latitude: float | None = None
+    longitude: float | None = None
+    locality: str | None = None
 
 
 class SpotChatResponse(BaseModel):

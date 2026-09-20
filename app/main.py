@@ -89,7 +89,6 @@ ADMIN_LOGIN_HTML = '''
       <input type="password" id="password" name="password" placeholder="Enter admin password" required autofocus>
       <button type="submit">Sign In →</button>
     </form>
-    <p class="hint">🔒 Secured access only</p>
   </div>
 </body>
 </html>
@@ -273,7 +272,28 @@ def spot_chat(request: SpotChatRequest, current_user: dict = Depends(get_current
     user_id = current_user["uid"]
     ConversationContext.set_user(user_id)
     try:
-        result = spot.process(request.message)
+        # Decrypt location payload securely if provided
+        user_location = None
+        if request.encrypted_location:
+            from app.services.location_crypto_service import LocationCryptoService
+            user_location = LocationCryptoService.decrypt_location(request.encrypted_location)
+        elif request.latitude is not None and request.longitude is not None:
+            user_location = {
+                "latitude": request.latitude,
+                "longitude": request.longitude,
+                "locality": request.locality or "",
+                "accuracy": 0.0,
+                "decrypted_securely": False
+            }
+
+        if user_location:
+            spot.context.set_current_user_location(
+                lat=user_location["latitude"],
+                lng=user_location["longitude"],
+                locality=user_location.get("locality")
+            )
+
+        result = spot.process(request.message, user_location=user_location)
         if isinstance(result, TravelResponse):
             answer = result.answer or result.summary or "I couldn't generate a response."
         elif isinstance(result, dict):

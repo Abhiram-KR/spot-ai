@@ -11,6 +11,8 @@ from typing import Any
 class _UserState:
     last_location: str | None = None
     last_category: str | None = None
+    user_coordinates: tuple[float, float] | None = None
+    user_locality: str | None = None
     conversation_history: list[dict[str, Any]] = field(default_factory=list)
 
 
@@ -45,8 +47,23 @@ class ConversationContext:
         if category and category.strip():
             self._state.last_category = category.strip()
 
+    def set_current_user_location(self, lat: float, lng: float, locality: str | None = None) -> None:
+        self._state.user_coordinates = (lat, lng)
+        if locality:
+            self._state.user_locality = locality.strip()
+
+    def get_current_user_location(self) -> dict[str, Any] | None:
+        coords = self._state.user_coordinates
+        if not coords:
+            return None
+        return {
+            "latitude": coords[0],
+            "longitude": coords[1],
+            "locality": self._state.user_locality or ""
+        }
+
     def get_last_location(self) -> str | None:
-        return self._state.last_location
+        return self._state.last_location or self._state.user_locality
 
     def get_last_category(self) -> str | None:
         return self._state.last_category

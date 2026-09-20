@@ -30,7 +30,18 @@ class OnlineOrchestrator:
         self.geocoder = GeocodingClient()
         self.context = ConversationContext()
 
-    def process(self, user_query: str):
+    def process(self, user_query: str, user_location: dict | None = None):
+        # Augment query if user provides verified secure current location
+        effective_query = user_query
+        if user_location:
+            loc_name = user_location.get("locality") or ""
+            lat = user_location.get("latitude")
+            lng = user_location.get("longitude")
+            lower_q = user_query.lower()
+            if any(k in lower_q for k in ["near me", "around me", "from here", "here", "nearby", "closest", "how far", "current location"]):
+                coords_str = f"({lat:.4f}, {lng:.4f})" if lat is not None and lng is not None else ""
+                loc_desc = f"{loc_name} {coords_str}".strip()
+                effective_query = f"{user_query} [User verified live location: {loc_desc}]"
 
         # First handle simple conversational intents (greeting, thanks, bye, help)
         conversation = self.chat.detect(user_query)
@@ -77,7 +88,7 @@ class OnlineOrchestrator:
 
         elif conversation == "bye":
             answer = clean_response_text(
-                self.response_gen.generate_conversational_response(user_query)
+                self.response_gen.generate_conversational_response(effective_query)
             )
             self.context.add_to_history(user_query, answer)
             return TravelResponse(
@@ -89,7 +100,7 @@ class OnlineOrchestrator:
 
         elif conversation == "help":
             answer = clean_response_text(
-                self.response_gen.generate_conversational_response(user_query)
+                self.response_gen.generate_conversational_response(effective_query)
             )
             self.context.add_to_history(user_query, answer)
             return TravelResponse(
@@ -100,13 +111,17 @@ class OnlineOrchestrator:
             )
 
         # Fallback to intent detection for travel-related queries
-        intent = detect_intent(user_query)
+        intent = detect_intent(effective_query)
+
+        # If intent has no location but user provided live location, use it as fallback
+        if not intent.get("location") and user_location and user_location.get("locality"):
+            intent["location"] = user_location["locality"]
 
         if intent["intent"] == "search_places":
             # Validate that we have location and category
             if not intent.get("location") or not intent.get("category"):
                 answer = clean_response_text(
-                    self.response_gen.generate_conversational_response(user_query)
+                    self.response_gen.generate_conversational_response(effective_query)
                 )
                 self.context.add_to_history(user_query, answer)
                 return TravelResponse(

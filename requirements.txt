@@ -7,3 +7,4 @@ python-dotenv
 firebase-admin
 hai
 python-multipart
+cryptography>=42.0.0
