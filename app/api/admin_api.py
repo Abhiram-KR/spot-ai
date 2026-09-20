@@ -59,20 +59,26 @@ except ImportError:
         return None
 
 def sync_destination_to_firestore(dest: dict, delete: bool = False) -> bool:
-    """Push a destination add/update/delete to Firestore 'destinations' collection."""
+    """Push a destination add/update/delete to Firestore 'destinations' and 'places' collections."""
     if not FIRESTORE_AVAILABLE:
         return False
     db = _get_firestore()
     if db is None:
         return False
+    dest_id = dest.get("id", "")
+    if not dest_id:
+        return False
     try:
-        doc_ref = db.collection("destinations").document(dest.get("id", ""))
+        doc_dest = db.collection("destinations").document(dest_id)
+        doc_place = db.collection("places").document(dest_id)
         if delete:
-            doc_ref.delete()
+            doc_dest.delete()
+            doc_place.delete()
         else:
             dest_copy = dict(dest)
             dest_copy["updatedAt"] = int(time.time() * 1000)
-            doc_ref.set(dest_copy)
+            doc_dest.set(dest_copy)
+            doc_place.set(dest_copy)
         return True
     except Exception as e:
         print(f"Firestore sync error: {e}")
@@ -809,15 +815,17 @@ def sync_room_database():
 
 @router.post("/sync-all-to-firestore", tags=["Admin Portal"])
 def sync_all_to_firestore():
-    """Bulk uploads all 92 bundled destinations to Firestore 'destinations' collection."""
+    """Bulk uploads all destinations to Firestore 'destinations' and 'places' collections."""
     destinations = load_destinations()
     count = 0
     if FIRESTORE_AVAILABLE:
         db = _get_firestore()
         if db:
             for d in destinations:
-                if d.get("id"):
-                    db.collection("destinations").document(d["id"]).set(d)
+                dest_id = d.get("id")
+                if dest_id:
+                    db.collection("destinations").document(dest_id).set(d)
+                    db.collection("places").document(dest_id).set(d)
                     count += 1
             return {"success": True, "count": count, "message": f"Successfully synced {count} destinations to Firestore!"}
     raise HTTPException(status_code=500, detail="Firestore is not available.")
